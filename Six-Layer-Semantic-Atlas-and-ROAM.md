@@ -1,6 +1,6 @@
 # 六层交互式语义图谱与 ROAM 论文深度对比
 
-[返回 Wiki 首页](Home) · [架构总览](Architecture-and-DSH-Harness) · [六层交互地图规格 (`SDD-068`)](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/v1.1.0/docs/specs/SDD-068-six-layer-interactive-map-workbench.md)
+[返回 Wiki 首页](Home) · [架构总览](Architecture-and-DSH-Harness) · [六层交互地图规格 (`SDD-068`)](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/docs/specs/SDD-068-six-layer-interactive-map-workbench.md)
 
 ---
 
@@ -40,23 +40,23 @@ ROAM 论文（*Bridging vision-language reasoning and learned control for legged
 ## 三、六层交互式地图图谱逐层拆解（`#six-map-deck`）
 
 ### 第 ① 层：二维占据栅格与车体净距探针（Occupancy & Clearance Probe）
-![第1层 占据栅格与净距探针](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/01-map-occupancy-clearance-probe.png)
+![第1层 占据栅格与净距探针](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/01-map-occupancy-clearance-probe.png)
 - **空间范围**：局部滚动窗口（实车默认 `24 m × 24 m`，`0.10 m/cell`）或探索累计全局栅格。
 - **交互能力**：实时绘制激光/双 MID-360 切片射线束与自由空间，鼠标移至任意栅格即可读取精确世界坐标 `(x, y)` 与距最近硬障碍物的欧氏净距 `clearance_m`。
 
 ### 第 ② 层：多视角核验语义地标与入口位姿图（Multi-View Verified Landmarks）
-![第2层 多视角语义地标图](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/02-map-multiview-semantic-landmarks.png)
+![第2层 多视角语义地标图](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/02-map-multiview-semantic-landmarks.png)
 - **如何建立语义？（拒绝单帧幻觉）**：前端检测器/VLM 提出语义候选后，必须在不同观测位姿满足**多帧命中次数与观测视角基线夹角门限（Multi-View Parallax Verification）**，才会从虚线琥珀色 `candidate` 晋升为实心青色 `confirmed` 地标，并计算门洞法向生成安全的入口停靠位姿（`standoff pose`）。
 
 ### 第 ③ 层：膨胀安全包络与传感器标定溯源层（Safety Envelope & Calibration Provenance）
-![第3层 安全包络与标定溯源](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/03-map-safety-envelope-provenance.png)
+![第3层 安全包络与标定溯源](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/03-map-safety-envelope-provenance.png)
 - **物理含义**：展示按车体包络半径膨胀后的硬禁行红区、缓冲黄区与安全绿区，并绑定当前生效的传感器外参标定摘要（标定留出 `RMS`、样本哈希与时间戳），一眼区分“路线偏了是因为规划问题还是外参未标定”。
 
 ### 第 ④ 层：ROAM 四通道语义代价与轮/足越障切换（4-Channel ROAM Costmap）
 
 | `LingAo` 四驱轮式：台阶硬否决（`BLOCKED`） | `Unitree Go1` 四足：台阶准入通行（`ADMITTED`） |
 |---|---|
-| ![轮式台阶硬否决](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/04a-map-roam-steppable-wheeled-veto.png) | ![四足台阶准入](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/04b-map-roam-steppable-quadruped-admitted.png) |
+| ![轮式台阶硬否决](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/04a-map-roam-steppable-wheeled-veto.png) | ![四足台阶准入](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/04b-map-roam-steppable-quadruped-admitted.png) |
 
 四通道语义代价函数严格保证**物理不可通行障碍的单调硬否决（Monotonic Geometric Veto）**，绝不因模型给了高 `preferred` 分数而撞墙或冲下台阶：
 
@@ -73,12 +73,12 @@ C_{\text{base}}(p) + w_r R(p) + w_p \cdot \mathbb{I}[\text{has\_preferred}] \cdo
 
 | 二维真彩正射与语义混叠 | 局部三维 RGB-D 真彩点云自由检视 |
 |---|---|
-| ![真彩正射混叠](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/05a-map-orthophoto-blend.png) | ![局部3D点云](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/05b-map-local-3d-rgbd-pointcloud.png) |
+| ![真彩正射混叠](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/05a-map-orthophoto-blend.png) | ![局部3D点云](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/05b-map-local-3d-rgbd-pointcloud.png) |
 
 - **全局 vs 局部职责清晰**：局部窗口高帧率渲染机载 RGB-D 真彩三维点云供操作员核查门框高度与低矮障碍；全局持久化三维点云则交由 `FAST-LIVO2` / `RTAB-Map` 等后端按标准 `PointCloud2` / PCD 扫描保存，Agent 无需感知底层 SLAM 实现细节。
 
 ### 第 ⑥ 层：室内外统一拓扑路网与建筑环绕图（Topological Walk Graph & Loop Patrol）
-![第6层 拓扑路网与建筑环绕](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/artifacts/verification/sdd068-six-map-workbench-20261128/06-map-topology-building-loop.png)
+![第6层 拓扑路网与建筑环绕](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/HEAD/artifacts/verification/sdd068-six-map-workbench-20261128/06-map-topology-building-loop.png)
 - **交互能力**：可视化展示室内走廊、出入口门廊与室外校园步道的连通图（`walk_graph`）及建筑物多边形（`structures`）。点击任意建筑即可预览顺时针/逆时针环绕有向边，若该建筑处于死胡同断环区域则直接高亮拦截原因。
 
 继续阅读下一章：**[三阶段全自然语言自主闭环实录 →](Three-Stage-Autonomy-Closed-Loop)**
