@@ -1,6 +1,6 @@
 # 系统核心架构与 DSH 双轨具身运行时
 
-[返回 Wiki 首页](Home) · [源码级全系统精读手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/v1.0.0/docs/architecture/system-study-and-troubleshooting.md) · [插件开发规范](https://github.com/SUSTechWLA/edge-agent-ros/blob/v1.0.0/docs/plugin-development.md)
+[返回 Wiki 首页](Home) · [源码级全系统精读手册](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/v1.1.0/docs/architecture/system-study-and-troubleshooting.md) · [插件开发规范](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/v1.1.0/docs/plugin-development.md)
 
 ---
 
@@ -19,7 +19,7 @@
 
 **Edge Agent ROS** 将 **dsh** 的可组合 Harness 思想与 **Cordis** 的 `Context / Fiber` 生命周期模型落地为严格解耦的 Python + C++20/ROS 2 原生系统：
 
-![Edge Agent ROS 核心架构蓝图](https://raw.githubusercontent.com/SUSTechWLA/edge-agent-ros/v1.0.0/docs/architecture/core-architecture.svg)
+![Edge Agent ROS 核心架构蓝图](https://raw.githubusercontent.com/ChaosOrderAI/dsh-edge-agent-ros/v1.1.0/docs/architecture/core-architecture.svg)
 
 ### 1. `Plugin ≠ Service ≠ Tool` 三元能力解耦
 - **`Plugin`（装卸与隔离单元）**：声明依赖、版本、配置 Schema 与资源边界。
