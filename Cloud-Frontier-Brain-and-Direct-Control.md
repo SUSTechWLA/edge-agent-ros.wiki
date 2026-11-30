@@ -1,6 +1,6 @@
 # 云端前沿大模型协同：多厂商路由、边缘受阻自修复与有界直接控制护盾
 
-[返回 Wiki 首页](Home) · [`model_provider` 手册](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/model_provider/README.md) · [`SDD-070` 规格书](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/docs/specs/SDD-070-cloud-frontier-escalation-and-direct-control.md)
+[返回 Wiki 首页](Home) · [`model_provider` 手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/model_provider/README.md) · [`SDD-070` 规格书](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-070-cloud-frontier-escalation-and-direct-control.md)
 
 ---
 
@@ -11,7 +11,7 @@
 1. **路径一 · 框架内结构化执行路径（`EDGE_NATIVE_PATH`）**：
    - **模型选择自由**：既可用边缘本地 `Qwen3`（低延迟离线），**也可直接配置云端 `claude-sonnet-4-5`、`gpt-astra`、`deepseek-flash`** 做复杂口语理解、拓扑绕楼推理与语义代价评估。
    - **严格受框架约束**：模型只能选择已注册 `Tool` 并填入 Schema 参数，物理运动 100% 走既有的六层 ROAM 走廊 `A*` 与 C++20 `edge_core` 确定性管线，不允许自创动作逻辑。
-2. **路径二 · 框架超纲后的受限高自由度接管路径（[`frontier_harness/`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/frontier_harness/README.md)）**：
+2. **路径二 · 框架超纲后的受限高自由度接管路径（[`frontier_harness/`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/frontier_harness/README.md)）**：
    - **触发条件**：只有当**既有框架的工具集或走廊算法本身无法解决当前物理困境**（例如异形死胡同卡死、需要识别未建模临时目标做视觉伺服对准、特殊多自由度协同），才切换至路径二向强模型开放更高自由度（多轮自主探测、微步试探、现场编写 `def run_skill(obs, robot)` Python 控制脚本，或供外部 Codex CLI / Claude Code 经 MCP 挂载）。
 3. **开放高自由度时的「五重硬性限制（`TakeoverPolicy`）」**：
    - **① 自由度分级与实车值守门禁（`FreedomTier`）**：分设 `DISABLED`、`PRIMITIVES_ONLY`（仅准调用微步原语，严禁写脚本）与 `SANDBOXED_SCRIPT`；实车环境未获在场安全员确认（`hardware_operator_ack`）一律禁止进入自由接管。
@@ -53,7 +53,7 @@ flowchart TB
 
 ## 三、多厂商前沿模型统一路由表（`model_provider`）
 
-所有上层调用者无需修改任何业务代码，统一通过 `http://model-provider:8134/api/chat` 访问，由 [`model_provider/`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/model_provider/README.md) 完成协议转换、代码块剥离、`structured.matches` 本地 JSON Schema 二次强校验与零密钥泄漏审计：
+所有上层调用者无需修改任何业务代码，统一通过 `http://model-provider:8134/api/chat` 访问，由 [`model_provider/`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/model_provider/README.md) 完成协议转换、代码块剥离、`structured.matches` 本地 JSON Schema 二次强校验与零密钥泄漏审计：
 
 | 路由别名前缀 | 上游厂商 | 官方 HTTPS 端点 | 容器只读凭据路径 |
 |---|---|---|---|
@@ -69,7 +69,7 @@ flowchart TB
 
 若让 `2–4 秒` 才返回一次的云端大模型直接往 `/cmd_vel` 发连续速度，要么在等待下一次回复期间触发 `250 ms` 底盘看门狗急停顿挫，要么放宽看门狗导致网络卡顿时盲开撞墙。
 
-[`ros_adapter/frontier_direct_control.py`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/ros_adapter/frontier_direct_control.py) 采用 **`Move-Settle-Think` 微步脉冲 + `20 Hz` `SafetyShield`** 机制：
+[`ros_adapter/frontier_direct_control.py`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/frontier_direct_control.py) 采用 **`Move-Settle-Think` 微步脉冲 + `20 Hz` `SafetyShield`** 机制：
 
 1. **有界时域脉冲（`BOUNDED_TWIST_PULSE`）**：每次脉冲强制限制在 `100–1500 ms` 且单步预测位移 `≤ 0.50 m`。本地以 `20 Hz` 跟踪完脉冲后，**立即自动平滑归零进入 `SafeHold`（`0.0 m/s` / 四足阻尼站立 / 无人机悬停）保活等待大模型下一轮推理**——既不断连报错，也绝不多滑行一厘米。
 2. **闭环微步位姿（`BODY_DELTA_POSE`）**：大模型只需给出机体系相对微步（如 `dx_m=0.35, dyaw_deg=-15`），本地 `20 Hz` 控制器对照里程计闭环到位停稳，并回传实测位移 `DirectControlReceipt` 供模型下一轮视觉闭环修正。

@@ -1,6 +1,6 @@
 # 异构机器人 ROS 控制适配层与 SLAM 无关架构
 
-[返回 Wiki 首页](Home) · [`ros_adapter` 模块手册](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/ros_adapter/README.md) · [实车就绪与 SLAM 解耦规格 (`SDD-069`)](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/docs/specs/SDD-069-hardware-autonomy-readiness-and-slam-agnostic-adapter.md)
+[返回 Wiki 首页](Home) · [`ros_adapter` 模块手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/README.md) · [实车就绪与 SLAM 解耦规格 (`SDD-069`)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-069-hardware-autonomy-readiness-and-slam-agnostic-adapter.md)
 
 ---
 
@@ -30,7 +30,7 @@ flowchart TB
 
 ## 二、异构本体控制适配层（`BaseRosControlAdapter`）
 
-位于 [`ros_adapter/`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/ros_adapter/README.md)，已内置五类具身本体能力清单（`ros_adapter/manifests/*.json`）：
+位于 [`ros_adapter/`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/README.md)，已内置五类具身本体能力清单（`ros_adapter/manifests/*.json`）：
 
 | 清单文件 | 机器人形态 | 运动学与越障门限（`steppable`） | 典型失联/急停安全驻留策略（`SafeHold`） |
 |---|---|---|---|
@@ -47,7 +47,7 @@ flowchart TB
 
 ## 三、SLAM 无关生命周期适配层（`BaseSlamAdapter`）
 
-针对“全局带语义 3D 点云是否必须强绑 `FAST-LIVO2`”的工程痛点，`SDD-069` 将 SLAM 彻底抽象为标准 ROS 2 节点契约（[`ros_adapter/slam_adapter.py`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/ros_adapter/slam_adapter.py) + `ros_adapter/slam_manifests/*.json`）：
+针对“全局带语义 3D 点云是否必须强绑 `FAST-LIVO2`”的工程痛点，`SDD-069` 将 SLAM 彻底抽象为标准 ROS 2 节点契约（[`ros_adapter/slam_adapter.py`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/slam_adapter.py) + `ros_adapter/slam_manifests/*.json`）：
 
 | SLAM 后端清单 | 类别 | 输入传感器 | 提供的全局/局部产物 | 适用场景 |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ flowchart TB
 
 ## 四、Edge Agent 如何感知现场有哪些 ROS 2 节点？（`graph_inspector`）
 
-Edge Agent **绝不在业务规划代码里轮询硬编码进程名**，而是通过 [`ros_adapter/graph_inspector.py`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/ros_adapter/graph_inspector.py) 调用 `rclpy` 原生 DDS 图自省接口完成四项上线前体检：
+Edge Agent **绝不在业务规划代码里轮询硬编码进程名**，而是通过 [`ros_adapter/graph_inspector.py`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/graph_inspector.py) 调用 `rclpy` 原生 DDS 图自省接口完成四项上线前体检：
 
 1. **节点与 SLAM 自动识别**：枚举在线节点命名空间，自动匹配当前运行的是 `FAST-LIVO2`、`RTAB-Map` 还是纯里程计模式。
 2. **话题类型与 QoS 兼容性核查**：重点拦截 `/edge/perception/map` 常见的 `VOLATILE` vs `TRANSIENT_LOCAL` QoS 错配（防止晚启动节点收不到地图首帧）。

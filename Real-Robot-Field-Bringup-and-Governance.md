@@ -1,12 +1,12 @@
 # 实车上车指南、分支版本 Tag 治理与多 AI 开发规范
 
-[返回 Wiki 首页](Home) · [板端操作手册](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/deploy/robot/README.md) · [代码仓工程规范总纲](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/docs/engineering-governance.md)
+[返回 Wiki 首页](Home) · [板端操作手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/deploy/robot/README.md) · [代码仓工程规范总纲](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/engineering-governance.md)
 
 ---
 
 ## 一、实车硬件就绪确认与一键上车流程（LingAo 4WD + Jetson Orin NX）
 
-当前 `v1.0.0` 已针对目标实车平台完成全链路对齐与 6 节点 ROS 2 容器闭环预演（[查看预演回执](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/artifacts/verification/sdd069-hardware-autonomy-readiness-20261129/rehearsal-summary.json)）：
+当前 `v1.0.0` 已针对目标实车平台完成全链路对齐与 6 节点 ROS 2 容器闭环预演（[查看预演回执](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/artifacts/verification/sdd069-hardware-autonomy-readiness-20261129/rehearsal-summary.json)）：
 
 - **计算与系统基线**：NVIDIA Jetson Orin NX Super 16GB · Ubuntu 22.04 ARM64 · 原生 **ROS 2 Humble**（`EDGE_ROS_DISTRO=humble`） · `ROS_DOMAIN_ID=61` · `ROS_LOCALHOST_ONLY=1`（防止园区 Wi-Fi 多机 DDS 广播风暴）。
 - **传感器与底盘仲裁链**：
@@ -47,12 +47,12 @@ sh scripts/robot.sh observe
 
 ## 二、代码仓治理规范（面向全员与多 AI Coding Agent）
 
-完整细则维护于 **[代码仓工程规范总纲](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/docs/engineering-governance.md)**，以下为核心摘要：
+完整细则维护于 **[代码仓工程规范总纲](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/engineering-governance.md)**，以下为核心摘要：
 
 ### 1. 代码分层与根目录整洁红线
-- **根目录严格限制为 9 个受管文件**（3 个 Git/Docker 点文件 + `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `README.md` + `compose.yaml` / `compose.hardware.yaml`），所有专项 Compose 覆盖层统一放入 [`compose/`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/compose/README.md)。
+- **根目录严格限制为 9 个受管文件**（3 个 Git/Docker 点文件 + `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `README.md` + `compose.yaml` / `compose.hardware.yaml`），所有专项 Compose 覆盖层统一放入 [`compose/`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/compose/README.md)。
 - **单向包边界（`tests/test_package_boundaries.py`）**：`edge_contracts/`（仅标准库）← `agent/kernel/` ← 各业务提供者；纯算法模块禁止顶层 `import rclpy`。
-- **多 AI 自动接入**：根目录 [`AGENTS.md`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/AGENTS.md) 与 [`.github/copilot-instructions.md`](https://github.com/ChaosOrderAI/dsh-edge-agent-ros/blob/HEAD/.github/copilot-instructions.md) 自动约束 Antigravity、Codex、GitHub Copilot、Cursor、Claude Code 等工具遵循先写 SDD、按消费者回归、附实测证据与回退入口的交付标准。
+- **多 AI 自动接入**：根目录 [`AGENTS.md`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/AGENTS.md) 与 [`.github/copilot-instructions.md`](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/.github/copilot-instructions.md) 自动约束 Antigravity、Codex、GitHub Copilot、Cursor、Claude Code 等工具遵循先写 SDD、按消费者回归、附实测证据与回退入口的交付标准。
 
 ### 2. 双常驻分支 + 短期 PR 分支规范
 - **`main`**：唯一研发真源分支，只接受来自 `feat/sdd-NNN-*`、`fix/sdd-NNN-*`、`docs/*` 短期分支且通过 `check_sdd.py` 与契约门禁的 PR。
@@ -71,8 +71,10 @@ sh scripts/robot.sh observe
 在 GitHub 仓库的 **Settings → Features** 中勾选开启 **Wikis**（首次在网页点一次 *Create the first page* 初始化 `.wiki.git` 仓库），随后在本地执行：
 
 ```sh
-git clone https://github.com/ChaosOrderAI/dsh-edge-agent-ros.wiki.git ../dsh-edge-agent-ros.wiki
-python3 scripts/publish_wiki.py --wiki-repo ../dsh-edge-agent-ros.wiki
-cd ../dsh-edge-agent-ros.wiki
-git add -A && git commit -m "docs(wiki): sync Edge Agent ROS v1.0.0 ROAM-style wiki" && git push
+git clone https://github.com/<owner>/<repo>.wiki.git ../edge-agent-ros.wiki
+python3 scripts/publish_wiki.py --wiki-repo ../edge-agent-ros.wiki
+cd ../edge-agent-ros.wiki
+git add -A && git commit -m "docs(wiki): sync Edge Agent ROS wiki and bundled images" && git push
 ```
+
+`scripts/publish_wiki.py` 会自动从 `../edge-agent-ros.wiki` 的 Git `origin` 远端识别 `<owner>/<repo>`，并将全部引用图片（PNG）自包含拷贝至 `<wiki-repo>/images/` 目录下生成原生 `[[/images/...]]` 标签，兼容公开仓与私有仓。
