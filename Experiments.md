@@ -2,26 +2,35 @@
 
 [项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 / 　[论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 
+## XLeRobot　同条件复跑
+
+复用历史窗口中的 216 个横向偏移，在相同扫描工位独立初始化。出发、返程、七阶段操作与评分分别留证。低位接近 0/216 通过，高位接近 216/216 通过。偏移仅约 ±2 mm，初始姿态由人选择。右臂使用几何逆解，底盘为差速仿真代理，相机用于查证。未复跑长程调度或视觉学习。
+
+[低位接近](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-low)　·　[高位接近](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-high)　·　[432 条记录](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/evidence/sdd119/xlerobot.csv)　·　[查看验收范围](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd119-simulation-replay.md)
+
 ## 01　连续任务
 
-[打开交互时间轴 →](https://sustechwla.github.io/edge-agent-ros/#mission)　 · 　[三维回放 →](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
+[打开交互时间轴 →](https://sustechwla.github.io/edge-agent-ros/#mission)　 · 　[相机与轨迹回放 →](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
 
 [[/images/mission-energy.png|alt=模拟电量、补能中断与操作成败的逐窗口记录]]
 
 **[展开 216 个窗口](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)**　 · 　**[下载 216 行数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)**　 · 　[实验方法与两个时钟](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 
-每个窗口长 20 分钟。折线的首点为初始电量，其余点为窗口末电量。橙点是发生接触中断的补能窗口。底部的每一格是一次物体级判定，橙色表示失抓。
+每个窗口长 20 分钟。折线的首点为初始电量，其余点为窗口末电量。橙点是发生接触中断的补能窗口。底部每格对应一次完整抓放判定，橙色表示抓持核验未通过（`grip_lost`）。
+
+[第 4 个窗口](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)展示了两种判据的区别。夹爪闭合时缺少固定指接触，最终落位检查却通过了。原始视频未保存，网页用原始控制指令在 MuJoCo 中重新渲染 SO-101 的前置、腕部和外部观察视角。
 
 | 记录 | 观测值 | 怎样解释 |
 |---|---:|---|
-| 同一工位前台任务 | 212 / 216 | 初始 4 次失抓全部计入，外部供料，同一条轨迹内的重复观测 |
+| 同一工位完整抓放 | 212 / 216 | 前 4 次抓持核验失败均计入，环境逐次补料，所有窗口属于同一条连续轨迹 |
+| 最终落位检查 | 216 / 216 | 只检查末端结果，抓持过程另行核验 |
 | 物理仿真 | 4,061 s | 约 280.87 m 往返，未重置前台底盘与机械臂 |
 | 调度时钟 | 72 h | 等待、练习与补能在静止期间按事件计时 |
 | 模拟补能 | 37 次 | 8 次接触中断，最低模拟电量 35.74% |
 | 丢失动作确认 | 18 次 | 以原操作号对账，1,512 个动作无重复派发 |
 | 单进程资源 | 2 个逻辑核 / 4 GiB | x86 主机，峰值私有提交约 2.31 GiB，未测整板负载 |
 
-CSV 以小时标记窗口起止，带 ms 的列以毫秒计，pct 为百分数，距离和位置误差以米计。active_ms 是实际推进的物理时间。每行剩余时长是静止等待。充电电流和接触来自模拟器，不能据此推算硬件续航。
+CSV 以小时标记窗口起止，带 ms 的列以毫秒计，pct 为百分数，距离和位置误差以米计。active_ms 是实际推进的物理时间。补能、中断、练习和静止等待另按调度时钟计时。充电电流和接触来自模拟器，不能据此推算硬件续航。
 
 ## 02　学习的收益和损失
 

@@ -1,15 +1,16 @@
 ### [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)
 
-[项目概览](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　·　[三维模型](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
+[项目概览](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　·　[回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
 
-**[交互官网 ↗](https://sustechwla.github.io/edge-agent-ros/)**　·　[3D 回放](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
+**[交互官网 ↗](https://sustechwla.github.io/edge-agent-ros/)**　·　[仿真回放](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
 
 [快速上手](https://github.com/SUSTechWLA/edge-agent-ros#快速运行)　·　[开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)
 
 **01　研究**
 
 - [论文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
-- [72 h 任务回放](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)
+- [XLeRobot 复跑](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-high)
+- [72 h 逐窗记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)
 - [分时仿真与数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
 - [持续学习](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 - [英文摘要与附录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
@@ -31,4 +32,4 @@
 
 ---
 
-[GitHub](https://github.com/SUSTechWLA/edge-agent-ros)　·　[旧版首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Archive-v1)
+[GitHub](https://github.com/SUSTechWLA/edge-agent-ros)　·　[软件许可](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)　·　[旧版首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Archive-v1)

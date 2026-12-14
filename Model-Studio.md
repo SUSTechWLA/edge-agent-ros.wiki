@@ -1,28 +1,35 @@
 [[/images/section-viewer.png|alt=三维模型]]
 
-## 从底盘到夹爪
+## 两个机体，分开核对
 
-**[浏览器直接开始 3D 回放 →](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)**　 · 　[打开项目官网](https://sustechwla.github.io/edge-agent-ros/)
+[[/images/paired-high.png|alt=XLeRobot 工位抓放复跑，抬升检查时的三机位画面和同步回执]]
 
-[[/images/mission-replay.gif|alt=交互应用演示，轮臂旋转、分解、线框与时间轴回放]]
+[在官网旋转与分解双臂模型](https://sustechwla.github.io/edge-agent-ros/)　·　[上游 XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/7af6d56384391a04f5e9ec4978639eb59c0bf113)　·　[许可与修改](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)
 
-**[下载交互式模型 · ZIP](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)**　 · 　[在线展开任务记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)　 · 　[阅读轮臂试验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+**XLeRobot 仿真**　选中 004 条件，点击“抬升”，在低位和高位之间切换。对照同一时刻的工件高度、头部和腕部相机。仿真采用右臂、几何逆解和差速底盘代理。左臂保持待机。
 
-在线体验无需安装。使用离线版时，解压后用浏览器打开 **Edge-Agent-ROS-3D.html**。全部模型与渲染代码已内嵌，断网也能查看。拖动改变视角，用滚轮或双指缩放。选择“分解”展开底盘、机械臂与感知组件。选择“线框”查看内部几何，“复位”回到初始视角。
+[低位接近](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-low)　·　[高位接近](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-high)　·　[432 条记录](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/evidence/sdd119/xlerobot.csv)　·　[查看验收范围](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd119-simulation-replay.md)
 
-**回到第 4 个窗口**　播放或拖动电量曲线，按方向键逐次查看。点击事件可直接跳到失抓、练习、切换策略、充电中断与任务结束。数字来自 216 条仿真记录，三维模型仅展示机构关系。
+## SO-101　从相机画面看一次抓放
 
-<details>
-<summary>打开静态结构图</summary>
+**[打开第 4 个窗口 →](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)**　 · 　[对照第 5 个窗口](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-5)　 · 　[逐窗记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)
 
-[[/images/edge-hero.png|alt=Edge Agent ROS 轮臂概念模型]]
+先看腕部相机，再看夹爪接触。第 4 个窗口里，工件最终落在目标位置，抓持核验却没有通过。切到第 5 个窗口，比较策略切换前后的动作和判定。
 
-</details>
+| 视角 | 可以核对什么 |
+|---|---|
+| 前置相机、腕部相机 | 比较工件与夹爪的相对位置，查看闭合和释放过程 |
+| 外部观察视角 | 对照关节状态和接触记录，查看抬升、搬运与放置 |
+| 局部地图 | 在自采外场 LAS 生成的静态栅格上跟踪底盘往返轨迹 |
 
-| 从哪里看 | 设计表达 | 对应系统问题 |
-|---|---|---|
-| 车体前沿 | 视觉模组与底盘 | [传感器观测怎样交给任务层](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Architecture) |
-| 旋转基座 | 移动底盘与操作臂共用工作空间 | [到达之后能否操作](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) |
-| 橙色工件 | 夹爪、保持与释放 | [怎样判别一次抓放真正完成](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) |
+所有 216 个窗口都能单独打开。原始视频未保存，三个视角由 MuJoCo 使用 SO-101 仿真模型和原始控制指令重新渲染。局部栅格来自外场扫描，画面和接触状态来自仿真。
 
-此模型用 Three.js 创建，背景为程序生成的点阵。车壳、机械臂和传感器用于解释系统关系，尺寸、外观与关节构造不能作为装配依据。它与实验中的 SO-101 物理模型分别维护，不含原始外场点云，也没有机器人控制接口。
+拖动时间轴，或直接跳到[首次抓持失败](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-1)、[触发练习](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)、[补能中断](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-18)和[任务结束](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-216)。72 小时按调度时钟计算，物理仿真累计推进 4,061 秒。等待、练习和补能按事件计时。
+
+<a name="offline"></a>
+
+## 离线查看
+
+完整解压 [Edge-Agent-ROS-3D.zip](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)，保留同级的 `media/` 目录，再用浏览器打开 `Edge-Agent-ROS-3D.html`。单独复制 HTML 会缺少画面。
+
+首页使用前置版双臂的可视网格。展示灯光、面板、相机装饰和计算盒不参与实验。两组回放均为仿真，页面没有机器人控制接口。
