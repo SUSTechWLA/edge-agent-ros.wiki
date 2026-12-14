@@ -8,6 +8,8 @@
 
 研究从三个问题出发。模型提出的计划，谁有权执行？一项动作有了回执，怎样知道任务真的完成？学习完成以后，怎样量出新获得和丢失的能力？
 
+[查看交互式研究图表](https://sustechwla.github.io/edge-agent-ros/#learning)　 · 　[回放第 18 次工序](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-18)
+
 **从这里开始**　[读论文第一节 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Introduction)　 · 　[直接看最新试验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)　 · 　[看 72 小时任务记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
 
 ## 章节

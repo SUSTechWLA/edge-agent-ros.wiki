@@ -18,6 +18,8 @@
 
 [下载三维交互回放](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)　 · 　[下载逐窗口 CSV](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)
 
+**在三维页面定位**　[失抓](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-1)　 · 　[练习](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)　 · 　[策略切换](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-5)　 · 　[充电中断](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-18)　 · 　[任务收尾](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-216)
+
 ## 六个关键窗口
 
 时间按任务开始后的小时和分钟显示。点击任一行展开，查看与该窗口对应的证据。

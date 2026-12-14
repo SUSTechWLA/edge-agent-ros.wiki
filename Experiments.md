@@ -4,6 +4,8 @@
 
 ## 01　连续任务
 
+[打开交互时间轴 →](https://sustechwla.github.io/edge-agent-ros/#mission)　 · 　[三维回放 →](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
+
 [[/images/mission-energy.png|alt=模拟电量、补能中断与操作成败的逐窗口记录]]
 
 **[展开 216 个窗口](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)**　 · 　**[下载 216 行数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)**　 · 　[实验方法与两个时钟](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)

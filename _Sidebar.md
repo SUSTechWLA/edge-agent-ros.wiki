@@ -2,6 +2,8 @@
 
 [项目概览](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　·　[三维模型](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
 
+**[交互官网 ↗](https://sustechwla.github.io/edge-agent-ros/)**　·　[3D 回放](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
+
 **01　研究**
 
 - [论文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)

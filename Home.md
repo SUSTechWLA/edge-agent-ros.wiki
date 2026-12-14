@@ -2,11 +2,13 @@
 
 <div align="center">
 
-**[3D 交互](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)　 / 　[任务回放](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)　 / 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 / 　[系统架构](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)　 / 　[源代码](https://github.com/SUSTechWLA/edge-agent-ros)**
+**[交互官网 ↗](https://sustechwla.github.io/edge-agent-ros/)　 / 　[3D 体验](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)　 / 　[任务回放](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)　 / 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 / 　[系统架构](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)　 / 　[源代码](https://github.com/SUSTechWLA/edge-agent-ros)**
 
 </div>
 
-**[↓ 下载离线交互页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)**　解压打开 HTML，旋转轮臂、分解结构，拖动 72 h 时间轴。
+**[在线进入第 4 次失抓 →](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)**　 · 　**[↓ 下载离线交互页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)**　
+
+旋转轮臂、分解结构，沿时间轴逐次查看 216 个窗口。选择在线体验即可直接操作。
 
 <details>
 <summary><strong>▶ 在这里看交互演示</strong>　·　分解、线框与关键事件</summary>
