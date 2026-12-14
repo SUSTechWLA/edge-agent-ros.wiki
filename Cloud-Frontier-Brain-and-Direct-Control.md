@@ -1,6 +1,10 @@
+[[/images/section-runtime.png|alt=模型协作]]
+
 # 云端前沿大模型协同：多厂商路由、边缘受阻自修复与有界直接控制护盾
 
-[返回 Wiki 首页](Home) · [`model_provider` 手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/model_provider/README.md) · [`SDD-070` 规格书](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-070-cloud-frontier-escalation-and-direct-control.md)
+先核对允许的工具与观测时效。模型能提出候选，现场控制权由执行端持有。
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [`model_provider` 手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/model_provider/README.md) · [`SDD-070` 规格书](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-070-cloud-frontier-escalation-and-direct-control.md)
 
 ---
 
@@ -66,3 +70,7 @@ docker compose -f compose.yaml -f compose/model-provider.yaml -f compose/frontie
 ```
 
 实车叠加 `-f compose.hardware.yaml -f compose/hardware-autonomy.yaml -f compose/frontier-brain.yaml` 即可在保持 `:7070` 物理遥控最高抢占权的前提下开启云端自修复与有界直接控制。
+
+---
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[ROS 与 SLAM →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Heterogeneous-ROS-Adapter-and-SLAM)

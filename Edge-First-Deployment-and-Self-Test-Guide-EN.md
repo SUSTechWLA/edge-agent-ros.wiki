@@ -1,6 +1,12 @@
+[[/images/section-systems.png|alt=English guide]]
+
 # Edge First Deployment & Heterogeneous Robot Self-Test Guide (English)
 
-> [返回 Wiki 首页](Home) · [简体中文版（默认）](Edge-First-Deployment-and-Self-Test-Guide)
+This guide describes an earlier deployment. Check the image and component list for your release.
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [简体中文版（默认）](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide)
+
+---
 
 This guide walks any developer from a fresh Linux edge board (NVIDIA Jetson, industrial mini-PC, or SBC) to a verified, running **DSH Edge Agent ROS** (`deploy/robot`) installation — ending with an automated ROS 2 bringup self-test before issuing natural-language tasks.
 
@@ -231,27 +237,31 @@ Follow this 4-step pattern without modifying the host core:
 ## 6. Common QA & Troubleshooting
 
 ### Q1: `docker compose build` times out on `registry-1.docker.io`
-**Cause:** Direct Docker Hub access is slow or blocked in your network region.  
+**Cause:** Direct Docker Hub access is slow or blocked in your network region.
 **Fix:** Set `EDGE_ROS_BASE=docker.m.daocloud.io/library/ros:humble-ros-base`, `UBUNTU_MIRROR=http://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports` (use `ubuntu` instead of `ubuntu-ports` on x86_64), and `ROS_MIRROR=http://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu` in `~/edge-site/site.env`.
 
 ### Q2: Containers are `Up`, but `ros2 node list` or self-test cannot see host chassis/sensor topics
-**Cause:** DDS mismatch between host drivers and containers.  
+**Cause:** DDS mismatch between host drivers and containers.
 **Fix:** Check the running host driver's environment (`tr '\0' '\n' < /proc/<DRIVER_PID>/environ | grep -E 'ROS_|RMW_'`) and verify all three match in `~/edge-site/site.env`:
 - `EDGE_ROS_DOMAIN_ID` (e.g., `61`)
 - `EDGE_ROS_LOCALHOST_ONLY` (e.g., `1`)
 - `EDGE_RMW` (`rmw_fastrtps_cpp` for default ROS 2 Humble, or `rmw_cyclonedds_cpp` if host uses CycloneDDS).
 
 ### Q3: `agent` container fails to start with `mkdirat .../etc/edge/plugins/runtime: read-only file system`
-**Cause:** The parent `./plugins` directory is mounted read-only (`:ro`) and the nested `plugins/runtime` mountpoint directory did not exist on the host yet.  
+**Cause:** The parent `./plugins` directory is mounted read-only (`:ro`) and the nested `plugins/runtime` mountpoint directory did not exist on the host yet.
 **Fix:** Run `mkdir -p ~/edge-agent-ros/plugins/runtime` and re-run `docker compose ... up -d`.
 
 ### Q4: `edge-adapter-wheeled` restarts with `ValueError: unknown_operating_mode:...`
-**Cause:** `EDGE_ADAPTER_MODE` in `site.env` is not declared in `ros_adapter/manifests/<profile>.json`.  
+**Cause:** `EDGE_ADAPTER_MODE` in `site.env` is not declared in `ros_adapter/manifests/<profile>.json`.
 **Fix:** Use one of the manifest's valid operating modes: `attended_micro_motion` (safest initial mode), `campus_autonomy`, or `frontier_direct_control`.
 
 ### Q5: Board runs out of RAM or has port conflicts (`8765` / `8090` already in use)
-**Cause:** Legacy experiment containers or old web-remote services are still running.  
+**Cause:** Legacy experiment containers or old web-remote services are still running.
 **Fix:** Run `docker ps -a` and `ss -tlnp | grep -E '8765|8090'`, stop obsolete stacks, and run `docker system prune -af --volumes` to reclaim disk and RAM.
 
 ### Q6: How do I add Cloud Frontier Models (`Claude` / `GPT-Astra` / `Gemini` / `DeepSeek`) later?
 Put your key files in `~/edge-site/secrets/` (`chmod 600`), add `EDGE_ANTHROPIC_KEY_FILE` / `EDGE_OPENAI_KEY_FILE` to `~/edge-site/site.env`, and append `-f compose/frontier-brain.yaml` to your `docker compose` command. See [[Cloud-Frontier-Brain-and-Direct-Control]].
+
+---
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[编排与执行 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)

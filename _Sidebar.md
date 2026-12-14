@@ -1,22 +1,29 @@
-### Edge Agent ROS (`v1.0.0`)
+### [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)
 
-* [项目概览 (Home)](Home)
-* [边缘端首次部署与自检 QA](Edge-First-Deployment-and-Self-Test-Guide)
-* [ROAM 交互展示主页](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/project-page/index.html)
+[项目概览](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　·　[三维模型](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
 
-#### 核心设计与理论
-* [DSH 具身架构与双轨宿主](Architecture-and-DSH-Harness)
-* [六层语义图谱与 ROAM 对比](Six-Layer-Semantic-Atlas-and-ROAM)
-* [五层具身导航核心 (L4→L0)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/architecture/navigation-core.md)
+**01　研究**
 
-#### 自主闭环与硬件适配
-* [三阶段全自然语言闭环](Three-Stage-Autonomy-Closed-Loop)
-* [异构 ROS 与 SLAM 无关适配](Heterogeneous-ROS-Adapter-and-SLAM)
-* [云端智脑自修复与直接控车](Cloud-Frontier-Brain-and-Direct-Control)
-* [实车上车与工程治理规范](Real-Robot-Field-Bringup-and-Governance)
+- [论文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
+- [分时仿真与数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
+- [持续学习](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+- [英文摘要与附录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
+- [版本与下载](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
-#### 研发速查入口
-* [全系统精读与排障手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/architecture/system-study-and-troubleshooting.md)
-* [代码·分支·Tag·AI 规范](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/engineering-governance.md)
-* [变更记录 (CHANGELOG)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/CHANGELOG.md)
-* [全部 SDD 规格 (001–069)](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs/specs)
+**02　系统**
+
+- [架构与执行权限](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)
+- [语义地图](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Six-Layer-Semantic-Atlas-and-ROAM)
+- [任务流程](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Three-Stage-Autonomy-Closed-Loop)
+- [模型协作](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Cloud-Frontier-Brain-and-Direct-Control)
+
+**03　工程**
+
+- [ROS 与 SLAM](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Heterogeneous-ROS-Adapter-and-SLAM)
+- [部署与自检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide)
+- [现场联调](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Real-Robot-Field-Bringup-and-Governance)
+- [English guide](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide-EN)
+
+---
+
+[GitHub](https://github.com/SUSTechWLA/edge-agent-ros)　·　[旧版首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Archive-v1)

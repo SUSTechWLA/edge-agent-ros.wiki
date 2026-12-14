@@ -1,6 +1,10 @@
+[[/images/section-runtime.png|alt=编排与执行]]
+
 # 系统核心架构与 DSH 双轨具身运行时
 
-[返回 Wiki 首页](Home) · [源码级全系统精读手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/architecture/system-study-and-troubleshooting.md) · [插件开发规范](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/plugin-development.md)
+谁可以提出计划，谁能让机器人动起来？从任务所有权、运行时服务与操作回执看执行边界。
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [源码级全系统精读手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/architecture/system-study-and-troubleshooting.md) · [插件开发规范](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/plugin-development.md)
 
 ---
 
@@ -49,4 +53,8 @@
 
 [[/images/wiki-l4-l0-stack.png|alt=Edge Agent ROS 五层具身导航与控制栈（L4 → L0）]]
 
-继续阅读下一章：**[六层交互式语义图谱与 ROAM 论文深度对比 →](Six-Layer-Semantic-Atlas-and-ROAM)**
+继续阅读下一章：**[六层交互式语义图谱与 ROAM 论文深度对比 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Six-Layer-Semantic-Atlas-and-ROAM)**
+
+---
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[地图与语义 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Six-Layer-Semantic-Atlas-and-ROAM)

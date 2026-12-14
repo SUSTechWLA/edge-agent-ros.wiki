@@ -1,0 +1,48 @@
+[[/images/section-proof.png|alt=实验与适用边界]]
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 / 　[论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+
+## 01　连续任务
+
+[[/images/mission-energy.png|alt=模拟电量、补能中断与操作成败的逐窗口记录]]
+
+**[下载 216 行数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)**　 · 　[实验方法与两个时钟](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+
+每个窗口长 20 分钟。折线的首点为初始电量，其余点为窗口末电量。橙点是发生接触中断的补能窗口。底部的每一格是一次物体级判定，橙色表示失抓。
+
+| 记录 | 观测值 | 怎样解释 |
+|---|---:|---|
+| 同一工位前台任务 | 212 / 216 | 初始 4 次失抓全部计入，外部供料，同一条轨迹内的重复观测 |
+| 物理仿真 | 4,061 s | 约 280.87 m 往返，未重置前台底盘与机械臂 |
+| 调度时钟 | 72 h | 等待、练习与补能在静止期间按事件计时 |
+| 模拟补能 | 37 次 | 8 次接触中断，最低模拟电量 35.74% |
+| 丢失动作确认 | 18 次 | 以原操作号对账，1,512 个动作无重复派发 |
+| 单进程资源 | 2 个逻辑核 / 4 GiB | x86 主机，峰值私有提交约 2.31 GiB，未测整板负载 |
+
+CSV 以小时标记窗口起止，带 ms 的列以毫秒计，pct 为百分数，距离和位置误差以米计。active_ms 是实际推进的物理时间。每行剩余时长是静止等待。充电电流和接触来自模拟器，不能据此推算硬件续航。
+
+## 02　学习的收益和损失
+
+| 训练种子 | 基线 ACT | 既有策略 | 新补偿候选 | 新增 / 丢失 | 实际采用 |
+|---|---:|---:|---:|---:|---:|
+| 17 | 36 | 49 | 64 | +17 / −2 | 49 |
+| 43 | 42 | 48 | 69 | +21 / 0 | **69** |
+| 89 | 31 | 46 | 66 | +21 / −1 | 46 |
+
+每行是 72 个组合测试，三个种子共享几何布局。准入由独立验证组决定，表内测试成绩不参与选版。首轮参考板位置造成名义工况误修正，三版均拒绝。表中给出另行登记的第二轮，只有种子 43 获准。详情见[正文 VI.Q](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)。
+
+## 03　边缘计算的限制
+
+在相同的 10 秒观测有效期内，4B 只读规划采用精简协议后由 0/8 变为 6/8，1.5B 由 2/8 变为 0/8。固定句式对照 16/16，覆盖范围仅限预定义表述。首轮推理内存峰值超出预算 16 KiB，预留 128 MiB 后满足原 5 GiB 限制。没有派发任何动作。[模型与观测实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+
+## 04　其他试验及复核入口
+
+| 研究问题 | 证据 |
+|---|---|
+| 复用流程能否减少调用 | [分层实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [实现契约](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S2) |
+| 地图到达与世界坐标是否一致 | [导航与交接](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) · [接收时序](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S5) |
+| 任务中断与恢复如何评分 | [任务续办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S4) |
+| 旧能力是否在更新后丢失 | [视觉策略审计](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) · [新实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) |
+| 哪些结论仍需实机检验 | [实机实验计划](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S7) |
+
+以上为论文配套摘要与选定的分时数据。原始 LAS、传感器帧、模型权重、设备配置、内部运行日志均不随本页发布。分布变化、真实能源曲线、持续热负载与人工接管仍需单独验证。

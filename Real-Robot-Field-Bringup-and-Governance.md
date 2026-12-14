@@ -1,6 +1,10 @@
+[[/images/section-systems.png|alt=现场联调]]
+
 # 实车上车指南、分支版本 Tag 治理与多 AI 开发规范
 
-[返回 Wiki 首页](Home) · [板端操作手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/deploy/robot/README.md) · [代码仓工程规范总纲](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/engineering-governance.md)
+以下为历史工程指南。当前研究任务尚未完成实车验收，请结合对应版本的现场规程阅读。
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [板端操作手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/deploy/robot/README.md) · [代码仓工程规范总纲](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/engineering-governance.md)
 
 ---
 
@@ -64,17 +68,10 @@ sh scripts/robot.sh observe
 - **补丁版本 Tag（`v1.0.1`、`v1.0.2`…）**：实车现场 Bug 修复与参数安全微调。
 - **配套车端与外场命名空间 Tag**：`robot/v1.0.0`（锚定对应 `deploy/robot` 提交）、`field/<robot-id>/<date>-<slug>`（外场路测留档）。所有正式 `v*.*.*` 附注标签由 `python3 scripts/check_release.py` 强制校验与 `src/**/package.xml` `<version>` 完全一致，并触发 GitHub Actions 自动生成 Draft Release。
 
+## 三、更新 Wiki
+
+论文、首页与独立资源跟随 Wiki 仓库的修订记录。更新旧版工程资料时，请检出最新 Wiki、按页比对变更并检查图片与章节链接。旧版批量发布脚本会覆盖同名页面。
+
 ---
 
-## 三、如何将 `docs/wiki/` 一键发布到 GitHub Wiki 页面？
-
-在 GitHub 仓库的 **Settings → Features** 中勾选开启 **Wikis**（首次在网页点一次 *Create the first page* 初始化 `.wiki.git` 仓库），随后在本地执行：
-
-```sh
-git clone https://github.com/<owner>/<repo>.wiki.git ../edge-agent-ros.wiki
-python3 scripts/publish_wiki.py --wiki-repo ../edge-agent-ros.wiki
-cd ../edge-agent-ros.wiki
-git add -A && git commit -m "docs(wiki): sync Edge Agent ROS wiki and bundled images" && git push
-```
-
-`scripts/publish_wiki.py` 会自动从 `../edge-agent-ros.wiki` 的 Git `origin` 远端识别 `<owner>/<repo>`，并将全部引用图片（PNG）自包含拷贝至 `<wiki-repo>/images/` 目录下生成原生 `[[/images/...]]` 标签，兼容公开仓与私有仓。
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[English guide →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide-EN)

@@ -1,6 +1,10 @@
+[[/images/section-runtime.png|alt=任务流程]]
+
 # 三阶段全自然语言自主闭环：自标定 → 空白探索建图 → 口语化长程导航
 
-[返回 Wiki 首页](Home) · [端到端闭环验收报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/end-to-end-autocal-explore-nav.md) · [全流程实录视频](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/artifacts/verification/sdd067-autocal-explore-nav-20261128/autonomy-closed-loop-promo.mp4)
+按标定、建图与多站导航的次序，回看早期教学仿真正反例。
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [端到端闭环验收报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/end-to-end-autocal-explore-nav.md) · [全流程实录视频](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/artifacts/verification/sdd067-autocal-explore-nav-20261128/autonomy-closed-loop-promo.mp4)
 
 ---
 
@@ -49,4 +53,8 @@
 - **室内外无缝消漂交接**：室外段利用单天线 RTK 运动航向与位置观测平滑修正 `map -> odom`（消除 `8.89 m` 注入漂移，消漂率 **`97.5%`**）；进入教学楼门厅 GPS 遮挡区自动切换 `INDOOR_ODOM_HOLD`，实现 **`0.111 m`** 世界真值闭环归位。
 - **零误动作安全边界**：遇到不存在的房间、偏离路网的野地经纬度或死胡同建筑环绕请求，系统在 `0.00 m` 位移处即时拦截并输出结构化诊断（见 [边界拦截截图](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/artifacts/verification/sdd067-autocal-explore-nav-20261128/stage3a-boundary-blocked.png)）。
 
-继续阅读下一章：**[异构机器人 ROS 控制适配层与 SLAM 无关架构 →](Heterogeneous-ROS-Adapter-and-SLAM)**
+继续阅读下一章：**[异构机器人 ROS 控制适配层与 SLAM 无关架构 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Heterogeneous-ROS-Adapter-and-SLAM)**
+
+---
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[模型协作 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Cloud-Frontier-Brain-and-Direct-Control)

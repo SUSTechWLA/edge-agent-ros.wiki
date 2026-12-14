@@ -1,6 +1,10 @@
+[[/images/section-systems.png|alt=ROS 与 SLAM]]
+
 # 异构机器人 ROS 控制适配层与 SLAM 无关架构
 
-[返回 Wiki 首页](Home) · [`ros_adapter` 模块手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/README.md) · [实车就绪与 SLAM 解耦规格 (`SDD-069`)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-069-hardware-autonomy-readiness-and-slam-agnostic-adapter.md)
+更换底盘或定位后端前，先确认消息、坐标系、生命期和控制接口。
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [`ros_adapter` 模块手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/README.md) · [实车就绪与 SLAM 解耦规格 (`SDD-069`)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-069-hardware-autonomy-readiness-and-slam-agnostic-adapter.md)
 
 ---
 
@@ -54,4 +58,8 @@ Edge Agent **绝不在业务规划代码里轮询硬编码进程名**，而是�
 3. **关键 ROS 2 Service 可达性**：校验 `/edge/submit_mission`、`/edge/get_mission`、`/edge/cancel_mission` 与 `/edge/survey/reset_mapping` 是否已注册。
 4. **TF 坐标帧链完整性**：监听 `/tf` 与 `/tf_static` 核实 `odom -> base_foot`（或 `base_link`）及激光子帧连通，并可通过 `--serve --port 8137` 暴露只读 `/health` 与 `/graph` HTTP 探针供运维面板实时查看。
 
-继续阅读下一章：**[实车上车指南、分支版本 Tag 治理与多 AI 开发规范 →](Real-Robot-Field-Bringup-and-Governance)**
+继续阅读下一章：**[实车上车指南、分支版本 Tag 治理与多 AI 开发规范 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Real-Robot-Field-Bringup-and-Governance)**
+
+---
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[部署与自检 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide)

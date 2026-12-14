@@ -1,6 +1,12 @@
+[[/images/section-systems.png|alt=部署与自检]]
+
 # 边缘端首次部署与异构机器人基础自检指南（含 QA）
 
-[返回 Wiki 首页](Home) · [English Version](Edge-First-Deployment-and-Self-Test-Guide-EN) · [实车上车与工程治理](Real-Robot-Field-Bringup-and-Governance) · [系统核心架构与 DSH 插件](Architecture-and-DSH-Harness)
+本页记录早期版本的部署方式。实际使用时须核对目标版本的镜像、组件清单和站点配置。
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [English Version](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide-EN) · [实车上车与工程治理](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Real-Robot-Field-Bringup-and-Governance) · [系统核心架构与 DSH 插件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)
+
+---
 
 本指南面向首次拿到边缘计算板（如 NVIDIA Jetson、工控机或开发板）的研发同事，带你在 **15 分钟内**从零部署 **DSH Edge Agent ROS**（`deploy/robot`），并通过通用 ROS 2 基础自检脚本确认系统就绪，随后即可直接下发自然语言任务。
 
@@ -231,27 +237,31 @@ NL Tasks   : READY
 ## 六、常见 QA 与现场排障手册
 
 ### Q1：`docker compose build` 卡在 `registry-1.docker.io` 超时怎么办？
-**原因**：国内直连 Docker Hub 受限或极慢。  
+**原因**：国内直连 Docker Hub 受限或极慢。
 **解决**：在 `~/edge-site/site.env` 中配置 `EDGE_ROS_BASE=docker.m.daocloud.io/library/ros:humble-ros-base`、`UBUNTU_MIRROR=http://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports`（x86_64 改为 `ubuntu`）及 `ROS_MIRROR=http://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu`。
 
 ### Q2：容器全绿了，但 `ros2 node list` 或自检脚本看不到宿主机底盘/雷达话题？
-**原因**：容器与宿主机的 DDS 域或 RMW 中间件不一致。  
+**原因**：容器与宿主机的 DDS 域或 RMW 中间件不一致。
 **解决**：在宿主机查看底盘驱动环境变量（`tr '\0' '\n' < /proc/<驱动PID>/environ | grep -E 'ROS_|RMW_'`），确保 `~/edge-site/site.env` 中以下三项与宿主机完全一致：
 - `EDGE_ROS_DOMAIN_ID`（如 `61`）
 - `EDGE_ROS_LOCALHOST_ONLY`（如 `1`）
 - `EDGE_RMW`（原生 Humble 默认 `rmw_fastrtps_cpp`，如宿主机改用 CycloneDDS 则填 `rmw_cyclonedds_cpp`）。
 
 ### Q3：`agent` 容器报错 `mkdirat .../etc/edge/plugins/runtime: read-only file system`？
-**原因**：父目录 `./plugins` 以只读（`:ro`）挂载，宿主机上尚不存在嵌套挂载点 `plugins/runtime`。  
+**原因**：父目录 `./plugins` 以只读（`:ro`）挂载，宿主机上尚不存在嵌套挂载点 `plugins/runtime`。
 **解决**：执行 `mkdir -p ~/edge-agent-ros/plugins/runtime` 后重新 `docker compose ... up -d`。
 
 ### Q4：`edge-adapter-wheeled` 反复重启并报 `ValueError: unknown_operating_mode:...`？
-**原因**：`site.env` 中的 `EDGE_ADAPTER_MODE` 不在本体 manifest 声明的模式列表中。  
+**原因**：`site.env` 中的 `EDGE_ADAPTER_MODE` 不在本体 manifest 声明的模式列表中。
 **解决**：改为合法档位：`attended_micro_motion`（首次上车最安全）、`campus_autonomy` 或 `frontier_direct_control`。
 
 ### Q5：板子内存紧张或提示 `8765` / `8090` 端口被占用？
-**原因**：板端残留了历史实验容器或旧版网页遥控服务。  
+**原因**：板端残留了历史实验容器或旧版网页遥控服务。
 **解决**：用 `docker ps -a` 和 `ss -tlnp | grep -E '8765|8090'` 排查并停用旧栈，再执行 `docker system prune -af --volumes` 释放空间与内存。
 
 ### Q6：后续如何接入云端大模型（Claude / GPT-Astra / Gemini / DeepSeek）？
-将 API Key 文件放入 `~/edge-site/secrets/`（`chmod 600`），在 `~/edge-site/site.env` 中配置 `EDGE_ANTHROPIC_KEY_FILE` / `EDGE_OPENAI_KEY_FILE`，并在 `docker compose` 命令后追加 `-f compose/frontier-brain.yaml`。详见 [云端智脑自修复与直接控车](Cloud-Frontier-Brain-and-Direct-Control)。
+将 API Key 文件放入 `~/edge-site/secrets/`（`chmod 600`），在 `~/edge-site/site.env` 中配置 `EDGE_ANTHROPIC_KEY_FILE` / `EDGE_OPENAI_KEY_FILE`，并在 `docker compose` 命令后追加 `-f compose/frontier-brain.yaml`。详见 [云端智脑自修复与直接控车](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Cloud-Frontier-Brain-and-Direct-Control)。
+
+---
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[现场联调 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Real-Robot-Field-Bringup-and-Governance)

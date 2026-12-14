@@ -1,6 +1,10 @@
+[[/images/section-runtime.png|alt=地图与语义]]
+
 # 六层交互式语义图谱与 ROAM 论文深度对比
 
-[返回 Wiki 首页](Home) · [架构总览](Architecture-and-DSH-Harness) · [六层交互地图规格 (`SDD-068`)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-068-six-layer-interactive-map-workbench.md)
+从可通行空间到语义地标，分层查看导航所需的空间证据。
+
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [架构总览](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness) · [六层交互地图规格 (`SDD-068`)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-068-six-layer-interactive-map-workbench.md)
 
 ---
 
@@ -81,4 +85,8 @@ C_{\text{base}}(p) + w_r R(p) + w_p \cdot \mathbb{I}[\text{has\_preferred}] \cdo
 [[/images/06-map-topology-building-loop.png|alt=第6层 拓扑路网与建筑环绕]]
 - **交互能力**：可视化展示室内走廊、出入口门廊与室外校园步道的连通图（`walk_graph`）及建筑物多边形（`structures`）。点击任意建筑即可预览顺时针/逆时针环绕有向边，若该建筑处于死胡同断环区域则直接高亮拦截原因。
 
-继续阅读下一章：**[三阶段全自然语言自主闭环实录 →](Three-Stage-Autonomy-Closed-Loop)**
+继续阅读下一章：**[三阶段全自然语言自主闭环实录 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Three-Stage-Autonomy-Closed-Loop)**
+
+---
+
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[任务流程 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Three-Stage-Autonomy-Closed-Loop)
