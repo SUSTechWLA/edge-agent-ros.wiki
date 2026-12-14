@@ -5,6 +5,7 @@
 **01　研究**
 
 - [论文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
+- [72 h 任务回放](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)
 - [分时仿真与数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
 - [持续学习](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 - [英文摘要与附录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)

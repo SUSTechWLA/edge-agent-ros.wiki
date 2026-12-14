@@ -2,11 +2,20 @@
 
 ## 从底盘到夹爪
 
-[[/images/edge-hero.png|alt=Edge Agent ROS 轮臂三维模型]]
+[[/images/mission-replay.gif|alt=交互应用演示，轮臂旋转、分解、线框与时间轴回放]]
 
-**[下载交互式模型 · ZIP](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)**　 · 　[查看旋转演示](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[阅读轮臂试验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+**[下载交互式模型 · ZIP](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)**　 · 　[在线展开任务记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)　 · 　[阅读轮臂试验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 
-解压后用支持 WebGL 2 的浏览器打开 **Edge-Agent-ROS-3D.html**。全部模型与渲染代码已内嵌，断网也能查看。拖动改变视角，用滚轮或双指缩放。选择“线框”查看几何结构，选择“俯视”查看底盘布局。
+解压后用支持 WebGL 2 的浏览器打开 **Edge-Agent-ROS-3D.html**。全部模型与渲染代码已内嵌，断网也能查看。拖动改变视角，用滚轮或双指缩放。选择“分解结构”展开底盘、机械臂与感知组件。选择“线框”查看内部几何，“复位”回到初始视角。
+
+**回到第 4 个窗口**　播放或拖动电量曲线，按方向键逐次查看。点击事件可直接跳到失抓、练习、切换策略、充电中断与任务结束。数字来自 216 条仿真记录，三维模型仅展示机构关系。
+
+<details>
+<summary>打开静态结构图</summary>
+
+[[/images/edge-hero.png|alt=Edge Agent ROS 轮臂概念模型]]
+
+</details>
 
 | 从哪里看 | 设计表达 | 对应系统问题 |
 |---|---|---|

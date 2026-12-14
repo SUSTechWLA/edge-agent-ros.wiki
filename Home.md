@@ -2,9 +2,20 @@
 
 <div align="center">
 
-**[三维模型](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)　 / 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 / 　[系统架构](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)　 / 　[源代码](https://github.com/SUSTechWLA/edge-agent-ros)**
+**[3D 交互](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)　 / 　[任务回放](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)　 / 　[研究论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 / 　[系统架构](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)　 / 　[源代码](https://github.com/SUSTechWLA/edge-agent-ros)**
 
 </div>
+
+**[↓ 下载离线交互页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)**　解压打开 HTML，旋转轮臂、分解结构，拖动 72 h 时间轴。
+
+<details>
+<summary><strong>▶ 在这里看交互演示</strong>　·　分解、线框与关键事件</summary>
+
+[[/images/mission-replay.gif|alt=轮臂分解和五个事件的交互演示]]
+
+[免下载查看全部 216 个窗口 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)
+
+</details>
 
 ## 一条任务，三次判断
 
@@ -22,6 +33,24 @@
 [[/images/mission-energy.png|alt=216 个窗口的模拟电量曲线，前四次失抓，更新后连续完成 212 次，充电中断 8 次]]
 
 同一任务经历了 37 次模拟补能和 18 次动作回执丢失。逐条复核 1,512 段动作，没有发现重复派发。**72 小时是调度时长**，其中移动、补料、抓放与复位推进了 4,061 秒物理仿真。静止等待和充电按事件推进。
+
+<details>
+<summary><strong>04　为什么找到回执，仍然算失败？</strong></summary>
+
+机械臂抬升时确认消息丢失。系统按原操作号查到执行记录，没有再抓一次。独立观测却发现夹爪没有持续握住工件。这次对账证明了动作已执行，物体交付仍记为失败。
+
+[展开对账记录 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay#receipt)
+
+</details>
+
+<details>
+<summary><strong>18　第一次充电中断时，电量如何变化？</strong></summary>
+
+模拟电量从 36.51% 变为 44.04%。中途中断的 30 秒只扣耗电，重新确认接触和电流后才续办。窗口末的净变化还计入了行驶、操作和静止等待。
+
+[对照补能数据 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay#charge)
+
+</details>
 
 [查看实验条件与失败记录 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 · 　[下载逐窗口 CSV](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)
 

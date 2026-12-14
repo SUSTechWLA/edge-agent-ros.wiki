@@ -6,7 +6,7 @@
 
 [[/images/mission-energy.png|alt=模拟电量、补能中断与操作成败的逐窗口记录]]
 
-**[下载 216 行数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)**　 · 　[实验方法与两个时钟](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+**[展开 216 个窗口](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)**　 · 　**[下载 216 行数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)**　 · 　[实验方法与两个时钟](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 
 每个窗口长 20 分钟。折线的首点为初始电量，其余点为窗口末电量。橙点是发生接触中断的补能窗口。底部的每一格是一次物体级判定，橙色表示失抓。
 
