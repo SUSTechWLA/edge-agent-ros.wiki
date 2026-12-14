@@ -1,1 +1,1 @@
-**EDGE AGENT ROS**　 / 　[主页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 · 　[研究](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 · 　[GitHub](https://github.com/SUSTechWLA/edge-agent-ros)
+[Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros)　 · 　[项目站](https://sustechwla.github.io/edge-agent-ros/)　 · 　[文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)　 · 　[报告勘误](https://github.com/SUSTechWLA/edge-agent-ros/issues/new?template=evidence.yml)

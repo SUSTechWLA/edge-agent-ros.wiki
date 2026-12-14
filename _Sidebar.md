@@ -4,6 +4,8 @@
 
 **[交互官网 ↗](https://sustechwla.github.io/edge-agent-ros/)**　·　[3D 回放](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
 
+[快速上手](https://github.com/SUSTechWLA/edge-agent-ros#快速运行)　·　[开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)
+
 **01　研究**
 
 - [论文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
