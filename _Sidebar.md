@@ -2,7 +2,7 @@
 
 [项目概览](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　·　[回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
 
-**[交互官网 ↗](https://sustechwla.github.io/edge-agent-ros/)**　·　[仿真回放](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)
+**[交互官网 ↗](https://sustechwla.github.io/edge-agent-ros/)**　·　[**打开 XLeRobot 第 009 窗**](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-9)
 
 [快速上手](https://github.com/SUSTechWLA/edge-agent-ros#快速运行)　·　[开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)
 

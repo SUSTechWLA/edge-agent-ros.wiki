@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[**XLeRobot 复跑**](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-high)　 · 　[SO-101 长程回放](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)　 · 　[手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 · 　[文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)　 · 　[English](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md)
+[**打开 XLeRobot 第 009 窗**](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-9)　 · 　[SO-101 长程回放](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-4)　 · 　[手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 · 　[文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)　 · 　[English](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md)
 
 </div>
 
@@ -18,7 +18,7 @@ XLeRobot 的右臂从低位接近时会碰落工件。切换到高位接近，�
 
 在第 4 个窗口，工件最终落位合格，夹爪闭合时却缺少固定指接触。机器人按原操作号找回回执，保留这次抓持失败，随后触发练习。切到第 5 个窗口，对照腕部相机和接触记录，看新策略首次通过完整核验。
 
-[04　抓持未通过](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-4)　 · 　[05　换版后通过](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-5)　 · 　[18　充电中断](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-18)
+[04　抓持未通过](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-4)　 · 　[05　换版后通过](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-5)　 · 　[18　充电中断](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-18)
 
 [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)　 · 　[旋转查看 XLeRobot](https://sustechwla.github.io/edge-agent-ros/)
 
