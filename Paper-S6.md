@@ -56,11 +56,25 @@
 
 令 $Y^{a}_{is}$ 为布局 $i$ 和种子 $s$ 下策略 $a$ 的交付指示。对每一对策略先计算同布局的种子平均差，再在布局之间取平均。
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s6-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s6-01-dark.png">
+<img width="610" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s6-01.png" alt="式（S6.1），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S6.1） · 查看 TeX 源码</summary>
+
+```tex
 d_i(a,b)=\frac{1}{3}\sum_s(Y^a_{is}-Y^b_{is}),\qquad
 \widehat\Delta(a,b)=\frac{1}{24}\sum_{i=1}^{24}d_i(a,b).
 \tag{S6.1}
 ```
+
+</details>
 
 **表 S6-4　未见组合任务的逐种子成功数。单元分母均为 24。**
 
@@ -77,10 +91,24 @@ d_i(a,b)=\frac{1}{3}\sum_s(Y^a_{is}-Y^b_{is}),\qquad
 
 设 $E$ 为版本父子边， $U(v)$ 为版本 $v$ 直接使用的示范标识，待纠正样本为 $h$ 。先标记直接依赖该样本的版本，再逐轮扩张隔离集合。
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s6-02.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s6-02-dark.png">
+<img width="690" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s6-02.png" alt="式（S6.2），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S6.2） · 查看 TeX 源码</summary>
+
+```tex
 Q_0=\{v:h\in U(v)\},\qquad Q_{j+1}=Q_j\cup\{v:\exists u\in Q_j,\ (u,v)\in E\}.
 \tag{S6.2}
 ```
+
+</details>
 
 有限依赖图上的集合单调扩张，至多增加版本总数次后稳定。对路径长度归纳可知，任何从直接受影响版本可达的后代都会被标记。若训练时混入未登记示范、跨版本共享缓存或从其他模型蒸馏而无依赖边，此结论并不保证完整撤回。恢复旧摘要证明运行时选择改变，未证明被撤回模型已经遗忘该样本。
 

@@ -34,11 +34,25 @@
 
 令 $s_t$ 为时段 $t$ 开始时尚未出现任何一类首次事件的概率， $h_{j,t}$ 为在这一条件下时段内首次发生 $j$ 的概率。不同首次事件互斥，因而
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/discussion-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/discussion-01-dark.png">
+<img width="550" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/discussion-01.png" alt="式（24），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（24） · 查看 TeX 源码</summary>
+
+```tex
 P_j(H)=\sum_{t=1}^{H}s_t h_{j,t},\qquad
 \sum_{j\in\{F,C,B\}} P_j(H)+s_{H+1}=1 .
 \tag{24}
 ```
+
+</details>
 
 式 (18) 可以代入其中的违规分支，前提是每个时段只考察一次恢复决定，并且以同一个作用点定义违规。完整推导与失联时的上下界见 [S1.9](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S1#first-event)。这一定义改变了对四站换版负例的解释。保留前两站并正确拒绝继续，是对失效输入的恰当反应，整单仍然没有完成。仅有缺失观测时则不能把工单直接分配到终止类别。
 

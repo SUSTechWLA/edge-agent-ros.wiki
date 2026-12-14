@@ -90,17 +90,45 @@
 
 给定有效固定解位置 $b_i$ 与连续轨迹 $a_i$ ，扣除杆臂并去中心后，以二维旋转和平移求解配准。目标函数及最优平移为
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-01-dark.png">
+<img width="520" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-01.png" alt="式（S2.1），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S2.1） · 查看 TeX 源码</summary>
+
+```tex
 \min_{R\in SO(2),t}\sum_i\|Ra_i+t-b_i\|_2^2,\qquad t^\ast=\bar b-R^\ast\bar a.
 \tag{S2.1}
 ```
 
+</details>
+
 将平移代回，令 $U\Sigma V^\top$ 为 $\sum_i(a_i-\bar a)(b_i-\bar b)^\top$ 的奇异值分解，最大化旋转后的相关项可得
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-02.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-02-dark.png">
+<img width="382" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-02.png" alt="式（S2.2），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S2.2） · 查看 TeX 源码</summary>
+
+```tex
 R^\ast=V\operatorname{diag}(1,\det(VU^\top))U^\top .
 \tag{S2.2}
 ```
+
+</details>
 
 行列式修正确保旋转不发生镜像。所有位置都相同时，中心化矩阵为零，任一航向对应相同代价。非零跨度只能排除这个极端退化情形，不能单独保证时间同步和路线方向准确。正文式 (13) 表明，离原点较远的目标会放大微小航向差。
 
@@ -120,11 +148,25 @@ R^\ast=V\operatorname{diag}(1,\det(VU^\top))U^\top .
 
 **可复算的充电判据。** 以同一单位给定当前电量 $b$ 、单位里程消耗 $c$ 、候选距离 $d_i$ 和保留电量 $b_{\min}$ 。先去除不可用设施，再对其余符合储备的候选取最近距离。
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-03.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-03-dark.png">
+<img width="657" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s2-03.png" alt="式（S2.3），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S2.3） · 查看 TeX 源码</summary>
+
+```tex
 I=\{i:\mathrm{available}_i=1,\ b-cd_i\ge b_{\min}\},\qquad
 i^\ast\in\operatorname{argmin}_{i\in I} d_i .
 \tag{S2.3}
 ```
+
+</details>
 
 当 $I$ 为空时返回停等。并列最小时需要事先约定破同分规则或请求消歧。等号恰好满足要求，低于门限 0.01 的输入不满足要求。计量单位变换本身必须验证，否则即使符号求解器完全正确，接受条件也会改变。
 

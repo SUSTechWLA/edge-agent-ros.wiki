@@ -10,13 +10,39 @@
 
 令 $X_t$ 为执行前可见的抓取端与放置端图像位移， $Y_t=1$ 表示第 $t$ 道工序经物理核验失败， $\mathcal F_{t-1}$ 为此前的观测与结果。以 $b=0.25$ 为可接受失败率上界，检验下列条件假设
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/continual-learning-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/continual-learning-01-dark.png">
+<img width="503" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/continual-learning-01.png" alt="公式，点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>公式 · 查看 TeX 源码</summary>
+
+```tex
 H_0:\quad \Pr(Y_t=1\mid\mathcal F_{t-1},X_t)\le b,\qquad t=1,\ldots,256.
 ```
 
+</details>
+
 检验 $j$ 在第 $m_j$ 项后开始，其纳入规则 $`I_{jt}\in\{0,1\}`$ 在观察 $Y_t$ 之前确定。令 $`U=\{0.20,0.45,0.70,0.95\}`$ ， $q_u=b+(1-b)u$ ，定义混合似然比
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/continual-learning-02.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/continual-learning-02-dark.png">
+<img width="452" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/continual-learning-02.png" alt="公式，点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>公式 · 查看 TeX 源码</summary>
+
+```tex
 E_{j,n}=\frac{1}{4}\sum_{u\in U}
 \prod_{t=m_j+1}^{n}
 \left[
@@ -24,6 +50,8 @@ E_{j,n}=\frac{1}{4}\sum_{u\in U}
 \left(\frac{1-q_u}{1-b}\right)^{1-Y_t}
 \right]^{I_{jt}}.
 ```
+
+</details>
 
 整体检验从首项开始并纳入全部工序。另在 $m_k=2^{k+1}$ 、 $k=1,\ldots,6$ 时启动两个检验。第一个纳入此后所有工序，避免早期大量成功掩盖新失效。第二个在前 $m_k$ 项中沿两坐标轴遍历相邻不同取值的中点，选取基尼不纯度下降最大的切分，冻结失败率较高的一侧。无正向下降则省略该检验。区域的拟合样本不进入该区域的检验统计量。
 

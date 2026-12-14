@@ -83,11 +83,25 @@ ROAM 风格后端在准入格上执行 A* 与转角平滑。Nav2 只读后端只
 
 **晋级与撤回。** 令 $\mathcal{T}$ 为目标任务， $\mathcal{K}$ 为要保护的已有任务集合， $S_k(v)$ 为版本 $v$ 在指定验证布局上通过任务 $k$ 的比例。对已有技能按成功率优化时，令 $n_{01}$ 为父版失败而候选成功的布局数， $n_{10}$ 为反向变化数。两版在相同的 $n$ 个布局上评测，配对差值为 $\Delta_k=S_k(v')-S_k(v)=(n_{01}-n_{10})/n$ 。在没有在途任务的发布窗口，晋级的必要条件包括
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-01-dark.png">
+<img width="523" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-01.png" alt="式（23），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（23） · 查看 TeX 源码</summary>
+
+```tex
 A(v')\Rightarrow D(v')\land[\Delta_{\mathcal T}>0]
 \land\left[\min_{k\in\mathcal K}\Delta_k\geq-0.03\right].
 \tag{23}
 ```
+
+</details>
 
 $A$ 表示候选获准晋级， $D$ 表示父版、数据、模型和操作证据有效。每项至少六对布局。本次每项用八对，通过数减少一次即下降 12.5 个百分点，所以每项旧技能的通过数均不得减少。这是任务内的总数约束，不能保证每个布局均保持成功。新注册技能的准入另要求增益至少 15 个百分点。第 VI-F 节两轮均为已有技能优化。验证用于晋级，留出集用于复测。每个候选记录父版本及训练样本。若样本归属被纠正，先隔离直接使用该样本的版本，再沿父子边递归隔离后代。对记录完整、无环的依赖图，按依赖链长度归纳，每个受影响的后代都会进入隔离集合。重启后按摘要加载最近仍有效的祖先。漏记的样本依赖无法通过这一步找回。该操作改变下一次任务可选的策略，已经发生的物理动作仍需独立处置。
 
@@ -97,17 +111,45 @@ $A$ 表示候选获准晋级， $D$ 表示父版、数据、模型和操作证�
 
 **再分配有限的练习次数。** 在预先登记的操作、工件和环境范围内，令 $n_s,w_s$ 分别为同一版本在条件 $s$ 中的有效观测数和成功数。取均匀 Beta 先验，以 $p_s=(w_s+1)/(n_s+2)$ 表示后验均值，以 $u_s=\sqrt{12p_s(1-p_s)/(n_s+3)}$ 表示按先验标准差归一化的不确定度。取最近两个等长窗口，每窗 $h=\min(8,\lfloor n_s/2\rfloor)$ 条，令 $g_s$ 为后一窗口成功率减去前一窗口成功率的正部。无完整窗口时取零。对预算 $B>0$ 和已获准、成本为 $c_i>0$ 的候选 $i$ ，按同一单元内的成本及标识排序，将其前序候选数记为 $j_i$ 。按下列分值由高到低取仍可支付的候选。
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-02.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-02-dark.png">
+<img width="450" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-02.png" alt="公式，点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>公式 · 查看 TeX 源码</summary>
+
+```tex
 q_i=\frac{0.55(1-p_s)+0.30u_s+0.15g_s}{\sqrt{1+j_i}}-0.10\,\frac{c_i}{B}.
 ```
+
+</details>
 
 没有历史观测时 $p_s=1/2,\ u_s=1$ 。因此算法可以探索未见单元，但没有覆盖保证。系数为实验前固定的启发式权重，窗口差衡量近期变化，不能识别额外一次练习的因果收益。与第 IV-F 节的触发规则分开测量，等预算实验对每种选课策略均提供练习机会。
 
 **最后限制更新的影响范围。** 执行记录和训练示范分开保存。任务失败进入能力估计，无法成为成功示范。重放仅从已核验的同域训练成功实例中，按条件轮选历史与边界实例。候选训练后，以式 (23) 的配对计数计算
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-03.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-03-dark.png">
+<img width="320" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/architecture-03.png" alt="公式，点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>公式 · 查看 TeX 源码</summary>
+
+```tex
 F_{\mathrm{loss},k}=\frac{n_{10,k}}{n_{10,k}+n_{11,k}}.
 ```
+
+</details>
 
 其中 $n_{11,k}$ 为前后均成功的布局数。分母为零时该比率不可估计。受保护的非目标旧技能在缺少基线成功时不能据此放行。除式 (23) 外，新增试验要求每项可估计损失率不超过 $1/8$ 。例如，原来通过四项的技能若新增一项又丧失一项，净增益为零，损失率却达到 $1/4$ ，候选将被拒绝。版本账本保留训练示范、父版本与验证布局的依赖。受管练习还记录触发任务与操作号。训练前撤销触发证据会阻止该次练习，之后的更正可否决候选或撤回依赖它的版本。研究用的独立留出评价不具备发布权限。
 

@@ -74,7 +74,19 @@
 
 **重复目标给出与静态配准无关的检验。** 第 1、9 站共享名义目标 $g=(8.2,0)$ m，停车世界位置 $p_1^w,p_9^w$ 相距 4.016734 m。任一把该目标映射到同一世界点的固定变换 $T$ 均满足
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s3-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s3-01-dark.png">
+<img width="574" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s3-01.png" alt="式（S3.1），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S3.1） · 查看 TeX 源码</summary>
+
+```tex
 \begin{aligned}
 \|p_1^w-p_9^w\|_2
 &\leq \|p_1^w-T(g)\|_2+\|p_9^w-T(g)\|_2,\\
@@ -84,6 +96,8 @@
 \end{aligned}
 \tag{S3.1}
 ```
+
+</details>
 
 因此即使重新拟合一个固定世界原点与朝向，也无法把两次停车同时移入 0.12 m 容差。此下界需要目标在两次访问间保持固定，无须假定某个初始配准值正确。它不能单独区分里程计漂移、变换更新或目标投影的影响。仿真里程计和 RTK 都从同一世界位姿生成，世界记录与控制器分开采集，传感器误差来源仍然相关。
 
@@ -204,10 +218,24 @@ A 为同一东门泊位，B1 有宽绕行路线，B2 为无绕行的 1.0 m 窄�
 
 析因扫描每格重建组件，拒绝输出均为零。相位扫描中，以毫秒为单位取 $`\phi\in\{0,\ldots,49\}`$ ，第一次严格超过 500 ms 的评估时刻为
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s3-02.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s3-02-dark.png">
+<img width="438" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s3-02.png" alt="式（S3.2），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S3.2） · 查看 TeX 源码</summary>
+
+```tex
 t_{\mathrm{hold}}(\phi)=\phi+50\left(\left\lfloor\frac{500-\phi}{50}\right\rfloor+1\right).
 \tag{S3.2}
 ```
+
+</details>
 
 这里的 500 ms 是被测包装函数的指令龄期阈值，另有 1.5 s 操作心跳。实验采用合成时间戳，终点是函数返回值。工程记录另列 Linux 微基准 0.0103 µs/拍，未提供同窗口调度、通信和制动测量。
 

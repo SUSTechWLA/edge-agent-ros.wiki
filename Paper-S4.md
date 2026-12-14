@@ -34,11 +34,25 @@
 
 C 让第二个提案者独立作答，仅在分歧时调用选择器。D 在初稿后依次审计和修订。七种配置各覆盖 24 题，168 对输入中的问题摘要、初稿摘要与角色字段逐对相同。C、D 的调用次数不同，故比较的是策略组合。仅在 $S_2$ 内记 $b$ 为 C 错 D 对， $c$ 为 C 对 D 错，净增益 $\Delta=(b-c)/14$ 。双侧精确 McNemar 检验为
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s4-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s4-01-dark.png">
+<img width="444" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s4-01.png" alt="式（S4.1），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S4.1） · 查看 TeX 源码</summary>
+
+```tex
 p=\min\left\{1,\;2^{1-b-c}\sum_{j=0}^{\min(b,c)}
 \binom{b+c}{j}\right\}.
 \tag{S4.1}
 ```
+
+</details>
 
 无不一致对时 $p=1$ 。按七次比较作 Holm 校正。每种配置都复用同一批 14 题，98 个配置与题目组合不能当成 98 个独立场景。
 
@@ -178,11 +192,25 @@ Gemma 完整审计避免了 24 次常规退化，损失 2 次歧义层正确回�
 
 **判据。** 令 $R$ 表示报告成功， $C$ 表示应导航且目标正确， $M$ 表示从绑定至计分时没有漏掉影响目标的换图， $E$ 表示模拟终点误差不大于 0.15 m。记
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s4-02.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s4-02-dark.png">
+<img width="732" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s4-02.png" alt="式（S4.2），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S4.2） · 查看 TeX 源码</summary>
+
+```tex
 T=\sum R C M E,\qquad F=\sum R-T,\qquad
 r_T=T/360,\qquad r_F=F/\sum R.
 \tag{S4.2}
 ```
+
+</details>
 
 $T$ 只计有成功报告的真完成，下称真报。误报率分母为所有成功报告，包含本应停止的回合。没有报告的真到达无法由 $T$ 反推。分母随策略改变，因此同时列出误报数与比例。
 

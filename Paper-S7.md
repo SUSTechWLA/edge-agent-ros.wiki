@@ -64,10 +64,24 @@ H1 的时间区间来自理想固定周期。实际间隔必须从输出日志�
 
 若 $n$ 个独立同分布尝试中一次也未观察到某事件，单侧 95% 精确上界为
 
-```math
+<div align="center">
+<a href="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s7-01.png">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s7-01-dark.png">
+<img width="320" src="https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/equations/s7-01.png" alt="式（S7.1），点击放大，下方可展开 TeX 源码">
+</picture>
+</a>
+</div>
+
+<details>
+<summary>式（S7.1） · 查看 TeX 源码</summary>
+
+```tex
 p_{\mathrm{upper}}=1-0.05^{1/n}.
 \tag{S7.1}
 ```
+
+</details>
 
 即使独立性成立，0/10 对应的上界仍约 25.9%。同一场地重复十次不能代表十个独立场地。主要对照保留失效、启动缺测、中断和接管，另给完整配对与保守赋值的敏感性分析。各场地、工单类型和训练种子分别展示，避免以速度采样数扩充独立分母。
 
