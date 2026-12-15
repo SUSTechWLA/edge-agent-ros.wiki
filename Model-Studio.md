@@ -1,12 +1,12 @@
-## 连续探索，哪一栋楼没进去？
+## 从空图探索到补能续扫
 
-[从起点回放](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=start) · [第一次进楼](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=indoor) · [补扫](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=near) · [返航](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=return) · [查看全图](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=finish)
+[从起点回放](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=start) · [第一次进楼](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=indoor) · [回桩](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=dock) · [充电](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=charge) · [续扫](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=resume) · [最终地图](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=finish)
 
-1. 看左侧总图怎样扩展，再看局部 RGB 点云和金色射线。拖动里程或逐帧查看，两个视图共用同一条记录。倍速按 0.5 m/s 匀速折算。
-2. 关注“已见”与“近距离走访”的差值。端侧技能先通过局部二维观测找前沿，再把没有靠近过的可见区域列为补扫目标。三维点云沿已封存的理想位姿离线生成。
-3. 切换到[平面对照](https://sustechwla.github.io/edge-agent-ros/survey/index.html?mode=planar)。取消单格高差限制后能进入 MW，途中却有 4,282 步高差超过 5 cm。主测保留这一限制，78 个未验证连接的上层也不计入。可达格全部在 1 米内观测过，部分表面仍有遮挡。
+1. 拖动时间轴或逐帧查看。右侧显示局部 RGB 回波，左侧显示按估计位姿在线融合的点。打开「语义」图层，查看通道、狭窄区、开阔区、交叉口和桩位的增量更新。建筑编号来自事后核对。
+2. 关注橙色电量曲线。第一次余量约 29% 时，任务保存位置，沿已见区域回桩。在接触、电流与电量增长均核对通过后，机器人返回暂停格继续。充电阶段里程不变，时间仍前进。
+3. 两组仿真均只使用相对量测和设备回执。局部边界已经过净空筛选，底盘固定朝向，按 10 cm 格平移，模拟器在独立进程持有真实坐标。5 cm 单步高差限制下 MW 入口未连通，78 个未验证车行连接的上层未纳入。
 
-[验收报告和两组证据](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd142-survey.md) · [三维场地](https://sustechwla.github.io/edge-agent-ros/explore/index.html)
+[验收报告和两组证据](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd143-survey.md) · [三维场地](https://sustechwla.github.io/edge-agent-ros/explore/index.html)
 
 ## 另一条任务中，机器人怎样跨楼再回到起点？
 

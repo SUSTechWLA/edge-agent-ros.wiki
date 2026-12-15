@@ -2,11 +2,11 @@
 
 [**看 XLeRobot 从空图扫描园区**](https://sustechwla.github.io/edge-agent-ros/survey/index.html) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [三维场地](https://sustechwla.github.io/edge-agent-ros/explore/index.html) · [研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs) · [English](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md)
 
-## 一张地图怎样从零长出来？
+## 电量不足时，机器人能否回来接着扫？
 
-从 E1 门外出发，端侧 Agent 依靠每站的局部观测决定下一步。XLeRobot 在园区几何仿真中连续行进 **191.89 公里**，进出 33 栋楼的首层，补扫盲区后返回。选择楼号可回到首次到访时刻。点云来自沿轨迹离线模拟的三维首回波，室外来自自采 LAS，室内为补建。
+从 E1 门外出发，XLeRobot 在端侧感知仿真中行进 **207.65 公里**，进出 33 栋楼的首层，完成 37 次回桩续扫。回放将估计位姿、局部回波、累计点云、语义和电量放在一条时间轴上。室外来自自采 LAS，室内为补建。真实充电硬件与实车定位尚未验证。
 
-[首次进楼](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=indoor) · [开始补扫](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=near) · [完成图](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=finish) · [为什么没有进第 34 栋](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd142-survey.md)
+[首次进楼](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=indoor) · [回桩](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=dock) · [充电](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=charge) · [续扫](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=resume) · [完成图](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=finish) · [验收报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd143-survey.md)
 
 ## 跨楼导航时遇到封路，还能自己回去吗？
 
