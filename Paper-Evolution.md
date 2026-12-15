@@ -4,7 +4,7 @@
 
 ## VI. 从候选到下一张工单
 
-[上一节的跨代复核](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning#transfer-audit)追踪了哪些能力在更新后仍然保留。以下四节进一步检验接单进程、参数适用范围、视觉证据和交接条件。各节使用独立实验。开发机上的技能换版未接入跨楼配送任务。
+[上一节的跨代复核](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning#transfer-audit)追踪了哪些能力在更新后仍然保留。以下四节进一步检验接单进程、参数适用范围、视觉证据和动作完成条件。各节使用独立实验。
 
 <a name="evolution"></a>
 
@@ -47,13 +47,11 @@ XLeRobot 从低位接近工件时，固定指在闭爪前碰到工件。把一�
 
 再将差异限定到同一个抓放工具的策略提供者。对六个布局逐一固定起始状态后，几何控制和由几何示范训练的 ACT 均完成六次交付。未经该机体微调的 SmolVLA 六次都执行了接近段，下一段的夹爪目标超出接口范围，均未执行闭爪。此处首先需要复核关节映射和开度标定。把这六次未完成归为失抓，会把输入输出适配问题误交给抓持训练。
 
-### W. 到达收件点后，什么证据允许卸载
+### W. 按压成功后，门能通行吗？
 
-把同一原则用于跨楼运输。常开门场景中，临时管制通报使底盘停车并改道。早期试跑的返程仍沿用受影响的路径，监测程序再次拦停。调度改为检查余下行程中所有受影响的路段后，两组预设工况均走完约 505 m。另一组带门控的运输中，底盘需等待机械臂撤回及两扇门达到开度条件。定点接触试验中，按压在 1.814 s 达标，4.000 s 确认撤臂，至 6.418 s 才满足开度条件。仅凭按压回执会提前放行。
+定点接触试验记录了三个不同的时刻。按压在 1.814 s 达标，机械臂在 4.000 s 确认撤回，两扇门至 6.418 s 才满足开度条件。若仅凭按压回执判定通行，会提前 4.604 s 放行。桌面推箱另行初始化，独立观察物体停止移动后的位移。这两项试验都未检验连续穿门或实机操作。
 
-独立的办公资料配送试验进一步改变交接条件。正常工单携带 650 g 资料包，往返 361.0916 m，在 502.2 s 核对收件岗位和确认回执，505.1 s 开始卸载。分别注入岗位不符、缺失确认，两次均在原核对时刻拒绝卸载，资料包仍在车上。两次拒绝符合交接规则，交付目标均未达成。工单与凭据由实验者给定，人工装卸由事件模拟，未检验自主身份识别或抓取交接。
-
-[复核测量窗口与对照数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#managed-skill) · [查看跨楼配送的交接时刻](https://sustechwla.github.io/edge-agent-ros/player/index.html#handoff) · [核对两次拒收的记录](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d7954/docs/testing/sdd131-office-delivery.md)
+[复核测量窗口与对照数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#managed-skill) · [查看开门接触与撤臂](https://sustechwla.github.io/edge-agent-ros/lab.html#door) · [查看推箱与稳定判定](https://sustechwla.github.io/edge-agent-ros/lab.html#bench)
 
 ---
 

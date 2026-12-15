@@ -1,8 +1,8 @@
 <a name="replay"></a>
 
-# SO-101 · 72 小时历史调度记录
+# 论文数据归档 · 72 小时历史调度记录
 
-[当前跨楼配送仿真](https://sustechwla.github.io/edge-agent-ros/player/index.html) · [实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [持续学习论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) · [最新补充研究](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)
+[当前自主导航回放](https://sustechwla.github.io/edge-agent-ros/missions/index.html) · [实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [持续学习论文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) · [最新补充研究](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)
 
 **工件放对了，为什么还判失败？** [第 4 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/mission-windows.csv?plain=1#L5)的固定指未在闭爪时接触工件，抓持核验失败，随后触发练习。[第 5 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/mission-windows.csv?plain=1#L6)首次采用晋级策略，完整核验通过。
 
@@ -16,7 +16,7 @@
 
 > **仿真范围**　自采外场扫描重建的同一处工位，环境逐次补料。72 小时是调度时长，其中移动、补料、抓放与回位共推进 **4,061 秒**物理仿真。学习、补能及静止等待按事件计时。
 
-原始视频未保存。历史离线包使用原始控制指令在 MuJoCo 中重渲染前置、腕部与外部视角。当前在线播放器仅展示跨楼配送。
+原始视频未保存。历史离线包使用原始控制指令在 MuJoCo 中重渲染前置、腕部与外部视角。这些窗口仅用于复核历史论文，与官网跨楼导航录像独立计时。
 
 [下载逐窗口 CSV](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/mission-windows.csv)　 · 　[历史离线包 ZIP](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)（[完整解压说明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio#offline)）
 

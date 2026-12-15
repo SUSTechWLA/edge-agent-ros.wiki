@@ -1,10 +1,19 @@
 [[/images/xlerobot-orbit.webp|alt=Edge Agent ROS · XLeRobot 前置双臂模型]]
 
-[**看跨楼配送仿真**](https://sustechwla.github.io/edge-agent-ros/player/index.html) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [最新补充研究](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution) · [开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs) · [English](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md)
+[**看 XLeRobot 从空图出发**](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=mapping) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [三维场地](https://sustechwla.github.io/edge-agent-ros/explore/index.html) · [研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs) · [English](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md)
 
-## 西楼没有确认收件，机器人会卸载吗？
+## 走过的路被挡住了，还能自己回去吗？
 
-XLeRobot 从东楼出发，把 650 克的会议资料送往西楼。先看[封路后停车绕行](https://sustechwla.github.io/edge-agent-ros/player/index.html#detour)，再看[收件核对](https://sustechwla.github.io/edge-agent-ros/player/index.html#handoff)。正常工单交接后空载返岗，仿真往返 361.09 米。另两次试验分别给错岗位和省去接收确认，机器人均保留了资料。见[配送记录与拒收试验](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd131-office-delivery.md)。
+给机器人一句话，让它探索楼内外、保存地图、访问两个地标，再回到起点。工单里没有目标坐标。第 142 轮仿真中，XLeRobot 从 G8 出楼，进入 G4，再沿自己建的图返航。全程 49.08 米，最终距起点 3.47 厘米。
+
+| 从这里看 | 观察机器人如何判断 |
+| --- | --- |
+| [自主选点](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=outside) | 切换当前帧与累计点云，对照地图修订和未知格，查看下一站如何选出。 |
+| [受阻重算](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=blocked) | 新扫描否决旧路径，机器人停稳后重新规划。第 142 轮由本地确定性流程完成恢复。 |
+| [重启续办](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=restart) | 执行回执中断后，Agent 重启并按原操作号核对进度。 |
+| [本地模型参与的七次往返](https://sustechwla.github.io/edge-agent-ros/missions/index.html#endurance) | 第 146 轮录像中，90.89 秒遇阻，94.84 秒本地模型读二维栅格后建议重规划。109.17 秒通过新观测与规划复核，网关才再次派发。 |
+
+室外来自自采 LAS 重建，室内为仿真补建。两次录像分别记录独立运行。[逐层查看 112 层与室外区域](https://sustechwla.github.io/edge-agent-ros/atlas/index.html) · [核对六次运行和三次失败](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd141-missions.md)
 
 ## 比上一版好，早期技能还在吗？
 
@@ -12,10 +21,8 @@ XLeRobot 从东楼出发，把 650 克的会议资料送往西楼。先看[封�
 
 ## 如何判断新技能真的生效？
 
-[最新论文补充](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)对照固定首版、逐代重启和受管常驻三种接入方式，分别检查换版、撤回和计算结果。这组开发机试验与上面的配送仿真独立。
+[最新论文补充](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)对照固定首版、逐代重启和受管常驻三种接入方式，分别检查换版、撤回和计算结果。这组开发机试验与上面的导航仿真独立。
 
 [论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [下载论文与插图](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip)
 
-## 旧实验与使用说明
-
-[SO-101 逐窗记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay) · [XLeRobot 高低位对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio#history) · [历史离线包](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio#offline) · [启动仿真](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/handbook.md#快速运行) · [许可与非商业使用范围](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)
+[启动仿真](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/handbook.md#快速运行) · [软件许可](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)

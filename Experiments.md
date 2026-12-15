@@ -2,6 +2,18 @@
 
 [项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 / 　[论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 
+## 自主建图与跨楼导航
+
+[从空图出发](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=mapping) · [核对受阻与恢复](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=blocked) · [本地模型建议](https://sustechwla.github.io/edge-agent-ros/missions/index.html#endurance) · [六次验收结果](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd141-missions.md)
+
+| 实验 | 观察结果 | 验证范围 |
+| --- | --- | --- |
+| 第 142、143 轮 | 分别行驶 49.08 米和 55.29 米。两轮各遇阻两次、重启一次，最终都返回起点。 | XLeRobot 在 G8、G4 首层及其间室外道路连续行驶。模型关闭。 |
+| 第 146 轮 | 七次往返，16 次穿门。运行期间本地模型提出一次重规划建议。52 页共 6,546 条导航事件与原始数据库一致。 | 独占仿真资源，控制与模型均离线。第 141 轮归档失败，第 144、145 轮在并行负载下未通过。 |
+| [逐层探索](https://sustechwla.github.io/edge-agent-ros/atlas/index.html) | 112 个室内楼层自由车心格全部观测，室外覆盖 99.3644%。 | 113 组独立二维试验采用理想位姿，未验证整车连续跨层。 |
+
+自采 LAS 用于重建室外环境，楼内结构由仿真补建。x86 限额试验仍需在 Orin NX 上验证。以下论文数据独立统计。
+
 ## 持续进化的三组对照
 
 | 问题 | 结果 | 复查 |
@@ -10,7 +22,7 @@
 | 候选成绩能否直接计入收益？ | XLeRobot 在 48 个仿真布局中通过 45 个。按组保留两组原策略后，同批计分为 32/48。 | [VI-U 选版](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution) |
 | 撤回后是否还会派发？ | 固定目录组 5/5，逐代重启组和受管常驻组均为 0/5。常驻换版首单较快，常态请求较慢。 | [VI-T 开发机测量](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution) |
 
-[下载三组复核材料](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution.zip) · [逐项实验方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#managed-skill) · [计时箱运输中封路后多久停稳？](https://sustechwla.github.io/edge-agent-ros/lab.html#alert)
+[下载三组复核材料](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution.zip) · [逐项实验方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#managed-skill)
 
 ## XLeRobot　历史同条件复跑
 

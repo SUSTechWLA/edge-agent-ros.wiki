@@ -1,16 +1,18 @@
 ### [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)
 
-[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [**跨楼配送仿真**](https://sustechwla.github.io/edge-agent-ros/player/index.html) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
+[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [**跨楼自主导航**](https://sustechwla.github.io/edge-agent-ros/missions/index.html) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
 
 [快速上手](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/handbook.md#快速运行) · [开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)
+
+- [受阻后的判断](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=blocked)
+- [本地模型与七次往返](https://sustechwla.github.io/edge-agent-ros/missions/index.html#endurance)
+- [逐层建图](https://sustechwla.github.io/edge-agent-ros/atlas/index.html)
+- [自主导航验收](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd141-missions.md)
 
 **01　研究**
 
 - [论文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
 - [最新补充 · 技能换版与撤回](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)
-- [配送与拒收试验](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd131-office-delivery.md)
-- [历史工位与离线包](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio#offline)
-- [72 小时逐窗记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)
 - [实验与数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
 - [持续学习](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
 - [英文摘要与附录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
