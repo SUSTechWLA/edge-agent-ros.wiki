@@ -14,7 +14,7 @@
 
 **端侧任务从接单到复用**　[补充实验 S8](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S8) 逐项核对 161 米长线的到站与停稳、同一录制上的 36 个请求，以及两次示范后更换对象和句式的结果。S8 为在线增补，下载包保留 Wiki 03 原版。
 
-**充电后，机器人继续扫到了新区域吗？**　[补充实验 S10](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/thesis/SDD-144-raw-sensor-survey.md) 记录了撤去模拟器提供的位移和通行边界后的结果。首批四次 5 Wh 仿真中，三次仅在首轮重返后扩展了地图，另一次在充电时因定位回执缺失而中止。S10.5 新增的两次复测均完成首轮续扫，第二轮没有新增覆盖。原始传感器闭环尚未通过全园建图验收。[逐帧查看补能和停机过程](https://sustechwla.github.io/edge-agent-ros/survey/raw.html)。本节为在线增补。
+**充电后，机器人继续扫到了新区域吗？**　[补充实验 S10](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/thesis/SDD-144-raw-sensor-survey.md) 记录了撤去模拟器提供的位移和通行边界后的结果。首批四次 5 Wh 仿真中，三次仅在首轮重返后扩展了地图，另一次在充电时因定位回执缺失而中止。S10.5 两次复测都只在首轮新增覆盖。S10.6 四次复测共重返七次，六次有新增，其中一次仅增加一个栅格。原始传感器闭环尚未通过全园建图验收。[逐帧查看补能和停机过程](https://sustechwla.github.io/edge-agent-ros/survey/raw.html)。本节为在线增补。
 
 ## 章节
 
