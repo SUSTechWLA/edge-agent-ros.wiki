@@ -4,7 +4,7 @@
 
 *Deterministic-First Embodied Autonomy: Authority Separation, Skill Consolidation, and Continual Improvement*
 
-**研究手稿**　2026-12-15　 · 　[下载论文、11 幅原图与补图及数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip)　 · 　[版本与引用](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+**研究手稿**　2026-12-15 · Wiki 03　 · 　[下载论文、11 幅原图与补图及数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip)　 · 　[版本与引用](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 研究从三个问题出发。模型提出的计划，谁有权执行？一项动作有了回执，怎样知道任务真的完成？学习完成以后，怎样量出新获得和丢失的能力？
 
@@ -22,13 +22,13 @@
 | [V　分层实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) | [S3　标定与巡航](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S3) |
 | [VI.A–O　执行与学习验证](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) | [S4　语义决策与续办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S4) |
 | [VI.P–S　持续学习与端侧推理](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) | [S5　受理与终点复核](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S5) |
-| [VI.T–W　持续进化与任务核验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution) | [S6.7–8　换版、移动操作与交付](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#managed-skill) |
+| [VI.T–W　持续进化与任务核验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution) | [S6.7–9　换版、移动操作与历史复核](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#managed-skill) |
 | [VII–VIII　讨论与结论](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Discussion) | [S6　视觉策略与执行审计](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) |
 | [参考文献](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-References) | [S7　现场试验方案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S7) |
 
 ## 摘要
 
-移动机器人能否把一次失败转化为可复用的改进，取决于如何定位失效、保护已有能力并确认更新实际生效。本文提出确定性优先的具身自主架构。执行端在受理和写入时复核授权，编排器固化可重复的计算，学习服务从有来源的失败记录中提出受限候选。我们给出采样制动、走廊包含和授权时序的条件，并在相同布局上追踪由失败转为成功和由成功转为失败的两类变化。阶段微基准中，两种方法均通过 120 次，可挂起技能将逻辑模型调用从 322 次降至 24 次。297 个配对工况中，事务重绑定将过期受理从 54 次降至零，两组均完成 216 单。实扫场地的末段仿真中，45 次均满足地图到站判据，仅 34 次在世界坐标中也达标。在移动操作仿真中，接近参数候选通过 45/48 个迁移条件，按整组门槛选择后，同批任务通过 32/48。另一组仿真中，三个训练种子复用 72 个条件。按独立验证选版后，相对直接父版新增 21 项成功且未丢失已有成功。追溯到更早的视觉策略 v4，新增 66 项，丢失 11 项。开发机上，两种更新方式安装相同的只读计算规则后均答对 125 题。受管常驻进程相对逐代重启，换版至首单终态的配对用时中位数减少 403.464 ms，常态请求则增加 13.218 ms。结果支持将候选收益、批准范围和运行中的实际结果分别核验。运动与交付结果来自仿真，实板测量限于运动锁止条件。
+移动机器人能否把一次失败转化为可复用的改进，取决于如何定位失效、保护已有能力并确认更新实际生效。本文提出确定性优先的具身自主架构。执行端在受理和写入时复核授权，编排器固化可重复的计算，学习服务从有来源的失败记录中提出受限候选。我们给出采样制动、走廊包含和授权时序的条件，并在相同布局上追踪由失败转为成功和由成功转为失败的两类变化。阶段微基准中，两种方法均通过 120 次，可挂起技能将逻辑模型调用从 322 次降至 24 次。297 个配对工况中，事务重绑定将过期受理从 54 次降至零，两组均完成 216 单。实扫场地的末段仿真中，45 次均满足地图到站判据，仅 34 次在世界坐标中也达标。在移动操作仿真中，接近参数候选通过 45/48 个迁移条件，按整组门槛选择后，同批任务通过 32/48。另一组仿真中，三个训练种子复用 72 个条件。按独立验证选版后，相对直接父版新增 21 项成功且未丢失已有成功。追溯到更早的视觉策略 v4，新增 66 项，丢失 11 项。开发机的只读计算试验中，回退后再拒绝错误候选，任务进程仍只答对 35/125 题。将历史验收提前到回退生效前，进程保留修正版，答对 125/125 题。另一次计时试验中，受管常驻进程相对逐代重启，换版至首单终态的配对用时中位数减少 403.464 ms，常态请求则增加 13.218 ms。结果支持将候选收益、批准范围和运行中的实际结果分别核验。运动与交付结果来自仿真，实板测量限于运动锁止条件。
 
 **索引词**　具身自主，移动机器人，运行时监测，语义导航，技能固化，持续学习
 
