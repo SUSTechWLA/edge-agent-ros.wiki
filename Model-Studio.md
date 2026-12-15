@@ -1,4 +1,14 @@
-## 从空图出发，机器人怎样选择下一站？
+## 连续探索，哪一栋楼没进去？
+
+[从起点回放](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=start) · [第一次进楼](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=indoor) · [补扫](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=near) · [返航](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=return) · [查看全图](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=finish)
+
+1. 看左侧总图怎样扩展，再看局部 RGB 点云和金色射线。拖动里程或逐帧查看，两个视图共用同一条记录。倍速按 0.5 m/s 匀速折算。
+2. 关注“已见”与“近距离走访”的差值。端侧技能先通过局部二维观测找前沿，再把没有靠近过的可见区域列为补扫目标。三维点云沿已封存的理想位姿离线生成。
+3. 切换到[平面对照](https://sustechwla.github.io/edge-agent-ros/survey/index.html?mode=planar)。取消单格高差限制后能进入 MW，途中却有 4,282 步高差超过 5 cm。主测保留这一限制，78 个未验证连接的上层也不计入。可达格全部在 1 米内观测过，部分表面仍有遮挡。
+
+[验收报告和两组证据](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd142-survey.md) · [三维场地](https://sustechwla.github.io/edge-agent-ros/explore/index.html)
+
+## 另一条任务中，机器人怎样跨楼再回到起点？
 
 [**开始探索**](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=mapping) · [出楼](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=outside) · [进入 G4](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=indoor) · [复用路线](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=return) · [受阻重算](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=blocked) · [重启续办](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=restart) · [返航](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=finish)
 

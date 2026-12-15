@@ -1,6 +1,6 @@
 ### [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)
 
-[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [**跨楼自主导航**](https://sustechwla.github.io/edge-agent-ros/missions/index.html) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
+[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [**全园建图**](https://sustechwla.github.io/edge-agent-ros/survey/index.html) · [跨楼自主导航](https://sustechwla.github.io/edge-agent-ros/missions/index.html) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio)
 
 [快速上手](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/handbook.md#快速运行) · [开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs)
 

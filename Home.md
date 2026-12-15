@@ -1,8 +1,14 @@
 [[/images/xlerobot-orbit.webp|alt=Edge Agent ROS · XLeRobot 前置双臂模型]]
 
-[**看 XLeRobot 从空图出发**](https://sustechwla.github.io/edge-agent-ros/missions/index.html?at=mapping) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [三维场地](https://sustechwla.github.io/edge-agent-ros/explore/index.html) · [研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs) · [English](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md)
+[**看 XLeRobot 从空图扫描园区**](https://sustechwla.github.io/edge-agent-ros/survey/index.html) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [三维场地](https://sustechwla.github.io/edge-agent-ros/explore/index.html) · [研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [开发文档](https://github.com/SUSTechWLA/edge-agent-ros/tree/main/docs) · [English](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md)
 
-## 走过的路被挡住了，还能自己回去吗？
+## 一张地图怎样从零长出来？
+
+从 E1 门外出发，端侧 Agent 依靠每站的局部观测决定下一步。XLeRobot 在园区几何仿真中连续行进 **191.89 公里**，进出 33 栋楼的首层，补扫盲区后返回。选择楼号可回到首次到访时刻。点云来自沿轨迹离线模拟的三维首回波，室外来自自采 LAS，室内为补建。
+
+[首次进楼](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=indoor) · [开始补扫](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=near) · [完成图](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=finish) · [为什么没有进第 34 栋](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd142-survey.md)
+
+## 跨楼导航时遇到封路，还能自己回去吗？
 
 给机器人一句话，让它探索楼内外、保存地图、访问两个地标，再回到起点。工单里没有目标坐标。第 142 轮仿真中，XLeRobot 从 G8 出楼，进入 G4，再沿自己建的图返航。全程 49.08 米，最终距起点 3.47 厘米。
 
