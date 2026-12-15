@@ -12,6 +12,8 @@
 
 **从这里开始**　[读论文第一节 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Introduction)　 · 　[从候选到下一张工单](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)　 · 　[看 72 小时任务记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
 
+**端侧任务从接单到复用**　[补充实验 S8](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S8) 逐项核对 161 米长线的到站与停稳、同一录制上的 36 个请求，以及两次示范后更换对象和句式的结果。S8 为在线增补，下载包保留 Wiki 03 原版。
+
 ## 章节
 
 | 方法与实验 | 补充材料 |

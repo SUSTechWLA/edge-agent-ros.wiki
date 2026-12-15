@@ -4,9 +4,9 @@
 
 ## 支撑材料
 
-[S1 证明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S1) · [S2 实现](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S2) · [S3 导航与实板](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S3) · [S4 认知与恢复](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S4) · [S5 接收与定位](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S5) · [S6 操作与学习](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) · [S7 实车方案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S7)
+[S1 证明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S1) · [S2 实现](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S2) · [S3 导航与实板](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S3) · [S4 认知与恢复](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S4) · [S5 接收与定位](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S5) · [S6 操作与学习](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) · [S7 实车方案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S7) · [S8 端侧长程仿真与示范复用](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S8)
 
-S1 给出数学推导与反例。S2 记录系统接口、算法、配置和模型输入。S3 与 S4 保留分版本的系统试验及模型对照。S5 和 S6 补充接收位置、终端误差、流程与策略更新的逐组复核。[S6.8](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#mobile-update)区分移动操作的选择、复用和交付证据。[S6.9](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#history-recheck)追查视觉策略的历史得失及技能回退后的实际输出。S7 为拟议的实车试验，尚未采集结果。
+S1 给出数学推导与反例。S2 记录系统接口、算法、配置和模型输入。S3 与 S4 保留分版本的系统试验及模型对照。S5 和 S6 补充接收位置、终端误差、流程与策略更新的逐组复核。[S6.8](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#mobile-update)区分移动操作的选择、复用和交付证据。[S6.9](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#history-recheck)追查视觉策略的历史得失及技能回退后的实际输出。S7 为拟议的实车试验，尚未采集结果。S8 分开报告限核导航、只读查询和重启后学习的证据。
 
 [补图 Q1 与五组实验数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution.zip) · [版本与校验值](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 

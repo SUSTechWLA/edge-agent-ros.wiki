@@ -10,6 +10,7 @@
 
 | 版本 | 主要内容 |
 |---|---|
+| [2026-12-15 · S8 在线增补](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S8) | 实扫场地的五单任务、转向对照与停稳核验，另列语言模型和示范学习结果。仅发布汇总，场地和逐帧数据留在内部。Wiki 03 下载包维持原校验值。 |
 | [2026-12-15 · Wiki 03](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip) | [VI-Q](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning#transfer-audit) 补测 204 次 v4 仿真，[VI-T](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution#evolution) 对照三种回退路径。[表 S6-10 与 S6-11](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6#history-recheck) 分列原验证条件与开发机请求。 |
 | [2026-12-15 · Wiki 02](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper-20261215-wiki02.zip) | VI-Q 跨代得失、VI-T 至 VI-W 与 S6.7–8，含 11 幅原图、补图 Q1 和[该版复算材料](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution-20261215-wiki02.zip)。 |
 | [2026-12-14 · Wiki 01](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper-20261214.zip) | 正文 I–VIII、参考文献、英文摘要、支撑材料 S1–S7 与 11 幅图。含能力发现、跨工位迁移、分时补能和模型时效。 |
