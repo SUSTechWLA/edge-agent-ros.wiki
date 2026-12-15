@@ -1,43 +1,33 @@
-[[/images/section-viewer.png|alt=三维模型]]
+## 跨楼配送 · 看同一时刻的画面和记录
 
-## XLeRobot　216 窗独立回放
+[**从东楼取件开始**](https://sustechwla.github.io/edge-agent-ros/player/index.html#pickup) · [按门出楼](https://sustechwla.github.io/edge-agent-ros/player/index.html#exit) · [停车绕行](https://sustechwla.github.io/edge-agent-ros/player/index.html#detour) · [进入西楼](https://sustechwla.github.io/edge-agent-ros/player/index.html#entry) · [核对交接](https://sustechwla.github.io/edge-agent-ros/player/index.html#handoff) · [空载返程](https://sustechwla.github.io/edge-agent-ros/player/index.html#return) · [返岗](https://sustechwla.github.io/edge-agent-ros/player/index.html#finish)
 
-[**打开 XLeRobot 第 009 窗**](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-9)　·　[偏差峰值 163](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-163)　·　[偏差峰值 209](https://sustechwla.github.io/edge-agent-ros/player/index.html#window-209)
+点击小画面交换车载和随行视角。按暂停后用左右按钮逐帧查看。**时间轴显示仿真时刻**，16 分 41.6 秒的任务按路段变速采样，视频约 110 秒。
 
-[[/images/xle-window-009.png|alt=XLeRobot 009 窗，工位、头部和腕部视角、局部栅格、接触、回执和逐窗误差]]
+| 仿真时刻 | 可以核对什么 |
+| --- | --- |
+| [00:38.6](https://sustechwla.github.io/edge-agent-ros/player/index.html#exit) | 观察机器人驻车按门，再看门净宽变化 |
+| [05:31.2](https://sustechwla.github.io/edge-agent-ros/player/index.html#detour) | 路线图标出管制区，车速降至零后才重新规划 |
+| [08:22.2](https://sustechwla.github.io/edge-agent-ros/player/index.html#handoff) | 核对资料包 A5-031、岗位和确认回执。08:25.1 卸载，载荷从 650 克变为零 |
+| [16:41.6](https://sustechwla.github.io/edge-agent-ros/player/index.html#finish) | 返岗后核对总里程和空载状态 |
 
-默认回放显示高位接近组的 216 次独立仿真。每次都能查看移动、停靠、抓合、抬升和落位。每窗从对应初始条件单独启动。头部和腕部画面取自仿真采样或按该窗的姿态重渲染。完整采样和判据见[回放说明](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd120-replay.md)。
+[查看原始读数](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/evidence/sdd131/drive.json) · [实验报告和两次拒收记录](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd131-office-delivery.md) · [独立按门测力实验](https://sustechwla.github.io/edge-agent-ros/lab.html#door) · [论文补充](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)
 
-## 两个机体，分开核对
+回放只展示正常工单。外场来自实采点云，室内和门为补建。工作人员装卸、签收和封路信号由仿真事件提供。该实验未测实车交付或自主抓放。
 
-[[/images/paired-high.png|alt=XLeRobot 工位抓放复跑，抬升检查时的三机位画面和同步回执]]
+<a name="history"></a>
 
-[在官网旋转与分解双臂模型](https://sustechwla.github.io/edge-agent-ros/)　·　[上游 XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/7af6d56384391a04f5e9ec4978639eb59c0bf113)　·　[许可与修改](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)
+## 历史工位实验
 
-**XLeRobot 仿真**　选中 004 条件，点击“抬升”，在低位和高位之间切换。对照同一时刻的工件高度、头部和腕部相机。仿真采用右臂、几何逆解和差速底盘代理。左臂保持待机。
+旧工位播放器已下线。旧书签会进入新工单取件阶段，原窗口号与配送时间无对应关系。
 
-[低位接近](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-low)　·　[高位接近](https://sustechwla.github.io/edge-agent-ros/player/index.html#xl-004-high)　·　[432 条记录](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/evidence/sdd119/xlerobot.csv)　·　[查看验收范围](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd119-simulation-replay.md)
-
-## SO-101　从相机画面看一次抓放
-
-**[打开第 4 个窗口 →](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-4)**　 · 　[对照第 5 个窗口](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-5)　 · 　[逐窗记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)
-
-先看腕部相机，再看夹爪接触。第 4 个窗口里，工件最终落在目标位置，抓持核验却没有通过。切到第 5 个窗口，比较策略切换前后的动作和判定。
-
-| 视角 | 可以核对什么 |
-|---|---|
-| 前置相机、腕部相机 | 比较工件与夹爪的相对位置，查看闭合和释放过程 |
-| 外部观察视角 | 对照关节状态和接触记录，查看抬升、搬运与放置 |
-| 局部地图 | 在自采外场 LAS 生成的静态栅格上跟踪底盘往返轨迹 |
-
-所有 216 个窗口都能单独打开。原始视频未保存，三个视角由 MuJoCo 使用 SO-101 仿真模型和原始控制指令重新渲染。局部栅格来自外场扫描，画面和接触状态来自仿真。
-
-拖动时间轴，或直接跳到[首次抓持失败](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-1)、[触发练习](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-4)、[补能中断](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-18)和[任务结束](https://sustechwla.github.io/edge-agent-ros/player/index.html#so-216)。72 小时按调度时钟计算，物理仿真累计推进 4,061 秒。等待、练习和补能按事件计时。
+- **XLeRobot** 在相同工件偏移下独立比较两种人工设定的接近姿态。第 4 窗的[低位](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/xlerobot.csv?plain=1#L8)和[高位](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/xlerobot.csv?plain=1#L9)分别有 0 指和 2 指接触。可对照[第 9 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/xlerobot.csv?plain=1#L19)及高位落位偏差最大的[第 163 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/xlerobot.csv?plain=1#L327)、[第 209 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/xlerobot.csv?plain=1#L419)。[432 条配对数据](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/xlerobot.csv) · [验收条件](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd119-simulation-replay.md)
+- **SO-101** 的[216 个窗口](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Mission-Replay)来自一次连续调度。对照[第 4 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/mission-windows.csv?plain=1#L5)与[第 5 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/mission-windows.csv?plain=1#L6)，查看触发练习和改用新策略的先后。
 
 <a name="offline"></a>
 
-## 离线查看
+## 离线查看旧工位
 
-完整解压 [Edge-Agent-ROS-3D.zip](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)，保留同级的 `media/` 目录，再用浏览器打开 `Edge-Agent-ROS-3D.html`。单独复制 HTML 会缺少画面。离线包内含 440 段视频，为控制下载体积重新编码，保留原时间和读数。
+完整解压 [Edge-Agent-ROS-3D.zip](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-3D.zip)，保留同级的 `media/` 目录，再打开 `Edge-Agent-ROS-3D.html`。包内有两个机体的 440 段重新编码视频和两份 CSV。原包保留旧实验，不含跨楼配送。
 
-首页使用前置版双臂的可视网格。展示灯光、面板、相机装饰和计算盒不参与实验。两组回放均为仿真，页面没有机器人控制接口。
+[查看双臂模型](https://sustechwla.github.io/edge-agent-ros/) · [上游 XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/7af6d56384391a04f5e9ec4978639eb59c0bf113) · [许可与修改](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)
