@@ -14,7 +14,9 @@
 
 **端侧任务从接单到复用**　[补充实验 S8](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S8) 逐项核对 161 米长线的到站与停稳、同一录制上的 36 个请求，以及两次示范后更换对象和句式的结果。S8 为在线增补，下载包保留 Wiki 03 原版。
 
-**充电后，机器人继续扫到了新区域吗？**　[补充实验 S10](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/thesis/SDD-144-raw-sensor-survey.md) 记录了撤去模拟器提供的位移和通行边界后的结果。首批四次 5 Wh 仿真中，三次仅在首轮重返后扩展了地图，另一次在充电时因定位回执缺失而中止。S10.5 两次复测都只在首轮新增覆盖。S10.6 四次复测共重返七次，六次有新增，其中一次仅增加一个栅格。S10.7 的 1 kWh 满电试验行驶 229.97 m，触及 1 / 33 个室内标记。同期里程计缺失后，仿真端收到了零速指令。原始传感器闭环尚未通过全园建图验收。[逐帧查看补能和停机过程](https://sustechwla.github.io/edge-agent-ros/survey/raw.html)。本节为在线增补。
+**充电后，机器人继续扫到了新区域吗？**　[补充试验 S10.8–S10.10](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/thesis/SDD-144-raw-sensor-survey.md) 使用自采外场重建环境和模拟原始观测，机器人不读取世界位姿或通行边界。在 5 Wh 试验中，[六轮重返均扩图](https://sustechwla.github.io/edge-agent-ros/survey/raw.html?run=dock-j)与[同种子仅两轮扩图](https://sustechwla.github.io/edge-agent-ros/survey/raw.html?run=dock-extended)同时出现。前者耗尽预算时仍在运动，后者第三轮零增量后回桩阻断。另一次[充电六次、只重返五次](https://sustechwla.github.io/edge-agent-ros/survey/raw.html?run=dock-k)，第六次续程未结束。
+
+**启动校正能否控制长程漂移？**　四条独立 1 kWh 满电轨迹的同帧复算中，三条水平误差 P95 减小，一条增大。退化试次的最大水平误差达到 2.15 m。轮速与定位方向核对可以在该记录上提前发现冲突，尚未证明自动重定位或全园连续覆盖。以上为仿真结果。本节为在线增补。
 
 ## 章节
 
