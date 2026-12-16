@@ -20,6 +20,8 @@
 
 **定位没断，为什么还会停下？**　[2 小时满电回放](https://sustechwla.github.io/edge-agent-ros/survey/raw.html?run=path-j)连续行驶 1,745.06 m，末 90 秒在撤退区域反复移动，净位移仅 0.92 m。[S10.13](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/thesis/SDD-144-raw-sensor-survey.md)列出水平误差 P95 33.78 cm 和相对高程误差 P95 95.49 cm。近访上界 1.626%，室内标记 0 / 33。此次试验未通过全园验收。
 
+**雷达回波不足时，车能停住吗？**　另一次满电仿真行驶 1,009.60 m，后雷达只收到 91 点，低于 100 点下限。该帧未入图，最后一拍仍有前行命令。修订后，在同一场地行驶中注入连续两帧 91 点，下一拍收到了零速与断充命令，但轮速仍为 4.94 rad/s。两次都记为任务失败。这个例子说明，数据被拒收、停车命令送达、车辆停稳需要分别验证。
+
 **充电后，机器人继续扫到了新区域吗？**　[补充试验 S10.8–S10.10](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/thesis/SDD-144-raw-sensor-survey.md) 使用自采外场重建环境和模拟原始观测，机器人不读取世界位姿或通行边界。在 5 Wh 试验中，[六轮重返均扩图](https://sustechwla.github.io/edge-agent-ros/survey/raw.html?run=dock-j)与[同种子仅两轮扩图](https://sustechwla.github.io/edge-agent-ros/survey/raw.html?run=dock-extended)同时出现。前者耗尽预算时仍在运动，后者第三轮零增量后回桩阻断。另一次[充电六次、只重返五次](https://sustechwla.github.io/edge-agent-ros/survey/raw.html?run=dock-k)，第六次续程未结束。
 
 **启动校正能否控制长程漂移？**　四条独立 1 kWh 满电轨迹的同帧复算中，三条水平误差 P95 减小，一条增大。退化试次的最大水平误差达到 2.15 m。轮速与定位方向核对可以在该记录上提前发现冲突，尚未证明自动重定位或全园连续覆盖。以上为仿真结果。本节为在线增补。
