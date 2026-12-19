@@ -1,12 +1,23 @@
-[[/images/section-research.png|alt=研究论文]]
+## 当前手稿与引用
 
-## 版本与引用
+**Trek：未知楼层长程巡检中的指令修订、故障恢复与任务核验**
 
-**确定性优先的具身自主架构——权限分离、技能固化与持续进化**
+*Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Execution Interruptions*
 
-*Deterministic-First Embodied Autonomy: Authority Separation, Skill Consolidation, and Continual Improvement*
+[Wiki 04 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [下载可编辑全文与脱敏复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki04.zip) · [字段与复核方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
 
-项目公开研究手稿。引用时请注明版本日期和 [Wiki 论文入口](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)。本页不代表期刊接收或预印本平台发表。
+项目技术手稿，2026-12-20。引用时请标注研究版本、数据范围和访问日期。此页不代表期刊已投稿、接收或正式发表。当前论文讨论未知楼层巡检中的有效要求与执行证据。12 次开发仿真和 15 条错误变体分别计数。旧版的导航、训练、换版与推理试验不计入这两组分母。
+
+| Wiki 04 文件 | SHA-256 |
+|---|---|
+| Trek-Paper-Wiki04.zip | `008f7a349470aff436317fc522823ebd7752b15d80f15b8dc5cafd926a63ffc7` |
+| 包内 Paper.md | `2845f0357a781a98e37e58336d781698d4124f4ca8704d4ebf9e09e7f97a68c0` |
+
+本版使用 OpenAI Codex 辅助梳理文献、编写和运行测试、复算数据及撰写中英文文稿。公开记录仅供研究和复核。正式投稿前需由作者复核方法、数据、引用与结论。
+
+## 历史版本
+
+旧题为《确定性优先的具身自主架构——权限分离、技能固化与持续进化》。旧章节按原版下载包和 [Wiki 修订历史](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper/_history) 复核。S1–S8 与持续学习、换版页面保留旧链接，供既有引用追溯。
 
 | 版本 | 主要内容 |
 |---|---|
@@ -15,7 +26,7 @@
 | [2026-12-15 · Wiki 02](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper-20261215-wiki02.zip) | VI-Q 跨代得失、VI-T 至 VI-W 与 S6.7–8，含 11 幅原图、补图 Q1 和[该版复算材料](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution-20261215-wiki02.zip)。 |
 | [2026-12-14 · Wiki 01](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper-20261214.zip) | 正文 I–VIII、参考文献、英文摘要、支撑材料 S1–S7 与 11 幅图。含能力发现、跨工位迁移、分时补能和模型时效。 |
 
-### 复核论文与数据
+### Wiki 01–03 的历史复核说明
 
 完整解压后打开 Paper.md。在 supplement 目录使用 Python 3.10 或更新版本执行下列命令。亦可[仅下载补图、数据与核对程序](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution.zip)，在解压目录运行。复算程序只读取本地表格，核对统计和版本选择。复算本身不运行物理仿真、任务服务或模型训练。
 
@@ -27,7 +38,7 @@ python3 validation/verify_validation.py
 python3 retention/verify.py
 ~~~
 
-### SHA-256
+### 历史文件 SHA-256
 
 ~~~text
 e9f20423fcdbc3c0fea7e56a8613563220afb364316a25c1e53d9097403c548b  Paper.md

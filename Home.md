@@ -21,14 +21,10 @@
 
 室外来自自采 LAS 重建，室内为仿真补建。两次录像分别记录独立运行。[逐层查看 112 层与室外区域](https://sustechwla.github.io/edge-agent-ros/atlas/index.html) · [核对六次运行和三次失败](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd141-missions.md)
 
-## 比上一版好，早期技能还在吗？
+## 途中改令后，怎样知道机器人查对了房间？
 
-在另一组仿真中，三个训练种子复用 72 个条件。按验证决定选版后，与直接父版相比没有丢失成功项，与早期 v4 比却仍丢失 11 项。[查看逐条件对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning#transfer-audit) · [下载复算数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution.zip)
+[远行 Trek 研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)在三张楼层中对照有无改令及有无决策进程中断。机器人从类别指令出发，按局部门牌发现目标。Hall 的首查对象由中区换成西区，少查一间却多走 26.4 米。该组使用离散仿真，独立于上方导航回放。
 
-## 如何判断新技能真的生效？
-
-[最新论文补充](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)对照固定首版、逐代重启和受管常驻三种接入方式，分别检查换版、撤回和计算结果。这组开发机试验与上面的导航仿真独立。
-
-[论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [下载论文与插图](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip)
+[工单轨迹与条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [签收器对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) · [全文与复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki04.zip) · [历史版本](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 [启动仿真](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/handbook.md#快速运行) · [软件许可](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)

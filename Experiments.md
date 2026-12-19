@@ -1,6 +1,14 @@
 [[/images/section-proof.png|alt=实验与适用边界]]
 
-[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 / 　[论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
+[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 / 　[论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[签收对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)
+
+## 当前论文实验
+
+[12 次楼层巡检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)交叉比较途中改令和补能后重启。[3 个正确对照与 15 个错误变体](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)只用于检验签收规则。[下载与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)。
+
+---
+
+以下为按项目保留的独立实验档案，未并入当前论文结果。
 
 ## 自主建图与跨楼导航
 
@@ -14,7 +22,7 @@
 
 自采 LAS 用于重建室外环境，楼内结构由仿真补建。x86 限额试验仍需在 Orin NX 上验证。以下论文数据独立统计。
 
-## 持续进化的三组对照
+## 历史研究　持续进化的三组对照
 
 | 问题 | 结果 | 复查 |
 |---|---|---|

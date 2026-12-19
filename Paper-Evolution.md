@@ -1,3 +1,5 @@
+> **历史资料**　这是早期论文的实验及当时的章节编号。请按[旧版归档](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)核对上下文。当前手稿见 [Trek 未知楼层巡检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)。
+
 [[/images/section-research.png|alt=VI.T–W　持续进化与任务核验]]
 
 [论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)　 / 　[数据与复算程序](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Evolution.zip)

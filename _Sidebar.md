@@ -11,12 +11,12 @@
 
 **01　研究**
 
-- [论文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
-- [最新补充 · 技能换版与撤回](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)
-- [实验与数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
-- [持续学习](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning)
-- [英文摘要与附录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
+- [Trek 研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
+- [工单配对实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)
+- [签收规则与反例](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)
+- [数据说明与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
 - [版本与下载](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+- [项目实验档案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
 
 **02　系统**
 

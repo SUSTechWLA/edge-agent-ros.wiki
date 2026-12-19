@@ -1,3 +1,5 @@
+> **历史资料**　这是早期论文的实验及当时的章节编号。请按[旧版归档](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)核对上下文。当前手稿见 [Trek 未知楼层巡检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)。
+
 [[/images/section-research.png|alt=VI.P–S　持续学习与端侧推理]]
 
 [论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　VI.P–S　持续学习与端侧推理　 · 　[实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
