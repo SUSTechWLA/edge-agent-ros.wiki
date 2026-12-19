@@ -1,4 +1,4 @@
-[Trek · Wiki 06](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　参考文献
+[Trek · Wiki 07](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　参考文献
 
 ## 参考文献
 
@@ -56,7 +56,7 @@
 
 [27] Trek project, “Recovery of a four-stop mission after process interruption and a map revision,” technical record, Wiki 03, Table S4-22, Dec. 2026. [Project archive](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S4)
 
-[20] 仅据摘要界定研究范围。[27] 为项目历史技术记录，用于讨论失败边界。
+文献 [20] 仅据摘要界定研究范围。[27] 为项目历史技术记录，用于讨论失败边界。
 
 ---
 

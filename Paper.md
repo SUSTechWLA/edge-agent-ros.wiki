@@ -1,46 +1,50 @@
-[[/images/section-research.png|alt=研究论文]]
+# Language-Driven Embodied Autonomy for Long-Horizon Complex Tasks in Open-World Environments
 
-# Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Execution Interruptions
+**面向开放世界环境中长程复杂任务的语言驱动具身自主性**
 
-*Trek：未知楼层长程巡检中的指令修订、故障恢复与任务核验*
+远行 Trek　·　公开研究手稿　·　Wiki 07　·　2026-12-20
 
-**研究手稿 · Wiki 06 · 2026-12-20**　[English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [双栏 PDF](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.pdf) · [全文、LaTeX 与复算材料](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) · [版本与引用](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+[英文 PDF · 13 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.pdf) · [全文、LaTeX 与数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.zip) · [实验待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
 
-> 机器人接受第一步移动时，用户要求跳过东区、优先检查西区。第一次充满电后，决策进程在收到确认前退出。等机器人恢复工作、第一次看见东区门牌时，先前的改令还有效吗？
+[英文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [数据复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [版本记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+
+“把连廊的地图建好，汇报当前位置的经纬度，再去北出口。”
+
+机器人建完图后，发现定位数据已经过期。它该保留哪些进度，能否继续前往出口？如果用户此时更改目的地，旧动作又已生效，系统怎样确认接下来还需要做什么？
+
+**本文研究自然语言委托在长程执行中如何持续生效。** Trek 分别记录当前要求、已发出的操作和证实其效果的证据。新发现会改变待办事项，改令会改变后续要求，执行中断则可能使动作结果暂时不明。三种变化需要不同的处理方式。
 
 ## 摘要
 
-长程任务中，用户可能先于机器人发现目标而修改要求，已执行的动作也可能因进程中断而暂时无法确认。本文研究如何核验后续行动和最终报告是否仍符合有效指令。Trek 将带修订号的任务要求与未决操作分开维护，按原操作号向执行方核对结果。我们以未知楼层巡检为实例，用世界事件重建实际检查集合与报告。三张开发楼层交叉设置有无途中改令和有无首充后决策进程中断。12 次离散仿真均满足预定条件，6 对重启与连续执行的动作序列一致。具备优先级竞争条件的楼层更换了首查对象，改令后完成最后一项必要检查少走 17 格，随后多走 83 格，整单路程增加 26.4 m。对 15 条人为构造的错误记录，检查动作、返程与数量仍接收 9 条，逐实体核对拒绝全部 15 条。结论限于受控中文、结构化观测和执行方保留原始结果的条件。跨任务迁移与实机可靠性仍待检验。
+机器人执行自然语言指令时，可能发现新目标、遇到能力暂时不可用，或在动作开始后收到用户的修改。本文提出模块化具身自主系统 Trek，将当前有效要求、操作身份与进度证据分开维护，研究三者如何影响任务规划、执行、探索与恢复。在 48 条有明确参考计划的中文开发指令中，同时启用导航和建图技能时有 47 条完整保留了动作、参数和顺序，单独启用时分别为 26 条和 24 条。在覆盖六种动作顺序的 24 次软件回环中，6 次正常任务全部完成，18 次注入故障后均未误调后续工具。前沿探索策略在 12 个栅格场景及对应镜像中均发现了三个目标。另以长程巡检为综合案例，六对工单在决策进程重启前后保持相同的动作序列。各实验分别使用受控语言、模拟观测与不同执行入口。统一策略在陌生物理环境中的跨任务迁移仍待验证。
 
-**关键词**　具身自主，长程任务规划，人机交互，运行时核验，故障恢复
+**关键词**　具身自主，语言落地，任务与运动规划，人机交互，主动探索，执行监测
 
-**10 页双栏稿**　[未来实验与作者待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO) · [96 单开发矩阵（未运行）](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Wiki06-planned-pilot.csv) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [本次修订与证据边界](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+## 四个问题，四种评价单位
 
-## 正文
+| 研究问题 | 评价单位 | 主要观察 |
+|---|---|---|
+| [技能组合能否保留指令含义？](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) | 一条中文请求 | 同时启用两项技能时，47/48 条参考计划精确匹配。唯一未匹配的请求触发澄清 |
+| [哪一步证据不足会阻止后续行动？](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) | 一次软件工作流 | 18 次故障中，12 次仍有后继步骤。18 个后继步骤均未误调 |
+| [通行变化如何影响发现速度？](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) | 给定预算下的目标 | 原始方向第 32 步，静态场景发现 16/18 个标记，动态场景发现 7/18 个。截至第 64 步均已找齐 |
+| [改令和中断后，能否核清整单结果？](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Inspection) | 一张长程工单 | 在巡检综合案例的六对运行中，重启与连续执行的动作序列相同。[另用 15 条错误回放检验报告](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) |
+
+这些结果来自独立的开发实验，不能合并成端到端成功率。下一轮计划用[三类任务、四种方法和相同验收规则](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)检验执行机制能否跨任务复用。
+
+## 中文全文
 
 - [I–II　引言与相关工作](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Introduction)
-- [III　任务定义与可验证条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Theory)
-- [IV　在线调度与恢复算法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Architecture)
-- [V–VI　实验设计与结果](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)
-- [VII　签收规则对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)
+- [III　任务定义](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Theory)
+- [IV　系统架构与执行语义](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Architecture)
+- [V　跨任务实验与结果](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)
+- [VI　长程任务综合案例](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Inspection)
+- [VII　交付结果核验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)
 - [VIII–IX　讨论与结论](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Discussion)
 - [参考文献](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-References)
 - [数据说明与复算方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
 
-## 一条记录中的三个时刻
-
-| Hall 改令并重启 | 观察到的行为 |
-|---|---|
-| 第 7 个动作 | 首查西区 85。原单先查中区 33。 |
-| 第 42 个动作 | 已经充满，决策进程未收到回执。重开后按原号核对，保留此前两项检查。 |
-| 第 102 帧观测 | 首次发现东区 45。先前的排除仍有效，最终报告单列该对象。 |
-
-[查看实际检查顺序、距离和耗时](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [查看为什么四次检查仍可能查错](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)
-
 ## Abstract
 
-A user can revise an inspection order before the robot discovers the affected rooms. The robot may later lose confirmation of a completed action. How can an observer verify that the robot still followed the revised order? Trek records the active requirements separately from unresolved operations and reconciles uncertain effects by operation identifier. We crossed instruction changes with a decision-process restart after charging on three development layouts. All twelve discrete simulations met the specified criteria. The six matched restart pairs preserved their action sequences. In one layout the revised order required 17 fewer moves through the last inspection but 83 more moves afterward, adding 26.4 m overall. A verifier that checked actions, return, and visit count accepted nine of fifteen deliberately corrupted records. Checking entities and reports rejected all fifteen. The study used one controlled Chinese instruction, structured observations, and a surviving executor. Performance in unseen buildings and on physical robots remains open.
+A robot following a language instruction may discover new targets, lose access to a capability, or receive a correction after an action has started. We present Trek, a modular robot system that separates active requirements, operation identity, and evidence of progress. We study how this separation affects planning, execution, exploration, and recovery. On 48 Chinese development requests, enabling both navigation and mapping skills preserved 47 intended plans, compared with 26 and 24 for each skill alone. In 24 software tests spanning six action orders, all six nominal orders completed and no downstream tool ran after an injected failure. A frontier policy found all three markers in 12 grid scenarios and their reflections. In a separate long-horizon inspection case, six matched pairs preserved action sequences across a decision-process restart. The experiments use controlled language, simulated observations, and distinct evaluation interfaces. They leave open the transfer of a single policy across unfamiliar physical environments.
 
-**Index Terms** Robot autonomy, task planning, human–robot interaction, runtime verification, fault recovery.
-
-[Read the full manuscript →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [阅读中文正文 →](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Introduction)
+**Index Terms** Embodied autonomy, language grounding, task and motion planning, human–robot interaction, active exploration, execution monitoring.

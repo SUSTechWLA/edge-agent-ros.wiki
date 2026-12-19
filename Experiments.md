@@ -4,7 +4,9 @@
 
 ## 当前论文实验
 
-[12 次开发图离散仿真巡检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)交叉比较途中改令和补能后重启。[3 个正确对照与 15 个错误变体](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)只用于检验签收规则。[下载与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)。
+[跨任务实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)涵盖 64 条中文请求的技能组合对照、24 次软件回环，以及 12 个搜索场景与它们的镜像。[长程任务综合案例](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Inspection)保留 12 单离散仿真，[交付核验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)单独分析 3 条正确记录与 15 条构造错误。每组单独计分。
+
+[下载与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [下一轮配对计划](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
 
 ---
 

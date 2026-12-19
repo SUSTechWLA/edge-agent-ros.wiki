@@ -1,28 +1,35 @@
-[Trek · Wiki 06](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 · 　[Manuscript, LaTeX and data](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip)　 · 　[Research plan](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
+[中文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [PDF](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.pdf) · [Source and data](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.zip) · [Study plan](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
 
-# Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Execution Interruptions
+# Language-Driven Embodied Autonomy for Long-Horizon Complex Tasks in Open-World Environments
 
 ## Abstract
 
-A user can revise an inspection order before the robot discovers the affected rooms. The robot may later lose confirmation of a completed action. How can an observer verify that the robot still followed the revised order? Trek records the active requirements separately from unresolved operations and reconciles uncertain effects by operation identifier. We crossed instruction changes with a decision-process restart after charging on three development layouts. All twelve discrete simulations met the specified criteria. The six matched restart pairs preserved their action sequences. In one layout the revised order required 17 fewer moves through the last inspection but 83 more moves afterward, adding 26.4 m overall. A verifier that checked actions, return, and visit count accepted nine of fifteen deliberately corrupted records. Checking entities and reports rejected all fifteen. The study used one controlled Chinese instruction, structured observations, and a surviving executor. Performance in unseen buildings and on physical robots remains open.
+A robot following a language instruction may discover new targets, lose access to a capability, or receive a correction after an action has started. We present Trek, a modular robot system that separates active requirements, operation identity, and evidence of progress. We study how this separation affects planning, execution, exploration, and recovery. On 48 Chinese development requests, enabling both navigation and mapping skills preserved 47 intended plans, compared with 26 and 24 for each skill alone. In 24 software tests spanning six action orders, all six nominal orders completed and no downstream tool ran after an injected failure. A frontier policy found all three markers in 12 grid scenarios and their reflections. In a separate long-horizon inspection case, six matched pairs preserved action sequences across a decision-process restart. The experiments use controlled language, simulated observations, and distinct evaluation interfaces. They leave open the transfer of a single policy across unfamiliar physical environments.
 
-**Index Terms** Robot autonomy, task planning, human–robot interaction, runtime verification, fault recovery.
+**Index Terms** Embodied autonomy, language grounding, task and motion planning, human–robot interaction, active exploration, execution monitoring.
 
 ## I. Introduction
 
-A robot is asked to inspect every meeting room on a floor. Before it sees the first sign in the east wing, the user excludes eastern rooms and asks it to prioritize the west. Deleting eastern rooms from the current queue changes nothing. The first eastern room may enter the queue much later, after the robot has already recharged and its decision process has restarted. A log showing that every queued action succeeded cannot establish that the robot obeyed the revised instruction.
+“Map the connector, report your coordinates, then go to the north exit.” The three actions may all be available. Their order still matters. If the position estimate has expired, reporting the last known coordinates as current would be incorrect. Whether the robot has already mapped the connector or traveled to the exit depends on where the user placed the reporting step. Stopping at the right step requires the executor to retain both the requested sequence and the progress actually established.
 
-Language-conditioned skill selection [1], environmental feedback [2], and executable policies [3] allow robots to turn instructions into sequences of actions. In a modular robot system, the component that proposes a step, the component that executes it, and the observer that can verify its effect may hold different information. For example, a charger can complete a cycle while the decision process still records the operation as pending. Repeating an action may duplicate its effect. Assuming success may advance a mission without the evidence needed to justify the next step.
+A different instruction, “Find every accessible target, then come back,” raises a second problem. An empty queue can mean that the robot has finished or that it has not yet reached a viewpoint from which the remaining targets are visible. If a user excludes a region before any target there is known, deleting entries from the queue achieves nothing. If an action takes effect before a crash, replaying a seemingly unfinished step may duplicate work. In each example, a plan alone omits a fact that determines what the robot may do next.
 
-Trek is a modular framework for language-driven embodied tasks. A task can draw on registered capabilities for perception, navigation, mapping, or other operations. Each application must define what constitutes a valid effect and what evidence establishes completion. We use inspection as a test case because the set of required entities can be withheld from the policy yet enumerated independently by an evaluator. The case also permits changes in scope, competing priorities, energy constraints, and a direct comparison between actual visits and reported findings.
+Language-conditioned skill choice [1], feedback-driven replanning [2], and program synthesis [3] allow robots to respond to a broad range of requests. We study the execution problem that follows. How should a robot carry the meaning of an instruction forward when the world it observes, the evidence it holds, and the instructions it has received change at different times?
 
-We investigate three questions.
+We introduce **Trek** (*Task Reasoning and Execution Kernel*), a modular system for language-driven embodied autonomy. Its Chinese name, *Yuanxing*, means “a long journey.” The name reflects the challenge of preserving a user's intent over a journey whose route, goals, and available resources may change along the way.
 
-1. **RQ1. Instruction changes.** Does an exclusion persist until an affected object is first observed, and does a change in priority alter an observable choice?
-2. **RQ2. Uncertain outcomes.** After a decision-process interruption between an effect and its acknowledgment, does the system recover the outstanding operation, retain earlier progress, and complete new work without repeating an inspection?
-3. **RQ3. Verification.** Can an evaluator reject deliveries that contain valid individual actions and the correct number of inspections but refer to the wrong entities or evidence?
+Trek organizes capabilities through tools, declarative skills, service bindings, and task records. Our organizing hypothesis is that requirements, operations, and evidence should be updated separately. An instruction revision can change future obligations without rewriting past effects. A newly discovered entity can create an obligation without a new utterance. A receipt can justify progress without changing the instruction. This separation also gives evaluators a way to locate a failure before assigning it to a planner, a capability provider, or an observer.
 
-We contribute an executable inspection protocol that associates newly observed entities with current requirements while retaining the identity of actions already accepted. We specify conditional guarantees for return feasibility and duplicate command issuance. We then test the protocol using paired executions and separately evaluate acceptance rules on controlled errors. The study evaluates a particular combination of mechanisms. It does not establish a new general-purpose robot policy or a comparative performance advantage over other systems.
+We ask four questions.
+
+1. **RQ1. Language and composition.** When the atomic tools remain available, how does enabling individual skills or their combination affect preservation of actions, arguments, and order?
+2. **RQ2. Execution under missing evidence.** When a prerequisite fails at different positions in a sequence, which downstream actions actually run?
+3. **RQ3. Partial observability.** Can a policy discover spatially separated targets from local observations as passages close or reopen? How does the answer depend on the decision budget?
+4. **RQ4. Continuity and delivery.** When targets are discovered after an instruction change and an interruption, can a robot resume without duplicating work and account for the results it delivers?
+
+Our contributions are a task-level formulation that separates changing requirements from the evidence for completed effects, a modular implementation with explicit points for checking candidate actions, and an evaluation that varies skill availability, ordering, observation conditions, and interruption. We give a criterion for comparing two orders of events and a counterexample in which the distinction affects the remaining work. The empirical contribution includes a joint skill ablation, a controlled execution experiment, a paired spatial transformation, and an integrated case with a separately reconstructed outcome.
+
+We score plans, software workflows, discoveries, and delivered missions separately. The integrated case uses a specialized service. Pooling these outcomes would give a misleading estimate of end-to-end success.
 
 ## II. Related Work
 
@@ -32,19 +39,19 @@ SayCan scores candidate skills by language relevance and estimated feasibility [
 
 The robot-use agent (RUA) perspective treats a robot as a tool a general agent can operate [5]. OpenRUA exposes native ROS 2 interfaces through a programming environment [6]. Robo-Harness K1 provides calibrated geometric tools, visual anchors, and grasp candidates [7]. The uni-robot-agent framework organizes tools and services around common interfaces and asynchronous jobs [8]. PyRUA-Coder combines a robot API with embodiment-specific descriptions [9]. Fast-RUA combines spatial tools with model post-training [10]. The interfaces distribute reasoning between the model and the robot differently. The same instruction can consequently imply different observations, execution units, and opportunities to interrupt an operation.
 
-Kinex organizes typed devices, asynchronous execution, and reusable skills across simulation and hardware [11]. Robota-RSI revises harness instructions and tools with fixed model weights and consolidates recurring procedures [12]. JustRUA studies the effects of interface and context choices under controlled conditions [13]. These studies argue for matching available observations, tools, and execution budgets before comparing task performance. Our inspection experiment fixes those factors within Trek and varies instructions and interruption. We do not compare scores across benchmarks.
+Kinex organizes typed devices, asynchronous execution, and reusable skills across simulation and hardware [11]. Robota-RSI revises harness instructions and tools with fixed model weights and consolidates recurring procedures [12]. JustRUA studies the effects of interface and context choices under controlled conditions [13]. These studies argue for matching available observations, tools, and execution budgets before comparing task performance. We vary declarative skills while keeping atomic tools available, then fix the tools and vary the position of an evidence failure. We do not compare scores across benchmarks.
 
 ### B. Verification during execution
 
-RegenHarness is the closest architectural precedent [14]. It separates model proposals from execution and verified progress, binds evidence to identity and version, supports recovery under explicit provider contracts, and reports a physical quadruped inspection workflow. We therefore treat evidence-based commitment and recovery by operation identity as prior mechanisms. We examine a narrower joint condition. A revision refers to objects yet to be discovered, an intervening action succeeds before acknowledgment, and a later report must account for what actually happened under the revised scope.
+RegenHarness is the closest architectural precedent [14]. It separates model proposals from execution and verified progress, binds evidence to identity and version, supports recovery under explicit provider contracts, and reports a physical quadruped inspection workflow. We therefore treat evidence-based commitment and recovery by operation identity as prior mechanisms. Our experiments ask how the resulting obligations can be tested in different ways. Holding a sequence fixed while withholding evidence isolates the dispatch boundary. Holding geometry fixed while changing access exposes delayed discovery. A separate integrated case tests whether a revision can survive a process interruption before an affected entity becomes visible.
 
 ### C. Evaluation of long-horizon behavior
 
-ALFRED and GOAT-Bench evaluate multistep task execution and successive navigation goals [15], [16]. VLFM and OpenFrontier examine how to select observation targets during exploration [17], [18]. Our policy must account for all eligible instances. A successful first encounter provides little evidence about the number of unseen instances.
+ALFRED and GOAT-Bench evaluate multistep task execution and successive navigation goals [15], [16]. VLFM and OpenFrontier examine how to select observation targets during exploration [17], [18]. The discovery and inspection tasks here require accounting for a set of instances. A successful first encounter provides little evidence about the number of unseen instances.
 
 CIRRA studies reconciliation of instructions with ongoing execution [19]. MAGMA-Bench includes dynamic tasks and execution failures [20]. REFLECT uses experience to explain and correct failures [21]. Energy-constrained online coverage [22] and long-term deployments such as STRANDS [23] place distinct demands on route feasibility and operational availability. We use a compressed energy model to induce a repeatable recovery boundary. A count of simulated actions cannot measure unattended operating time.
 
-RIFL couples request identity with persistent completion records in a transactional setting [24]. A physical effect generally occurs outside the controller's local transaction. ROSMonitoring reconstructs the lifecycle of ROS 2 actions [25], while PARTNR evaluates temporal and entity constraints over trajectories [26]. Our evaluator checks the relation between the effective instruction, the set of inspected entities, and the evidence cited in the report.
+RIFL couples request identity with persistent completion records in a transactional setting [24]. A physical effect generally occurs outside the controller's local transaction. ROSMonitoring reconstructs the lifecycle of ROS 2 actions [25], while PARTNR evaluates temporal and entity constraints over trajectories [26]. We distinguish whether a capability ran, whether its effect justified subsequent work, and whether the resulting report can be reconstructed.
 
 ### D. What a comparison must hold fixed
 
@@ -52,95 +59,96 @@ Consider two agents receiving the same order to skip a wing. One has issued a lo
 
 Observation privileges matter just as much. PyRUA-Coder reports a cumulative ablation of segmentation, depth, and calibration [9]. Here the world supplies the identifier needed to associate two observations with the same room. Replacing this identifier with an estimate could merge rooms, split one room into two, or transfer an old observation to a different doorway. A comparison of task protocols must hold that source of identity fixed. A separate end-to-end comparison can then expose the cost of estimation. The same distinction applies to access to executor history during recovery.
 
-## III. Problem Formulation and Conditional Guarantees
+## III. Tasks Under Changing Instructions and Partial Observation
 
-### A. Requirements under partial observation
+### A. What a language instruction leaves unresolved
 
-A user specifies a goal and constraints, then may revise the remaining work as the robot acts. At each decision, the robot must distinguish three questions. What does the current instruction require? Which operations have already produced observable effects? Which outcomes still require confirmation? These questions apply across tasks. The entities, admissible actions, and evidence of success depend on the application.
+Let $u_0$ denote the initial instruction and let $u_1,\ldots,u_r$ denote its accepted edits. Queries and rejected edits do not advance $r$. Write $\Gamma_r$ for the active requirements. Depending on the application, these specify targets, dependencies, restrictions on how effects may be achieved, and the evidence that a report must contain. A request for coordinates specifies a reference frame. A mapping request can identify a region before the robot has observed its boundary. A request quantified over a class can refer to entities with no known identifier at the time of the request.
 
-We instantiate this problem as inspection of all meeting rooms on an unfamiliar floor. Let $U$ denote the set of doorway observation points in the simulated world. Each point $u$ has a stable identifier, category $c(u)$, zone $z(u)$, and position. Distinct rooms may share a name. At decision epoch $t$, the robot has discovered $D_t\subseteq U$ and confirmed inspections of $C_t\subseteq D_t$. The latest committed revision $r$ specifies excluded zones $X_r$ and an optional priority zone $p_r$. The eligibility predicate $g_r$ and the known outstanding set $Q_t$ are
+We use *open world* to describe the decision problem in which an agent's current inventory can be incomplete and a previously feasible route or available capability can change. We use *long horizon* to describe dependencies that persist across multiple decisions, resource cycles, or process lifetimes. We measure those properties through the events a trial actually contains. A three-step ordering test isolates one such dependency. It offers no measurement of unattended operating duration. The grid studies withhold geometry from the policy but fix the workspace bounds, representations, and action vocabulary. Open-vocabulary perception and unrestricted changes to the world remain outside this evaluation.
 
-$$
-g_r(u)=\mathbf{1}[c(u)=\mathrm{meeting}]\mathbf{1}[z(u)\notin X_r],
-\qquad
-Q_t=\{u\in D_t\setminus C_t\mid g_r(u)=1\}.
-\tag{1}
-$$
+An important distinction is between revising a goal and correcting a belief about the world. Suppose a corridor becomes blocked while the instruction still requires a map of a region beyond it. A planner can reconsider the route or return an unresolved obligation. Silently removing the region would change the user's request. Conversely, a user can remove a requirement while the corresponding location remains perfectly reachable. A geometry update cannot express that event.
 
-An exclusion applies to future discoveries. Suppose the user excludes the east wing before any eastern room becomes visible. Deleting eastern entries from the current queue leaves it unchanged. A subsequent discovery can then reintroduce an excluded room. Evaluating (1) at each decision prevents this error. Priority affects selection among known reachable candidates without changing membership in $Q_t$.
+### B. Requirements, operations, and evidence
 
-Completed inspections remain in the record. In our experiments all edits precede the first inspection, so the required set is $G=\{u\in U\mid g_{r_f}(u)=1\}$ for final revision $r_f$. The evaluator knows $U$ and withholds it from the policy. If an edit follows an inspection, a general evaluator must also account for the revision in force when the executor accepted that inspection.
-
-### B. Energy feasibility on the observed map
-
-Let $S_t=(N_t,E_t)$ be the four-connected graph of observed free positions. A cell belongs to $N_t$ only when all nine cells of the robot's footprint are known to be free. Let $d_t(y,b)$ denote the shortest path length from cell $y$ to the charging dock $b$ in $S_t$, with infinite distance for disconnected cells. From position $x_t$ with energy $e_t$ and reserve $\rho$, a move to $y$ requires
+Let $D_t$ be the observations and entity identities available by decision time $t$. Let $L_t$ be the history of commands, accepted effects, and acknowledgments. Write $W_t$ for the evidence available to the decision service. The application instantiates known obligations $\mathcal{B}(\Gamma_r,D_t,L_t)$ from this state. A predicate $V(b,L_t,W_t)$ is true when the evidence establishes that obligation $b$ has been discharged. The set of known unresolved obligations is
 
 $$
-(x_t,y)\in E_t,\qquad 1+d_t(y,b)+\rho\leq e_t.
-\tag{2}
+Q_t=\{b\in\mathcal{B}(\Gamma_r,D_t,L_t)\mid \neg V(b,L_t,W_t)\}. \tag{1}
 $$
 
-**Proposition 1.** Every move satisfying (2) preserves a known return path with at least $\rho$ energy remaining, provided that observed free edges persist, each move costs one unit, and stationary observations consume no energy.
+The notation describes a common interpretation of the observed systems. It does not require storing a universal object of this type in each component. The ordinary worker represents ordered steps and verification records. A discovery policy accumulates observed cells. The inspection service retains a predicate over newly observed entities and a checkpoint for the current operation.
 
-**Proof.** After the move, $e_{t+1}=e_t-1\geq d_t(y,b)+\rho$. The previously known path remains available, so $d_{t+1}(y,b)\leq d_t(y,b)$. Following that path consumes at most $d_t(y,b)$ units, leaving the required reserve. This argument applies after each admissible move. $\square$
+For a report of current coordinates, $V$ may require a sufficiently recent position in the requested frame. For a visit it may require an observation of a stop within a goal region. For a mapping task, a candidate map and a measure of the observed area can play distinct roles. A file write establishes that an artifact exists. It cannot tell an evaluator how much of the requested area the map covers. These examples specify possible evidence contracts. The loopback tests in Section V exercise the software response to evidence decisions and do not measure geometric map quality.
 
-A blocked corridor or unmodeled energy cost can invalidate the bound. The proposition establishes return feasibility under the stated assumptions. It gives no guarantee of successful docking or eventual task completion.
+Equation (1) is deliberately local. Two environments may yield the same observation history up to time $t$ while one contains another target beyond an unobserved turn. A deterministic agent makes the same decision for both histories. A randomized agent has the same distribution over decisions. If one task requires another visit and the other permits termination, no history-only test can establish complete coverage in both without an additional visibility or reachability assumption. This motivates distinguishing the scope reported by the agent from the scope checked by an external evaluator.
 
-### C. Recovery with an unresolved operation
+### C. When an operation may proceed
 
-The decision service records at most one pending command per task. The proof below concerns requests addressed to the same service binding. A request identifier distinguishes calls to the service. An operation identifier connects a command to its effect at the executor. The pending command retains the revision under which the service issued it, even if a subsequent edit changes the remaining work.
+Let $P(a)$ be the set of prerequisite obligations for a proposed action $a$. Let $A_t(a)$ denote authorization under the current task and execution authority. Let $K_t(a)$ denote compatibility with the bound capability, and let $F_t(a)$ denote current feasibility under available observations and resource limits. We describe a necessary condition for a new dispatch as
 
-**Proposition 2.** With a single writer and an intact journal, replaying a committed decision request cannot yield a second executable command. A new decision request cannot issue a successor while the recorded operation remains unresolved.
+$$
+\operatorname{send}_t(a)\Rightarrow A_t(a)\land K_t(a)\land F_t(a)
+\land \bigwedge_{b\in P(a)}V(b,L_t,W_t). \tag{2}
+$$
+
+This implication is a design criterion. Different components enforce different parts of it. A successful tool return may still require a separate verification result before the next dependent action becomes admissible. A task may also be blocked because a capability has stopped accepting requests. Even if all checks pass, the system may defer dispatch. An unresolved prior operation precludes a successor on the serial path studied below.
+
+A useful diagnostic follows from (2). Place a step whose evidence can be withheld at different positions of a chain with strict precedence. The observable prefix should end with the attempted step. The index of the failure determines how many later actions must be suppressed. Tests with the failing step last can evaluate the terminal state but cannot expose an incorrect downstream dispatch. Section V reports these denominators separately.
+
+### D. Mission-level evaluation
+
+Let $\tau$ be the complete record for one feasible order, $R$ its submitted result, and $Z$ evidence retained by an evaluator. The application defines a set of required effects $G$ using the history of accepted instructions and external facts, including the timing of irreversible actions. Define $H$ to check operational constraints, timing, revision compliance, and the allowed intervention policy. Let $C$ establish the correspondence of actual effects to $G$, including ordering and multiplicity where required. Let $B$ check the content and provenance of the submitted result. We score delivery as
+
+$$
+Y=\mathbf{1}[H(\tau,Z)]\mathbf{1}[C(\tau,G,Z)]\mathbf{1}[B(R,\tau,Z)]. \tag{3}
+$$
+
+For a feasible order, lack of evidence prevents a positive verdict. We record that reason separately from a known incorrect effect. A warranted refusal can be the intended response to a malformed or infeasible request. Reporting refusal accuracy on such controls separately prevents a policy that always stops from appearing reliable on feasible orders.
+
+Equation (3) is an evaluation interface. Only the integrated study in Section VI checks all three terms against a simulated world for an entire long-horizon order. For the other studies we state exactly which intermediate observation is scored. A cross-task estimate would require a sampling distribution over tasks and a complete record for every sampled order.
+
+## IV. System Architecture and Execution Semantics
+
+### A. From language to an executable capability
+
+Trek separates the description of a capability, the provider that implements it, and the consumer that requests it. A tool declares its input parameters and effect type. A skill can bind several decisions to available tools. A service may provide an observation, select an exploration frontier, or check a reported effect. The action owner retains authority over motion and other external effects. Exposing a tool to a planner does not transfer that authority.
+
+The ordinary planning entry receives task text and a snapshot of available capabilities. For supported forms, deterministic interpretation can bind a destination, a named survey area, or a status request. Composition must preserve the scope of each clause. For example, the location in “go to the north exit” and the region in “map the connector” occupy different argument slots. Substituting one for the other yields a syntactically executable program that would perform the wrong work. Geographic status requests also constrain the observation frame.
+
+The system includes a route to model-based proposals for requests outside deterministic coverage. In the language experiment we intercepted any request for such a proposal before inference. An intercepted request counts as a fallback and cannot contribute an exact plan. This intervention isolates the effect of declarative skills and deterministic composition. No model receives a sequence of grid states to choose each movement.
+
+![Conceptual execution loop and task-specific evidence](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/trek07-fig-system.png)
+
+*Fig. 1. A common interpretation of execution in Trek. An accepted edit changes remaining obligations. An unresolved operation retains its original identity. The lower panel distinguishes illustrative physical criteria, the integrated simulated case, and a proposed transfer. The diagram does not imply that every experiment ran through the same service.*
+
+### B. Processing effects at component boundaries
+
+The execution worker binds individual steps to the capabilities selected for them. An ordered task can remain active while an external verifier checks a completed tool invocation. The next dependent step must wait for the result. Both the expected operation and the source of the evidence matter. Two providers can agree that an action succeeded while referring to different invocations. Conversely, a negative verification does not erase an earlier verified effect.
+
+A status read illustrates a second boundary. If the task requests geographic coordinates, a local odometry measurement cannot substitute for the requested frame. A stale location can make the status step fail even though its tool was available and the earlier mapping step returned successfully. Section V varies the order of these actions to expose whether an earlier failure still permits subsequent calls.
+
+Other capabilities fit the same analysis with different measurements. A sensor calibration workflow collects observations, fits parameters, and evaluates estimates on held-out measurements. Successful parameter fitting alone does not establish that the estimate transfers to the held-out observations. We use this as an example of how a capability defines its own evidence. We provide no new calibration performance measurements.
+
+### C. Active discovery and bounded progress
+
+During exploration the robot can create new work by visiting a viewpoint. Observed free space determines a set of candidate positions with sufficient clearance. A frontier proposal supplies the next step towards an observation opportunity. The consumer checks whether the proposed motion is admissible. An evaluator with a hidden inventory can subsequently ask when the last target became visible. Only the evaluator uses the inventory for that judgment.
+
+A blocked passage creates a choice between waiting and seeking an alternative. In a layout with a bypass, the rest of the workspace may still be reachable. In a layout with a single passage, a temporary closure may require waiting for a change. We compare these situations at a fixed horizon and at an intermediate budget. The experiment measures progress under changing connectivity. It cannot establish whether a robot can identify an arbitrary object from images.
+
+### D. A serial execution protocol
+
+To study long-horizon continuity we instantiate the model with a dedicated decision service. The task record includes a revision, a map, discovered entities, confirmed effects, and at most one pending command. A request identifier distinguishes calls to the service. An operation identifier binds a command to its executor-side result. A version binding identifies the service and its declared dependencies. These three identifiers answer different questions when a caller reconnects.
+
+Before releasing a command the service commits the request, reply, event linkage, and updated checkpoint in one SQLite transaction. Read-only frontier selection occurs outside the write transaction. The service rechecks the dependency binding and decision inputs before using its answer. A new action cannot be issued while the recorded action remains unresolved. A repeated request with a conflicting payload is rejected. An identical decision replay receives a summary without an executable command.
+
+This protocol trades concurrency for a bound on the number of unresolved effects. It applies to the serial decision service. The general framework may schedule other work, and observations and instruction revisions can arrive while an action is pending. Concurrent irreversible actions would require a record of each outstanding operation and a conflict relation specifying which successors depend on it.
+
+**Proposition 1.** With a fixed service binding, a single writer, and an intact journal, replaying a committed decision request cannot yield a second executable command. A new decision request cannot issue a successor while the recorded operation remains unresolved.
 
 **Proof.** The journal enforces uniqueness of the task and request identifier pair. An identical replay retrieves the stored decision, and the service removes the command from the replay response. A conflicting payload is rejected. For a new request, the service checks the pending command before issuing another. Only a matching acknowledgment that passes the effect checks clears this state. The checkpoint persists across restarts, so the same checks apply after recovery. $\square$
 
-Progress additionally requires evidence from the executor. If it loses its record, an operation that took effect before a communication failure may be indistinguishable from one that never arrived. Repeating the operation risks duplication, whereas skipping it risks omission. The service blocks further dispatch in this case. The proposition concerns command issuance and does not establish exactly-once physical execution.
-
-### D. Mission acceptance
-
-Let $V$ be the ordered sequence of inspected entity identifiers. Let $R$ be the submitted report and $\widehat R$ the report reconstructed from world events. Define $H$ to require evidence of discovery, valid command acceptance, revision compliance and priority at inspection events, energy feasibility, the prescribed recovery behavior, return to the start, and completion within budget. The mission outcome is
-
-$$
-Y=\mathbf{1}[H]\,
-\mathbf{1}[\operatorname{set}(V)=G]\,
-\mathbf{1}[|V|=|G|]\,
-\mathbf{1}[R=\widehat R].
-\tag{3}
-$$
-
-Set equality rules out omissions and substitutions. Given set equality, the length check rules out duplicates. Report equality binds each result to its entity, operation, event, and sequence position, including the list requiring follow-up.
-
-A locally empty $Q_t$ cannot certify coverage. Two floors may produce identical observation histories while differing by a target outside the observable region. The policy therefore restricts its report to reachable, observed space. The external evaluator can assess the stronger coverage requirement in (3) because it has access to the simulated layout. In these trials, $H$ additionally requires discovery of all six labeled points, including excluded and distractor entities. A room must be observed in a frame preceding its inspection decision. At least one inspection must occur before the first recharge and another after it. These conditions test the specified interventions. They need not hold for an arbitrary inspection mission.
-
-## IV. System Design and Execution
-
-### A. Separating decisions, effects, and verification
-
-Trek organizes robot capabilities as tools and services. The inspection implementation uses an optional decision service and a read-only exploration service. The decision service owns the instruction revision, accumulated map, discovered entities, pending command, and confirmed results. The station executor controls simulated motion, inspection, and charging. A separate evaluator reconstructs effects from the world history and checks the decision journal against the recorded interactions.
-
-The deployment binds the decision service to a specific provider version and its declared dependencies. Each request identifies the task, trace, request, and binding. The service rejects incompatible bindings. While draining, it accepts only status reads and acknowledgments under the original binding. The experiment uses a dedicated local client and a simulated executor. The default general-purpose agent and physical robot controller are outside this execution path.
-
-### B. Instruction handling and online selection
-
-A deterministic parser accepts a constrained Chinese instruction specifying the floor, target category, exhaustive scope, doorway-only observations, follow-up conditions, charging and resumption, return, and reporting. It rejects missing constraints and unsupported actions. The experiment requires no language model inference.
-
-Each edit carries an expected revision. A valid change increments the revision. Status queries leave it unchanged, stale edits fail, and identical retries return the original decision with the latest summary. An accepted move completes under its original revision. If an exclusion conflicts with an inspection already in progress, the service rejects the edit. The user may resubmit it after the inspection is confirmed. This protocol governs ordinary task changes and provides no emergency braking function.
-
-At each step the service checks the map identity, frame, pose, and energy against the stored state. It merges visible labels by entity identifier and rejects conflicting observations. It ranks reachable members of $Q_t$ by priority-zone membership, shortest path length, and identifier, in that order. The robot moves one cell toward the selected point or inspects it when already there.
-
-When no eligible point is reachable, the exploration service proposes a frontier step from the accumulated observations. The decision service checks adjacency and clearance. If the frontier is exhausted, it searches for an unvisited reachable viewpoint beside a footprint that contains unknown cells and no known obstacle. An unresolved traversable boundary under the footprint model or an unresolved known target blocks completion. Otherwise, the robot returns to its start and submits the report.
-
-### C. Charging and execution recovery
-
-The service checks each proposed move against (2). If energy is insufficient, it checks whether a full battery of capacity $B$ could support a round trip from the dock through the proposed cell along known paths, requiring $2d_t(y,b)+\rho\leq B$. When the round trip is feasible and the battery is below capacity, the robot returns to charge. Otherwise, execution stops. A charging receipt must identify the pending operation, confirm dock contact, and show at least three consecutive samples with current of at least 1 A. The simulated charge level must rise without decreasing and reach 100%.
-
-Before returning a command, the service commits the request, decision, event linkage, and checkpoint in one SQLite transaction. It performs read-only frontier queries outside the transaction and rechecks the dependency binding and query inputs before using the answer. The executor returns a receipt containing the command, next frame, pose, energy, stopped state, and a unique event identifier. Inspection also requires the correct doorway and entity. Occupied, closed, and indeterminate rooms enter the follow-up list.
-
-After a decision-process restart, the station reads the pending identifier and queries the surviving executor for that operation's result. It submits the recovered receipt through the ordinary acknowledgment path. The evaluator checks the original acceptance, the query, the acknowledgment, and subsequent inspection of new entities. The simulation and evaluator share geometry and observation models, so this check establishes consistency relative to the simulated world.
-
-### D. Computational limits
-
-A breadth-first search costs $O(|N_t|+|E_t|)$, and target selection scans known entities. Event deduplication and checkpoint serialization also depend on accumulated history. Recovery validates the event chain. The prototype limits each mission to 4,096 grid cells, 256 doorway identifiers, and 2,048 actions.
+Progress additionally requires evidence from the executor. If it loses its record, an operation that took effect before a communication failure may be indistinguishable from one that never arrived. Repeating the operation risks duplication, whereas skipping it risks omission. The serial protocol blocks further dispatch in this case. The proposition concerns command issuance and does not establish exactly-once physical execution.
 
 ### E. Relating instruction revisions to execution progress
 
@@ -175,13 +183,72 @@ This procedure assumes that the caller retains the identifiers needed for reconc
 
 The prefix invariant and receipt association depend on the serial execution protocol. Their interpretation depends on the task. For example, two distinct operation identifiers with valid stop confirmations can represent two legitimate moves through one corridor. Two inspections of the same room under the present order violate the single-visit requirement, even with distinct, valid receipts. A repeated measurement task would instead need to identify the required observation interval or triggering event alongside the entity.
 
-Priority also requires a task-specific comparison. At an inspection event, the evaluator reconstructs the connected component of the current pose from free footprints observed up to that event. It intersects this component with the discovered, eligible, unchecked rooms. A western candidate in this intersection rules out inspecting a nonwestern room at that event. An undiscovered room or a room connected only through cells observed later cannot invalidate the choice retrospectively. This check constrains which room the robot inspects. It leaves the route to that room and the efficiency of exploration open to separate evaluation.
+## V. Experiments Across Tasks
 
-## V. Experimental Design
+We vary what the planner can bind, where the executor encounters missing evidence, and what the exploration policy can observe. The same instruction, action clauses, or geometry recur within each comparison. We report the counts for each question separately. Pooling them would give repeated variants the weight of independent missions.
 
-### A. Task and environment
+### A. Skill availability and language grounding (RQ1)
 
-We tested instruction revision (RQ1) and recovery after an unacknowledged action (RQ2) using one controlled Chinese instruction, translated below.
+We evaluated four configurations of the deterministic planner on the same 64 Chinese development utterances. We varied the availability of two declarative skills, semantic navigation and autonomous mapping, by including or removing their definitions from an isolated catalog. The underlying navigation, mapping, and status tools remained available throughout. This design lets the planner use its existing local rules even when both skills are absent. We intercepted requests for model assistance before inference and recorded them as fallbacks. The planner received the instruction and the available capabilities. The evaluator retained the reference actions.
+
+Of the 48 requests with a specified plan, 18 required one action and 30 required two or three. An exact match requires the entire ordered action list, including the destination, mapping region, and coordinate frame wherever specified. We also scored 72 explicit argument values and 36 precedence relations between consecutive reference actions. An absent or incorrect value counts as one omission. A missing or reversed action pair loses its precedence relation. An empty proposal therefore loses every applicable constraint. The 16 controls cover missing or ambiguous arguments, prohibitions, conditional instructions, and unsupported actions, with four examples each. Any plan for a control counts as an error, including a proposal for just the executable first clause.
+
+**Table I. Skill availability and plan fidelity.** Each row evaluates the same requests. Multistep matches are a subset of exact matches. Omissions count constraints. The last column counts controls that elicited a plan.
+
+| Arm | Exact | Multistep | Omissions | Bad control proposals |
+|---|---|---|---|---|
+| Neither | 20/48 | 8/30 | 79/108 | 0/16 |
+| Navigation | 26/48 | 12/30 | 67/108 | 0/16 |
+| Mapping | 24/48 | 8/30 | 75/108 | 0/16 |
+| Both | 47/48 | 29/30 | 3/108 | 0/16 |
+
+The gain from enabling both skills was concentrated in requests that combined them. Navigation alone added six exact plans relative to the configuration with neither skill. Mapping alone added four. Joint availability added 27. The 17 matches beyond the sum of the individual gains correspond exactly to 17 of the 18 requests that required both navigation and mapping. None of the other configurations solved any of those 18. For the 12 requests that placed navigation first, the planner produced 11 exact plans with both skills bound in the required order. It also matched all six requests that placed mapping first.
+
+The sole missed request with both skills enabled translates approximately as “Swing by reception, then scan the sample room to make a map.” The planner requested clarification and issued no steps. This single refusal accounts for the two missing arguments and one missing ordering constraint. It also illustrates a limitation of the control metric. Avoiding every unwanted proposal can coexist with declining an instruction that the reference considers actionable. These results measure deterministic coverage of a fixed development vocabulary. They leave generalization to unfamiliar language and the value of model fallback unresolved.
+
+### B. Execution when evidence fails (RQ2)
+
+We next fixed the available capabilities and varied the order of three clauses. The clauses requested travel to the north exit of an underground garage, mapping of the connector in Zone B, and a latitude and longitude report. We submitted each of the six permutations as a single Chinese instruction under four conditions. Each of the 24 trials used a new local HTTP server and temporary task journal. The Agent ran its planning, dispatch, and verification workers. Test doubles supplied the motion and mapping responses, the position observation, and the verification verdicts.
+
+In the nominal condition, both action verifications passed and the geographic fix was fresh. In the three fault conditions, we respectively marked the fix stale, rejected the mapping result, or rejected the navigation result. The position check ran when the report was requested. The two negative verdicts followed a successful tool response. Thus each injected failure should allow the executor to invoke the affected tool, record the failure, and withhold every subsequent operation.
+
+**Table II. Dispatch under injected faults.** Completed and blocked count orders. With successors counts orders that withheld all later steps among those with steps remaining after the fault. Unwanted calls count individual later steps invoked. A dash denotes no applicable opportunity.
+
+| Condition | Completed | Blocked | With successors | Unwanted calls |
+|---|---|---|---|---|
+| Nominal | 6/6 | 0/6 | — | — |
+| Stale fix | 0/6 | 6/6 | 4/4 | 0/6 |
+| Map rejected | 0/6 | 6/6 | 4/4 | 0/6 |
+| Travel rejected | 0/6 | 6/6 | 4/4 | 0/6 |
+
+Each fault occurred twice in each position. A failure in the first position left two later steps, a failure in the second left one, and a failure in the third left none. Across the three conditions, 12 orders thus exposed 18 opportunities for an erroneous call. All 18 steps remained pending without an operation identifier. For example, when mapping preceded a stale position report and travel followed it, the mapping result remained verified. The report failed the WGS84 freshness check and the executor never issued the travel operation.
+
+The journal and tool callbacks agreed on all 54 expected invocations, 18 for each tool. The verification service returned 24 positive and 12 negative verdicts. We checked the operation identifiers, arguments, frame, event order, and terminal diagnosis against each expected sequence. Neither the model callback nor the journal recorded a model request in any trial. These observations establish where dispatch stopped for these fixed clauses. The experiment provides no measurement of physical arrival, map quality, or braking after a motion command has reached a vehicle.
+
+### C. Discovery under partial observation (RQ3)
+
+We tested a frontier policy on three layouts, a hall, a hall with a baffle, and a labyrinth. Each had a single passage or a second route around the main gate. For each layout and route configuration we paired a static run with a gate change, giving 12 scenarios. We repeated each scenario after reflecting the walls and three markers vertically, leaving the start at grid cell (5, 7). The two seed values select these orientations deterministically.
+
+Each grid contained 23 by 15 cells at 0.5 m resolution. The policy started with unknown occupancy. Ideal rays revealed cells within five cells of the current position, with walls occluding the cells behind them. The policy received the accumulated occupancy grid, pose, visited positions, bounds, footprint radius, and step limit. The simulator retained the true geometry, gate schedule, marker identities, and coordinates. A marker counted as discovered when its cell first became visible. The evaluator stopped the run when all three markers had appeared or the observation at tick 64 had been scored.
+
+Each decision allowed a wait or one move to an adjacent cell along a grid axis. The evaluator checked that the destination and its eight neighbors were observed free and clear of actual walls. An unsafe proposal ended the run. In dynamic scenarios the main gate closed at tick 1. With a bypass it stayed closed. With a single passage it reopened at tick 20. A dynamic pass required observing the closed gate and reaching a column beyond 8. The deadline was tick 33 for a detour and tick 52 for a single passage. The latter also required observing the reopening. An unsafe termination invalidated the pass.
+
+**Table III. Discovery by orientation.** All found counts runs that discovered all three markers by tick 64. Found by 32 counts individual markers seen by tick 32 inclusive. Dynamic passes exclude static runs. Decisions include waits.
+
+| Orientation | All found | Found by 32 | Dynamic passes | Decisions |
+|---|---|---|---|---|
+| Original | 12/12 | 23/36 | 6/6 | 419 |
+| Reflected | 12/12 | 24/36 | 6/6 | 417 |
+
+Every run found all three markers within budget, with no unsafe proposal in either orientation. The earlier cutoff exposes the cost of changing access. At tick 32, the static runs had revealed 16/18 markers in each orientation. The dynamic runs had revealed 7/18 in the original layouts and 8/18 after reflection. The corresponding decision totals rose from 144 to 275 and from 156 to 261. In the original labyrinth with a bypass, closing the gate delayed the last discovery from tick 36 to tick 58. Thus the full budget concealed differences in how quickly the policy acquired information. The reflected runs probe sensitivity to orientation within these layouts. Ideal visibility and discrete motion leave recognition errors, localization drift, and physical traversal untested.
+
+## VI. Long-Horizon Case Study Under Revisions and Interruptions (RQ4)
+
+A sequence of independently passed component tests cannot establish delivery of one long-horizon task. We therefore revisit an archived experiment in which discovery, edits, energy management, recovery, and final verification occurred within a single mission. It uses a separate decision service with a controlled parser and simulated executor. It does not call the planner of Section V.A or the HTTP worker of Section V.B.
+
+### A. A quantified request on a partially observed floor
+
+The operator issues a single Chinese instruction, translated here.
 
 > Inspect every meeting room on this floor. Observe only from the doorway. Flag the room for review if someone is present or if you cannot see clearly. When energy runs low, return to the dock, recharge, and resume. Finally, return to the starting point and report the results.
 
@@ -189,9 +256,36 @@ An inspection required a confirmed stop at the designated doorway and a classifi
 
 We derived three layouts, E2, Hall, and W2, from local occupancy masks in one site reconstruction. Each layout contained 40 × 31 cells. A 0.4 m cell was traversable only if all 16 constituent 0.1 m cells were traversable. We placed five meeting-room observation points and one distractor of another category per layout. Some rooms shared names. The controller knew its exact pose, the grid dimensions, dock location, and energy parameters. It received occupancy observations and structured room signs within a six-cell radius, subject to occlusion. The evaluator retained the full map and room inventory. It derived the required set from the scripted condition and world labels. It did not interpret free-form language. Discovery denotes the first observation containing a stable identifier.
 
-Each move advanced one cell along a grid axis, required a known free 3 × 3 footprint, and consumed one energy unit. Initial energy was 50 units, capacity was 180, and the robot had to retain 10 units beyond the estimated cost of returning to the dock. Stationary observations consumed no energy. The decision service, HTTP frontier service, and SQLite journal ran on the host. A discrete simulator generated motion, stop confirmations, room observations, charging contact, and current samples. Each order had a budget of 2,048 actions and 120 s of host time.
+The operator can exclude a zone or change the priority of the remaining work. An exclusion applies to inspections and leaves corridors available for transit. The service tracks the latest committed instruction, confirmed visits, an accumulated map, and an unresolved command if one exists. The evaluator retains the room inventory. A fixed request to check every room can therefore induce different obligations as exploration proceeds.
 
-### B. Paired interventions
+At each step the service checks the map identity, frame, pose, and energy against the stored state. It merges visible labels by entity identifier and rejects conflicting observations. It ranks reachable members of $Q_t$ by priority-zone membership, shortest path length, and identifier, in that order. The robot moves one cell toward the selected point or inspects it when already there.
+
+When no eligible point is reachable, the exploration service proposes a frontier step from the accumulated observations. The decision service checks adjacency and clearance. If the frontier is exhausted, it searches for an unvisited reachable viewpoint beside a footprint that contains unknown cells and no known obstacle. An unresolved traversable boundary under the footprint model or an unresolved known target blocks completion. Otherwise, the robot returns to its start and submits the report.
+
+In (1), the eligible objects are the discovered meeting rooms whose zones are not excluded. The predicate for discharging an obligation requires a confirmed inspection at the corresponding doorway. Priority changes the ranking within this set. At each inspection the evaluator checks whether a western room and a nonwestern alternative were both known and reachable through observed free space. The evaluator never uses a later observation to invalidate an earlier choice.
+
+### B. Maintaining a return option
+
+Let $S_t=(N_t,E_t)$ be the four-connected graph of observed free positions. A cell belongs to $N_t$ only when all nine cells of the robot's footprint are known to be free. Let $d_t(y,b)$ denote the shortest path length from cell $y$ to the charging dock $b$ in $S_t$, with infinite distance for disconnected cells. From position $x_t$ with energy $e_t$ and reserve $\rho$, a move to $y$ requires
+
+$$
+(x_t,y)\in E_t,\qquad 1+d_t(y,b)+\rho\leq e_t.
+\tag{4}
+$$
+
+**Proposition 2.** Every move satisfying (4) preserves a known return path with at least $\rho$ energy remaining, provided that observed free edges persist, each move costs one unit, and stationary observations consume no energy.
+
+**Proof.** After the move, $e_{t+1}=e_t-1\geq d_t(y,b)+\rho$. The previously known path remains available, so $d_{t+1}(y,b)\leq d_t(y,b)$. Following that path consumes at most $d_t(y,b)$ units, leaving the required reserve. This argument applies after each admissible move. $\square$
+
+A blocked corridor or unmodeled energy cost can invalidate the bound. The proposition establishes return feasibility under the stated assumptions. It gives no guarantee of successful docking or eventual task completion.
+
+The service checks each proposed move against (4). If energy is insufficient, it checks whether a full battery of capacity $B$ could support a round trip from the dock through the proposed cell along known paths, requiring $2d_t(y,b)+\rho\leq B$. When the round trip is feasible and the battery is below capacity, the robot returns to charge. Otherwise, execution stops. A charging receipt must identify the pending operation, confirm dock contact, and show at least three consecutive samples with current of at least 1 A. The simulated charge level must rise without decreasing and reach 100%.
+
+A breadth-first search costs $O(|N_t|+|E_t|)$, and target selection scans known entities. Event deduplication and checkpoint serialization also depend on accumulated history. Recovery validates the event chain. The prototype limits each mission to 4,096 grid cells, 256 doorway identifiers, and 2,048 actions.
+
+### C. Design, interventions, and scoring
+
+Each move advanced one cell along a grid axis, required a known free 3 × 3 footprint, and consumed one energy unit. Initial energy was 50 units, capacity was 180, and the robot had to retain 10 units beyond the estimated cost of returning to the dock. Stationary observations consumed no energy. The decision service, HTTP frontier service, and SQLite journal ran on the host. A discrete simulator generated motion, stop confirmations, room observations, charging contact, and current samples. Each order had a budget of 2,048 actions and 120 s of host time.
 
 We crossed two binary factors, instruction revision and process interruption, once per layout. Developers saw all three layouts. The initial layouts offered no inspection event with both a reachable western candidate and a reachable alternative elsewhere. We moved one Hall observation point to create this choice before collecting the 12 reported runs.
 
@@ -201,19 +295,17 @@ In interrupted runs, the station terminated the decision process after the first
 
 The evaluator reconstructed world events, checked admission and dialogue order against the journal, and compared the report with the required inspections. It shared the simulator's geometry and observation model. Shared modeling errors could therefore escape detection.
 
-### C. Units of comparison and observable outcomes
+All edits preceded the first inspection. In (3), $G$ therefore contains all meeting rooms eligible at the final revision. If $S$ is the ordered sequence of inspections, the effect test is $C=\mathbf{1}[\operatorname{set}(S)=G]\mathbf{1}[|S|=|G|]$. The first term rules out substitutions and omissions. The second rules out duplicates once the sets match. The report test checks each entity, operation, event, observation, sequence position, and follow-up flag. If edits can follow visits, the evaluator must reconstruct eligibility at the relevant event times rather than retroactively applying the final scope.
 
-We distinguish three comparisons. For the effect of instruction changes we fix the layout and interruption condition, then compare the selected entities and distance. The intervention jointly changes which rooms qualify and which room takes priority. For recovery we fix the layout and order, then change whether the decision process restarts. For the verification controls we hold each input record fixed across the rules. Only the first two comparisons involve executions of the policy. Each of the twelve executions contributes to both, so summing the number of comparisons would double count runs.
+This study additionally requires observation of all six labels including distractors and exclusions, discovery of each inspected entity in an earlier frame, new inspections both before and after the first charge, compliance with priority at inspection events, and return to the start. These are requirements of this test. They cannot be required of every feasible mission.
 
 A trajectory comparison projects each action onto its target cell, type, revision, entity, residual energy, and observation outcome. We require equal sequence lengths and pairwise equality at every projected position. Run-specific event identifiers need to be unique and correctly referenced within a run. They need not match across runs. A matching trajectory therefore establishes behavioral agreement on the recorded fields. It does not imply identical process histories.
 
 Two time scales are used. An observation at frame $k$ is available before the action producing receipt $k+1$. The simulated state can remain fixed while software handles several messages. We measure each dialogue round trip on the host from sending the request to receiving the answer. For recovery we measure the host interval $W$ from the first charging effect to confirmation of its receipt. Within a pair we compute $\Delta W=W_{\mathrm{restart}}-W_{\mathrm{steady}}$. We report the six differences and their median. We did not subtract a separate estimate of boot, storage, or communication overhead.
 
-We take the order as the unit of completion. A room with an unresolved condition can still count as inspected when the robot stopped at the correct doorway, recorded the condition, and requested follow-up. This separates the completeness of the visit record from the certainty of the observation. A system claiming that all rooms were empty would fail the report check on the same trajectories.
+### D. Instruction changes and travel
 
-## VI. Results
-
-**Table I. Order outcomes.** Each condition covers three layouts. The last column counts new inspections after the first recharge.
+**Table IV. Order outcomes.** Each condition covers three layouts. The last column counts new inspections after the first recharge.
 
 | Revised | Restarted | Orders passed | Inspected / required | Flagged | New after recharge |
 |---|---|---:|---:|---:|---:|
@@ -224,11 +316,9 @@ We take the order as the unit of completion. A room with an unresolved condition
 
 The 12 orders produced 3,754 actions comprising 3,676 moves, 54 inspections, and 24 simulated recharges. Each run discovered all six entities. No order repeated an inspection, and all 38 required review flags appeared in the reports.
 
-### A. Effects of revised instructions (RQ1)
-
 The eastern room first appeared at observation frame 124 in E2, 102 in Hall, and 113 in W2 under both revised conditions. Each discovery occurred after the exclusion and the first recharge. All six revised orders omitted the newly discovered eastern room from the inspection sequence and listed it as excluded. No new action was admitted under an obsolete revision.
 
-**Table II. Inspection order and travel by layout.** Room identifiers are local. Each sequence occurred with and without a restart.
+**Table V. Inspection order and travel by layout.** Room identifiers are local. Each sequence occurred with and without a restart.
 
 | Layout | Original sequence | Revised sequence | Moves, original → revised | Distance change |
 |---|---|---|---:|---:|
@@ -240,42 +330,33 @@ Only Hall had a revised inspection at which both western and nonwestern eligible
 
 ![Hall event sequence and energy](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/trek06-fig-hall.png)
 
-*Fig. 1. Revised Hall mission with a decision-process restart. Observations start at frame 0. Receipt k records the action taking the world from frame k−1 to k. The eastern exclusion persisted across restart and applied when room 45 first appeared. Energy is shown after each action. The horizontal axis measures actions, so recharge duration and downtime cannot be read from it.*
+*Fig. 2. Revised Hall mission with a decision-process restart. Observations start at frame 0. Receipt k records the action taking the world from frame k−1 to k. The eastern exclusion persisted across restart and applied when room 45 first appeared. Energy is shown after each action. The horizontal axis measures actions, so recharge duration and downtime cannot be read from it.*
 
-### B. Recovery and timing (RQ2)
+In the revised Hall order the last required inspection occurred at receipt 94 of 352. The first eastern identifier appeared eight frames later. Stopping the record at that inspection would lose the observation that tests whether an earlier exclusion still applies. Counting moves through the last required inspection and then the remaining moves gives 106 and 174 in the original Hall order, compared with 89 and 257 after revision. Thus the prefix shortened by 17 moves and the remainder lengthened by 83. The latter includes continued search, charging logistics, and return, which the records do not separate causally.
+
+The change in the last inspection can also be a consequence of removing one room. In E2 the original order finished its four shared rooms after 61 moves, as did the revised order. Only the original order required the eastern room, delaying its last inspection by 68 more moves. Both orders took 264 moves in total. These decompositions are post hoc descriptions of when work occurred.
+
+### E. Recovery and timing
 
 All six interrupted runs recovered the pending operation with one executor query each. Repeating the decision request issued no further command. Within each pair, the target cell, action type, revision, entity, residual energy, and observation outcome matched at every step. We excluded run-specific identifiers and host timestamps from this comparison.
 
-**Table III. Selected action receipts from the revised Hall run with interruption.** Receipt numbering starts at 1. Observation frames start at 0.
-
-| Receipt | Event | Consequence |
-|---:|---|---|
-| 1 | First move completed | Two accepted edits govern subsequent actions |
-| 7 | Western room 85 closed | Flagged for review |
-| 15 | Central room 33 clear | Two inspections recorded |
-| 42 | First recharge completed before interruption | Both inspections retained on recovery |
-| 70 | Western room 27 indeterminate | First new inspection after recovery |
-| 94 | Northern room 62 occupied | Fourth required inspection completed |
-| 215 | Second recharge completed | Exploration and return continued |
-| 352 | Robot returned to start | Report included three review flags and one exclusion |
-
-In this run, 257 of 346 moves occurred after the last required inspection. These moves included exploration, travel to the dock, and return to the start.
-
-We measured the interval from the first charging effect to acknowledgment. Relative to uninterrupted runs (Fig. 2), the six paired increases ranged from 202.261 to 253.678 ms, with a median of 235.651 ms. This interval includes process recreation, journal reopening, request replay, lookup, and acknowledgment. Maximum host round trips for exclusion and prioritization were 15.974 and 28.170 ms, respectively, over six requests each. The simulator held the first move pending. These measurements do not establish response or braking latency during physical motion. Fixed run order and host load may affect timing. All four conditions reached the same success ceiling on three development layouts, precluding claims of comparative superiority or generalization to unseen buildings.
+We measured the interval from the first charging effect to acknowledgment. Relative to uninterrupted runs (Fig. 3), the six paired increases ranged from 202.261 to 253.678 ms, with a median of 235.651 ms. This interval includes process recreation, journal reopening, request replay, lookup, and acknowledgment. Maximum host round trips for exclusion and prioritization were 15.974 and 28.170 ms, respectively, over six requests each. The simulator held the first move pending. These measurements do not establish response or braking latency during physical motion. Fixed run order and host load may affect timing. All four conditions had the same observed completion rate on three development layouts, precluding claims of comparative superiority or generalization to unseen buildings.
 
 ![Paired confirmation intervals](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/images/trek06-fig-pairs.png)
 
-*Fig. 2. Host time from the first simulated charging effect to acknowledgment. Each row matches a continuous run with a restarted run on the same layout and order. The difference includes process recreation, replay, lookup, and acknowledgment.*
+*Fig. 3. Host time from the first simulated charging effect to acknowledgment. Each row matches a continuous run with a restarted run on the same layout and order. The difference includes process recreation, replay, lookup, and acknowledgment.*
 
-## VII. Verification Controls
+## VII. Verifying the Delivered Result
 
-### A. Detecting incorrect deliveries despite valid actions (RQ3)
+The distinction between execution and delivery in (3) can be tested by changing the effect sequence while preserving local validity, or by changing the report without changing any effect. Both interventions are meaningful for tasks such as mapping and object transfer. The following controlled errors use only the archived inspection records.
+
+### A. Detecting incorrect deliveries despite valid actions (RQ4)
 
 We retained the three revised, interrupted runs as positive controls and constructed five erroneous variants per run after the experiment. For action changes, we renumbered operations and replayed the sequence in the simulator to regenerate observations and receipts. These variants retained the original report. Rule C rejected the altered visits before comparing reports. For report changes, we kept the original trajectory. The event substitution copied an identifier, creating a duplicate.
 
 Rule A checked world consistency, clearance, energy, receipts, and return to origin. Rule B also matched the inspection count to the evaluator's target count. Rule C reconstructed the effective entity set and checked discovery order, revisions, priority, progress across charging, and the association between each observation, operation, event, and report entry.
 
-**Table IV. Records accepted by each rule.** Each input class contains three records. Only the unmodified records should pass.
+**Table VI. Records accepted by each rule.** Each input class contains three records. Only the unmodified records should pass.
 
 | Input | A. World | B. World and count | C. Entity and report |
 |---|---:|---:|---:|
@@ -299,62 +380,49 @@ Suppose the evaluator knows the required cardinality and receives only the verdi
 
 Even the exact visit sequence is insufficient for the two report-only corruptions. The executed actions and their receipts are identical to those of the positive control. Any rule that ignores the report must either accept both versions or reject both. Binding report entries to witnessed events tests a different property from validating the action sequence. This distinction explains why the two report cases survive the count rule without implying that every additional check in rule C was necessary.
 
-The duplicated event identifier is detectable even by a uniqueness check. A permutation of two distinct event identifiers would preserve uniqueness. Such a permutation motivates a stronger diagnostic in which the evaluator must check the assignment of each event to a specific observation. We did not include that corruption in Table IV. Likewise, a positive control with a legitimate revisit would require a different definition of an inspection obligation.
+The duplicated event identifier is detectable even by a uniqueness check. A permutation of two distinct event identifiers would preserve uniqueness. Such a permutation motivates a stronger diagnostic in which the evaluator must check the assignment of each event to a specific observation. We did not include that corruption in Table VI. Likewise, a positive control with a legitimate revisit would require a different definition of an inspection obligation.
 
 ## VIII. Discussion
 
-### A. What the paired traces establish
+### A. What transfers between tasks?
 
-In Hall the simulator reported the eastern identifier for the first time at observation 102. The user had excluded eastern rooms at observation 0, and the decision service had recovered from an interruption at receipt 42. The subsequent exclusion is consistent with a persistent condition on future discoveries. An implementation that deletes only currently visible targets would have had no eastern entry to delete. A planner that reconstructs all active instructions from history could also pass this test. Distinguishing those approaches requires a matched comparison.
+The experiments expose three distinct reasons why a task may have no next action. In the language study, the agent could not unambiguously bind a phrase to an operation. In the execution study, an operation was available but its result could not justify continuation. During exploration, a requested region might be unreachable under current observations. Each situation admits a different response. The first can call for clarification, the second for a new observation or reconciliation, and the third for exploration, waiting, or a report of limited reachability. A single success flag for the latest tool invocation cannot distinguish them.
 
-Figure 1 shows another ordering that matters for verification. The last inspection was complete at receipt 94. The eastern identifier appeared eight frames later. Ending the record at the final successful inspection would remove the very observation that tests whether the exclusion still applies. A truncated trajectory could therefore agree with the complete trajectory on every inspected room yet leave the handling of future discoveries untested.
+The strongest evidence of interaction between components comes from the language study. The action vocabulary remained constant and the grading rule examined the actions and their arguments independently of the skill names. On these examples, making the two skills available together changed which complete plans the agent could propose. A different implementation could express the same composition without either skill declaration. The effect characterizes this implementation and the selected requests.
 
-### B. Where the additional travel occurs
+The execution study then moves the same evidence failure to different positions in an ordered plan. Early failure tests inhibition of later actions. Late failure tests whether an incomplete result can be reported as successful. The two tests differ even when the failing capability is identical. For future applications we would therefore vary the position of a failure, as well as its type, before comparing the reliability of candidate providers.
 
-Returning earlier from a shorter list of inspections would be desirable, but the decision service never receives that list. To separate the progress that an evaluator can verify from the work that remains for the robot, we performed a post hoc analysis of the recorded actions. Denote by $\ell$ the last required inspection receipt in a successful run. Let $M_{\leq\ell}$ count moves through that receipt and $M_{>\ell}$ count all subsequent moves. Their sum is the total number of moves. Neither term counts stationary inspections or charges. We determine $\ell$ retrospectively from the required set and the visit sequence. It is unavailable as a stopping signal to the policy.
+### B. Progress and the choice of endpoint
 
-**Table V. Movement before and after the last required inspection.** Each row describes both members of one restart pair. The common column counts moves up to the last inspection of the four rooms required by both instructions. The final column counts actions from the first charging receipt to the next inspection, excluding that charge and including the inspection.
+All search scenarios reached the final discovery criterion, yet a shorter deadline exposed a substantial difference between static and changing environments. The integrated case shows a complementary effect. Under the revised Hall order, the final required observation was acquired after fewer moves, while total travel increased. A measure that stops at the last target implicitly gives the evaluator's knowledge of the target inventory to the stopping rule. For a robot responsible for both finding targets and returning, this can change the apparent cost of a task.
 
-| Layout | Order | Last receipt | Moves through last | Moves after last | Moves through common rooms | Next inspection gap |
-|---|---|---:|---:|---:|---:|---:|
-| E2 | Original | 135 | 129 | 135 | 61 | 14 |
-| E2 | Revised | 66 | 61 | 203 | 61 | 14 |
-| Hall | Original | 112 | 106 | 174 | 106 | 29 |
-| Hall | Revised | 94 | 89 | 257 | 89 | 28 |
-| W2 | Original | 164 | 158 | 184 | 158 | 24 |
-| W2 | Revised | 141 | 136 | 206 | 136 | 24 |
+The same issue applies to recovery. A valid acknowledgment can resolve a pending operation without producing new work. In the revised orders the next inspection came 14, 28, and 24 actions after the first charge for E2, Hall, and W2, respectively. Those counts show subsequent progress. They provide no clock-time estimate of recovery on a moving robot.
 
-Hall reached the last required inspection with 17 fewer moves under the revised order, yet made 83 more moves after it. The net increase was 66 moves. The earlier milestone and longer trip are compatible because the external evaluator knows when the last eligible room has been observed, whereas the controller still needs to explore and return. An operator interested in the first availability of all required observations and an operator interested in the time until the robot is available for a new task may consequently rank the same two records differently. The counts quantify movement, not elapsed time.
+### C. A test of transfer to irreversible manipulation
 
-The milestone itself changes when an instruction removes a room. In E2 the last inspection under the original order was the eastern room. Removing that room moved the boundary forward by 68 moves without changing the total. To check sensitivity to this change of membership, we identified the intersection of required entities across the two orders in each layout. We then counted moves until the last member of this common set was inspected in each trace. Both E2 orders reached the same four rooms in 61 moves. In Hall the count fell from 106 to 89 and in W2 from 158 to 136. The original routes still included any additional work done before that milestone. This comparison aligns the identities of the four rooms, without holding their order or the intervening route fixed.
+Consider the request “Take the blue container to the west bench.” An edit after grasping can change the destination or the object. In the first case, a confirmed grasp can remain useful. In the second, continuing with the new target requires establishing custody and deciding how to release or store the original container safely. If a release occurs before acknowledgment, an image of the intended destination alone may be consistent with a different object having been there earlier.
 
-In W2, room 15 first appeared in observation 22 under both instructions. It was inspected at receipt 164 under the original order and receipt 141 under the revised order. Simply removing one inspection receipt cannot explain a difference of 23 actions. The motion prefix shortened by 22 moves, with a compensating increase in subsequent travel. A comparison based only on total distance would miss that redistribution.
+This example suggests a testable transfer claim. Freeze the representation of revisions, operation identities, and evidence references. Replace the navigation and reporting predicates with object identity, custody, and placement predicates. Measure which changes to the execution core are necessary, then compare incorrect releases, duplicate effects, unresolved operations, and complete deliveries. We have not run that test. A need to change the core protocol to express simultaneous custody of multiple objects would narrow the claimed range of transfer.
 
-The last column provides a second check on progress after the interruption. A recovered acknowledgment can clear an outstanding operation while leaving the mission unable to continue. In the revised orders the next inspection followed the first charge by 14, 28, and 24 actions in E2, Hall, and W2, respectively. In Hall the first inspection after charging concerned different rooms in the two orders. Comparing this gap across instructions therefore does not control for the next target. The comparison across restart conditions within an order does control for that target and all recorded actions. No wall-clock estimate of physical recovery follows from these action counts.
+### D. Limitations and competing explanations
 
-### C. Failure boundaries
+The language corpus is public and was available during development. The six orderings reuse three clauses. The execution tests use substitute devices, and the two grid orientations share geometry. The inspection layouts derive from one reconstruction. None of these designs supplies independent samples of open-world task performance. A paired contrast over the same inputs can isolate a particular configuration change without estimating population accuracy.
 
-Preserving progress and avoiding duplicate effects are separate objectives. A system that always stops after interruption can avoid repetition while failing to deliver. One earlier four-stop loopback test illustrates the distinction [27]. When a lost receipt coincided with invalidation of the fourth stop, the system halted after two stops, with no duplicate dispatch and one intervention. This historical example used scripted positions and a preset itinerary. It contributes no trials to Tables I–IV.
+A planner that reconstructs all effective instructions and verified facts from history could satisfy the same continuity checks. The current comparisons cannot establish an advantage over that planner, a learned robot policy, or another robot-use agent. A stronger evaluation should hold tools, authority, observation privileges, trigger events, and resource budgets fixed, then compare complete orders on held-out sites. A second comparison should expose the cost of replacing structured observations with real perception. The two comparisons answer different questions.
 
-Our interruption occurred after a simulated charge, with the decision journal and executor record intact. The experiment does not establish recovery when both participants lose state, when an action is still physically unfolding, or when the user changes a requirement during reconciliation. In those cases progress may require new observations or assistance.
-
-### D. Limits of the evidence
-
-All layouts came from one development site. We used one scripted instruction and fixed edit timing. Because the same code and layouts recur across conditions, individual rooms, actions, and runs cannot serve as independent samples of performance on unseen buildings. The four conditions vary events rather than competing algorithms. We report descriptive counts and paired differences, without a population success estimate.
-
-The experiment supplies exact pose, stable entity identifiers, simulated stop flags, and deterministic outcomes. It leaves perception errors, natural dialogue, real battery behavior, safety during motion, and independent physical inspection untested. The predicates for valid effects would also change for a delivery or manipulation task. Once an object has been grasped, changing its destination and changing the object impose different obligations. An evaluation of such tasks must establish physical custody and release in addition to the target identity.
+We tested neither speech recognition during motion nor physical braking, docking, battery behavior, or long-term reliability. An earlier four-stop loopback record illustrates why safe blocking and task completion require separate scores [27]. A missing receipt and an invalidated future stop led to intervention after two stops with no duplicate dispatch. That record contributes no observations to the experiments here.
 
 ## IX. Conclusion
 
-We studied whether a robot inspection still satisfies its instructions when the user changes the scope before a relevant object is visible and the decision process later loses confirmation of a completed operation. In the tested layouts the revised inspections respected the exclusion, and restarting preserved each paired action sequence. The Hall case exposed a travel cost associated with the combined edits. Controlled errors showed that correct visit counts can coexist with incorrect objects or evidence. These results motivate testing verification against matched replanning systems and independently observed physical outcomes.
+We studied how a robot can preserve the meaning of a language request through composition, new observations, and uncertain effects. In Trek, enabling two skills together changed which compound requests could be represented faithfully. Moving evidence failures through a sequence exposed the distinction between stopping later actions and withholding a success verdict. A fixed intermediate budget revealed differences hidden by final search success. A separate long-horizon case connected these questions to instruction changes, recovery, and report verification. The next empirical test is whether the same execution rules retain these properties across task families on unfamiliar physical sites.
 
 ## Data Availability
 
-The [companion archive](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) contains de-identified action, discovery, dialogue, trial, and verification-control tables and a Python program for reproducing descriptive statistics. It omits full occupancy maps, local observation frames, private deployment state, and the raw decision journals. The public programs check the released fields underlying Tables I–V and regenerate the plots from released fields. They cannot reconstruct collision checks or re-execute the decision service.
+The [research archive](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.zip) includes task-level tables, language proposals, loopback records, search trajectories, de-identified inspection records, and scripts for recomputing the reported statistics. Rerunning the robot software requires the matching development tree. The public archive omits private maps, full inspection observations, and raw service journals. It cannot independently reconstruct every world transition or establish a physical effect.
 
 ## Acknowledgment
 
-OpenAI Codex assisted with drafting and translation throughout Sections I–IX, literature identification in Section II, experimental harness code for Sections IV–VII, and scripts for the statistical checks and plots in Sections VI–VIII. The plots use the archived trial data. Author approval, disclosure review, and funding acknowledgments remain pending.
+OpenAI Codex assisted with drafting and translation throughout Sections I–IX, identifying literature in Section II, test harnesses and analysis scripts in Sections V–VII, and the code for the conceptual diagram and data plots. The system diagram illustrates the method. The plots use archived observations. Author approval, detailed disclosure review, and funding information remain pending.
 
 ## References
 

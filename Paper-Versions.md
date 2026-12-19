@@ -1,18 +1,36 @@
 ## 当前手稿与引用
 
-Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Execution Interruptions
+Language-Driven Embodied Autonomy for Long-Horizon Complex Tasks in Open-World Environments
 
-*Trek：未知楼层长程巡检中的指令修订、故障恢复与任务核验*
+*面向开放世界环境中长程复杂任务的语言驱动具身自主性*
 
-[Wiki 06 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [全文、LaTeX、PDF 与公开数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) · [复算方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
+[Wiki 07 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [英文 PDF · 13 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.pdf) · [全文、LaTeX 与数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.zip) · [实验待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
 
-项目技术手稿，2026-12-20。引用时请标注研究版本、数据范围和访问日期。公开稿尚未完成双匿名处理，未声称已向期刊投稿或获录用。
+[英文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [数据复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [版本记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
-## Wiki 06 修改与限制
+远行 Trek，2026-12-20，公开研究手稿。引用时请注明版本、所用实验组与访问日期。公开稿尚未完成双匿名处理，未声称已向期刊投稿或获录用。
 
-双栏公开研究稿从 7 页扩至 10 页。补充状态不变量、改令与确认次序、同一事件对两种验收规则是否可区分、两张真实记录图及分段路程表。中文和英文均说明核验所依赖的条件。新增分析来自原有五张 CSV，未新增自主运行、实机记录或外部系统成绩。
+## Wiki 07 修改与限制
 
-[分章节待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)按 14–16 页完整稿安排尚缺的研究材料。[96 单试跑计划](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Wiki06-planned-pilot.csv)是 24 组开发对照的预分配清单，结果字段为空。正式采样量仍待场地预试和统计设计确定。[数据说明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)列出重绘和复算条件。
+中英文引言以 Trek（Task Reasoning and Execution Kernel）介绍系统及“远行”的寓意。研究对象扩展为开放世界中的长程复杂任务。正文先定义任务要求、实际操作和效果证据，随后分别检验技能组合、调度与局部搜索。第 VI 节保留长程巡检案例，第 VII 节核验交付结果。英文双栏稿 13 页，含 3 幅图、6 张表、4 个编号公式和 27 条参考资料。
+
+表 I–III 使用新增的开发记录。表 IV–VI 与图 2、3 使用 Wiki 06 的原始归档。没有将不同任务的结果合并计分。新计划中的 144 单尚未运行。开放词汇感知、跨任务迁移与实机长程运行仍待检验。OpenAI Codex 辅助使用范围见正文披露，作者团队仍需复核。
+
+| Wiki 07 文件 | SHA-256 |
+|---|---|
+| Trek-Paper-Wiki07.zip | `2b87e7e313c3762cf3f2f6603dfe1f5a1f087e5609dbbbb039b04a4e5e8d950b` |
+| Paper.md | `707e84fb0956e10f5b9ce024aa6c60d22a8031bd1a38486c5daef1201c0e3214` |
+| Paper-EN.md | `c860f0f170a2453ba82354956ab9313065ed8ee46040844c6acba07dce935414` |
+| Trek.tex | `a5b15247a60d93cbe28483817c88040ccd2b7f3f2c9ef20b09827171e169c0ea` |
+| Trek.pdf | `852ac2a528a86a0d717c7148da69a140b02e1a23fa39b4757b1040aab39d4adc` |
+| planned-multitask.csv | `7916fb75b6ba6ad2c95bb1c1c02bf897fbc66739a046db1c5df8bf1c2f0daf36` |
+| trial-template.csv | `fe36b4a298b4a70217c0fdeffbb8f575698d7c5fb8007412164e1caae3863dd8` |
+
+## 历史版本
+
+### Wiki 06　长程巡检研究稿
+
+[Wiki 06 PDF](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.pdf) · [Wiki 06 原包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) · [96 单历史计划，未运行](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Wiki06-planned-pilot.csv)
 
 | Wiki 06 文件 | SHA-256 |
 |---|---|
@@ -23,9 +41,7 @@ Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Exe
 | Trek.pdf | `f8b240f1400c39e7b9d318baed8ae16605cebbcd096adcea45915537a7b13109` |
 | planned-pilot.csv | `7f4a67d5d3f30175256f4659537d62d37157f1ff80babf36afa5c32c4e66fa77` |
 
-OpenAI Codex 辅助撰稿、调研、实验工具、翻译及数据制图。具体使用范围见正文披露，作者团队仍需复核。
-
-## 历史版本
+### Wiki 05　研究稿与历史复核
 
 [Wiki 05 PDF](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.pdf) · [Wiki 05 原包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.zip)
 

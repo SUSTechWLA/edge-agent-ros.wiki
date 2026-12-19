@@ -21,10 +21,12 @@
 
 室外来自自采 LAS 重建，室内为仿真补建。两次录像分别记录独立运行。[逐层查看 112 层与室外区域](https://sustechwla.github.io/edge-agent-ros/atlas/index.html) · [核对六次运行和三次失败](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd141-missions.md)
 
-## 途中改令后，怎样知道机器人查对了房间？
+## 一条自然语言委托，机器人怎样执行到底？
 
-[远行 Trek 研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)以长程巡检检验通用具身系统如何处理途中改令、未确认动作和最终报告。实验使用三张开发楼层和结构化门牌观测。Hall 的首查对象由中区换成西区，少查一间却多走 26.4 米。该组使用离散仿真，独立于上方导航回放。
+[远行 Trek 研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)研究机器人在开放环境中怎样持续遵循用户的要求。导航、建图和坐标汇报检验技能组合与动作次序，动态通道检验目标发现，长程巡检案例把途中改令、进程恢复和报告核验放进同一张工单。各组使用独立的开发记录，与上方园区回放分别评价。
 
-[英文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [工单轨迹与条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [签收器对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) · [研究待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO) · [全文与复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) · [历史版本](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+[英文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [数据复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [版本记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+
+[英文 PDF · 13 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.pdf) · [全文、LaTeX 与数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.zip) · [实验待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
 
 [启动仿真](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/handbook.md#快速运行) · [软件许可](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)
