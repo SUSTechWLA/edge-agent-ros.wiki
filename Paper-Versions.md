@@ -1,21 +1,48 @@
 ## 当前手稿与引用
 
-**Trek：未知楼层长程巡检中的指令修订、故障恢复与任务核验**
+Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Execution Interruptions
 
-*Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Execution Interruptions*
+*Trek：未知楼层长程巡检中的指令修订、故障恢复与任务核验*
 
-[Wiki 04 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [下载可编辑全文与脱敏复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki04.zip) · [字段与复核方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
+[Wiki 05 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [全文、LaTeX、PDF 与公开数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.zip) · [复算方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
 
-项目技术手稿，2026-12-20。引用时请标注研究版本、数据范围和访问日期。此页不代表期刊已投稿、接收或正式发表。当前论文讨论未知楼层巡检中的有效要求与执行证据。12 次开发仿真和 15 条错误变体分别计数。旧版的导航、训练、换版与推理试验不计入这两组分母。
+项目技术手稿，2026-12-20。引用时请标注研究版本、数据范围和访问日期。公开稿尚未完成双匿名处理，未声称已向期刊投稿或获录用。
+
+## 本次修订与证据边界
+
+沿用 Wiki 04 的 12 条原始开发轨迹、3 个未改对照和 15 条错误变体。五张 CSV 原样保留。本次重审原始记录、世界重放和统计计算，未新增自主运行。正文与补证清单分别陈述已观察结果和未来实验。
+
+| 审查问题 | 当前表述及依据 |
+|---|---|
+| 系统有多广，证据有多广 | Trek 面向多类机器人任务。本轮只通过专用楼层决策服务执行固定中文工单。未评测默认智能体、开放语言或跨本体迁移 |
+| 哪些机制已有先例 | RUA 文献和 RegenHarness 已覆盖工具编排、异步作业、证据核对与恢复。贡献定位于同一工单中改令后才发现的对象、未决动作与报告的共同核验。尚缺同条件强基线 |
+| 发现是否意味着视觉识别 | 世界给定位置、稳定身份和结构化观测。审查器用脚本和隐藏标签计算目标集，与仿真器共享模型 |
+| 是否验证了全程优先与过期拦截 | 仅在检查时核对已知可达对象的优先关系。过期的是一条对话请求，未主动注入过期的执行动作。改令发生在首步，决策重启发生在第 41 或 42 次动作 |
+| 多出的距离从何而来 | Hall 同时排除东区和优先西区，无法归因给单一编辑。末次必要检查后的 257 次移动也含补能与返程 |
+| 能否保证一次且仅一次 | 性质 2 限于同一绑定、单写者、日志完好的决策重投。恢复依赖执行方保留结果。未证明断电或跨设备物理效果恰好一次 |
+| 负例能说明什么 | 动作变体沿用原报告并先在访问集合处失败。事件号被复制，未测试两个唯一号互换。规则 C 共同改变多个条件。15 条构造错误不足以估计现场误收率 |
+| 公开包能复核什么 | 可逐行复算表 I–IV 公开统计与六对轨迹字段。无完整坐标、进程日志和世界输入，无法独立再现原始执行 |
+
+[RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [研究清单与投稿检查](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
+
+| Wiki 05 文件 | SHA-256 |
+|---|---|
+| Trek-Paper-Wiki05.zip | `3a13c23110c6a53a3dc881e2bf930ca3da5adab605465a7cc1bc45b830a6e9a7` |
+| Paper.md | `7a7e2de986f2d46c1179a5939a61afea0f3a42eda8a06ac324edf67d13dc8533` |
+| Paper-EN.md | `0cf9efa896d9d830486b92ed961d7f06afcba4792a6b2ed8aa32b8774fd6cbbc` |
+| Trek.tex | `24060cf956ae6c5a78ae56baca5067147e143b13faefd369cc262e7c6dc3a128` |
+| Trek.pdf | `470bf04d394b028f664548fa4ee223082d8fa92da0a607536488198452149424` |
+
+本版使用 OpenAI Codex 辅助梳理文献、编写和运行测试、复算数据及撰写中英文文稿。投稿前需由作者复核方法、数据、引用、授权与结论。
+
+## 历史版本
+
+[下载 Wiki 04 原稿与复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki04.zip)
 
 | Wiki 04 文件 | SHA-256 |
 |---|---|
 | Trek-Paper-Wiki04.zip | `008f7a349470aff436317fc522823ebd7752b15d80f15b8dc5cafd926a63ffc7` |
 | 包内 Paper.md | `2845f0357a781a98e37e58336d781698d4124f4ca8704d4ebf9e09e7f97a68c0` |
-
-本版使用 OpenAI Codex 辅助梳理文献、编写和运行测试、复算数据及撰写中英文文稿。公开记录仅供研究和复核。正式投稿前需由作者复核方法、数据、引用与结论。
-
-## 历史版本
 
 旧题为《确定性优先的具身自主架构——权限分离、技能固化与持续进化》。旧章节按原版下载包和 [Wiki 修订历史](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper/_history) 复核。S1–S8 与持续学习、换版页面保留旧链接，供既有引用追溯。
 

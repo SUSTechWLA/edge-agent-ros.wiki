@@ -4,7 +4,7 @@
 
 ## 当前论文实验
 
-[12 次楼层巡检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)交叉比较途中改令和补能后重启。[3 个正确对照与 15 个错误变体](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)只用于检验签收规则。[下载与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)。
+[12 次开发图离散仿真巡检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)交叉比较途中改令和补能后重启。[3 个正确对照与 15 个错误变体](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)只用于检验签收规则。[下载与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)。
 
 ---
 
@@ -86,8 +86,8 @@ CSV 以小时标记窗口起止，带 ms 的列以毫秒计，pct 为百分数�
 
 | 研究问题 | 证据 |
 |---|---|
-| 复用流程能否减少调用 | [分层实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [实现契约](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S2) |
-| 地图到达与世界坐标是否一致 | [导航与交接](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) · [接收时序](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S5) |
+| 复用流程能否减少调用 | [旧版分层实验](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip) · [实现契约](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S2) |
+| 地图到达与世界坐标是否一致 | [旧版导航与交接](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip) · [接收时序](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S5) |
 | 任务中断与恢复如何评分 | [任务续办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S4) |
 | 旧能力是否在更新后丢失 | [视觉策略审计](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) · [新实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) |
 | 哪些结论仍需实机检验 | [实机实验计划](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S7) |

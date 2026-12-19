@@ -12,9 +12,12 @@
 **01　研究**
 
 - [Trek 研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)
+- [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English)
+- [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA)
 - [工单配对实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)
 - [签收规则与反例](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)
 - [数据说明与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
+- [投稿前补证清单](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
 - [版本与下载](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 - [项目实验档案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)
 
