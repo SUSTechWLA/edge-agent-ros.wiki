@@ -1,8 +1,8 @@
-[Trek · Wiki 05](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　数据说明与复算方法
+[Trek · Wiki 06](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　数据说明与复算方法
 
 ## 数据说明与复算方法
 
-[下载 Wiki 05 论文和脱敏表格](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.zip) · [版本与 SHA-256](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+[下载 Wiki 06 论文和脱敏表格](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) · [版本与 SHA-256](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 本研究使用 Trek 1.4.0 开发树中的可选楼层服务 1.0.0。试验条件为 SDD-161 v2，时间为 2026 年 12 月 20 日。该服务在独立开发工作树中验证，未声明公共主分支或现场部署已包含此版本。
 
@@ -12,13 +12,16 @@
 | Paper-EN.md | 完整英文稿及 27 条参考资料 |
 | Trek.tex、Trek.pdf | IEEEtran 英文双栏源稿与阅读版。公开稿尚未匿名化 |
 | RUA-Systems.md | 对照九项相关工作，指向原文与相应章节 |
-| TODO.md | 研究补证、作者信息和投稿前核对清单 |
+| TODO.md | 分章篇幅、待补实验、作者信息和投稿前核对清单 |
+| planned-pilot.csv、trial-template.csv | 96 单拟议开发矩阵和空白记录表，均无实验结果 |
 | trials.csv | 12 条轨迹的条件、动作统计、首充前后检查、未决查询数、报告、时间和摘要 |
 | actions.csv | 3,754 条有序动作，含修订、实体、首次观测、结果、模拟停稳、电量与事件号 |
 | discoveries.csv | 72 行首次观测，含排除对象与非会议室干扰项的类别、区域和帧号 |
 | dialogue.csv | 30 条交互的请求、版本、生效决定、重投与软件耗时 |
 | controls.csv | 3 条原记录及 15 条已知错误变体上三种签收规则的判定与失败原因 |
-| verify.py | 仅依赖 Python 3.10 及以上的标准库，在解压目录本地复算 |
+| fig-hall、fig-pairs | 两张图各有 PDF 矢量版和 PNG 阅读版。编译时保留两份图形 PDF 与主文同目录 |
+| figures.py | 从四张原表重绘图 1–2。需另装 Tectonic 与 Poppler 的 pdftoppm，重绘会覆盖同目录图件 |
+| verify.py、phases.py | 仅依赖 Python 3.10 及以上的标准库，在解压目录本地复算 |
 
 ### 复算
 
@@ -28,7 +31,7 @@
 python3 -B verify.py
 ~~~
 
-脚本按表 I 至 IV 复核 3,676 次移动、54 次核验、24 次补能、38 项待复核。六对恢复时间差的中位数为 235,651 微秒。三条正确回放在三个规则下均接受。十五条错误回放的接收数依次为 15、9、0。
+脚本按表 I 至 V 复核 3,676 次移动、54 次核验、24 次补能、38 项待复核。六对恢复时间差的中位数为 235,651 微秒。三条正确回放在三个规则下均接受。十五条错误回放的接收数依次为 15、9、0。程序还会调用 phases.py 核对表 V 的六行记录，Hall 末检前后移动数的变化分别为 −17 和 +83。
 
 ### 字段和单位
 
@@ -48,7 +51,7 @@ python3 -B verify.py
 
 ### 如何引用和修改
 
-公开稿引用请注明 Wiki 05 与访问日期。英文稿使用 IEEEtran 文档类，参考文献内嵌。可用 Tectonic 编译 `Trek.tex`。表 I 的原号恢复列与表 IV 的拒绝原因在中文稿中展开，英文正文保留对应说明。当前版本、已知限制和作者待补材料见[版本说明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)及[研究清单](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)。
+公开稿引用请注明 Wiki 06 与访问日期。英文稿使用 IEEEtran 文档类，参考文献内嵌。可用 Tectonic 编译 `Trek.tex`。表 I 的原号恢复列与表 IV 的拒绝原因在中文稿中展开，英文正文保留对应说明。当前版本、已知限制和作者待补材料见[版本说明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)及[研究清单](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)。
 
 ---
 

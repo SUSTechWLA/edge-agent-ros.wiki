@@ -4,11 +4,40 @@ Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Exe
 
 *Trek：未知楼层长程巡检中的指令修订、故障恢复与任务核验*
 
-[Wiki 05 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [全文、LaTeX、PDF 与公开数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.zip) · [复算方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
+[Wiki 06 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [全文、LaTeX、PDF 与公开数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) · [复算方法](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
 
 项目技术手稿，2026-12-20。引用时请标注研究版本、数据范围和访问日期。公开稿尚未完成双匿名处理，未声称已向期刊投稿或获录用。
 
-## 本次修订与证据边界
+## Wiki 06 修改与限制
+
+双栏公开研究稿从 7 页扩至 10 页。补充状态不变量、改令与确认次序、同一事件对两种验收规则是否可区分、两张真实记录图及分段路程表。中文和英文均说明核验所依赖的条件。新增分析来自原有五张 CSV，未新增自主运行、实机记录或外部系统成绩。
+
+[分章节待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)按 14–16 页完整稿安排尚缺的研究材料。[96 单试跑计划](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Wiki06-planned-pilot.csv)是 24 组开发对照的预分配清单，结果字段为空。正式采样量仍待场地预试和统计设计确定。[数据说明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)列出重绘和复算条件。
+
+| Wiki 06 文件 | SHA-256 |
+|---|---|
+| Trek-Paper-Wiki06.zip | `96c5a101fab2d5a86c016b1e598a03a5424576f38460392ba3341634ade7b542` |
+| Paper.md | `5cb6d78f9eb30069084f916d177d586cad4fb48ea931b764e44d7a80870ace75` |
+| Paper-EN.md | `57cb8559d5112c8c2f9878a1314e8f65cfea4324bf3cc2dea6ec39d14f68b8b4` |
+| Trek.tex | `ce40ef40ed003e01e6e1cbe32efcf99964b3c02a1d78dc5634f8bf898c6463ad` |
+| Trek.pdf | `f8b240f1400c39e7b9d318baed8ae16605cebbcd096adcea45915537a7b13109` |
+| planned-pilot.csv | `7f4a67d5d3f30175256f4659537d62d37157f1ff80babf36afa5c32c4e66fa77` |
+
+OpenAI Codex 辅助撰稿、调研、实验工具、翻译及数据制图。具体使用范围见正文披露，作者团队仍需复核。
+
+## 历史版本
+
+[Wiki 05 PDF](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.pdf) · [Wiki 05 原包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.zip)
+
+| Wiki 05 文件 | SHA-256 |
+|---|---|
+| Trek-Paper-Wiki05.zip | `3a13c23110c6a53a3dc881e2bf930ca3da5adab605465a7cc1bc45b830a6e9a7` |
+| Paper.md | `7a7e2de986f2d46c1179a5939a61afea0f3a42eda8a06ac324edf67d13dc8533` |
+| Paper-EN.md | `0cf9efa896d9d830486b92ed961d7f06afcba4792a6b2ed8aa32b8774fd6cbbc` |
+| Trek.tex | `24060cf956ae6c5a78ae56baca5067147e143b13faefd369cc262e7c6dc3a128` |
+| Trek.pdf | `470bf04d394b028f664548fa4ee223082d8fa92da0a607536488198452149424` |
+
+### Wiki 05 的审查记录
 
 沿用 Wiki 04 的 12 条原始开发轨迹、3 个未改对照和 15 条错误变体。五张 CSV 原样保留。本次重审原始记录、世界重放和统计计算，未新增自主运行。正文与补证清单分别陈述已观察结果和未来实验。
 
@@ -24,18 +53,6 @@ Trek: Verifying Long-Horizon Robot Inspections under Instruction Changes and Exe
 | 公开包能复核什么 | 可逐行复算表 I–IV 公开统计与六对轨迹字段。无完整坐标、进程日志和世界输入，无法独立再现原始执行 |
 
 [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [研究清单与投稿检查](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
-
-| Wiki 05 文件 | SHA-256 |
-|---|---|
-| Trek-Paper-Wiki05.zip | `3a13c23110c6a53a3dc881e2bf930ca3da5adab605465a7cc1bc45b830a6e9a7` |
-| Paper.md | `7a7e2de986f2d46c1179a5939a61afea0f3a42eda8a06ac324edf67d13dc8533` |
-| Paper-EN.md | `0cf9efa896d9d830486b92ed961d7f06afcba4792a6b2ed8aa32b8774fd6cbbc` |
-| Trek.tex | `24060cf956ae6c5a78ae56baca5067147e143b13faefd369cc262e7c6dc3a128` |
-| Trek.pdf | `470bf04d394b028f664548fa4ee223082d8fa92da0a607536488198452149424` |
-
-本版使用 OpenAI Codex 辅助梳理文献、编写和运行测试、复算数据及撰写中英文文稿。投稿前需由作者复核方法、数据、引用、授权与结论。
-
-## 历史版本
 
 [下载 Wiki 04 原稿与复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki04.zip)
 

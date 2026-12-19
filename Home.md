@@ -25,6 +25,6 @@
 
 [远行 Trek 研究手稿](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)以长程巡检检验通用具身系统如何处理途中改令、未确认动作和最终报告。实验使用三张开发楼层和结构化门牌观测。Hall 的首查对象由中区换成西区，少查一间却多走 26.4 米。该组使用离散仿真，独立于上方导航回放。
 
-[英文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [工单轨迹与条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [签收器对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) · [全文与复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki05.zip) · [历史版本](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+[英文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [工单轨迹与条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [签收器对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification) · [研究待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO) · [全文与复算包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki06.zip) · [历史版本](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 [启动仿真](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/handbook.md#快速运行) · [软件许可](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/licensing.md)
