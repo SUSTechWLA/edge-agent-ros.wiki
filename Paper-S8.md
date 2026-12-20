@@ -1,3 +1,5 @@
+[Wiki 09 当前研究](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [旧版下载](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+
 > **历史资料**　这是早期论文的实验及当时的章节编号。请按[旧版归档](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)核对上下文。当前手稿见 [Trek 未知楼层巡检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)。
 
 # S8　从一句委托到下一次复用

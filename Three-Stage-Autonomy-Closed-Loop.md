@@ -2,6 +2,8 @@
 
 # 三阶段全自然语言自主闭环：自标定 → 空白探索建图 → 口语化长程导航
 
+> **Wiki 09**　最新组合实验将登记、搜索、建图采样和检查放在同一委托里。四处公开布局的 8 个条件中，丢失阶段依赖后全部完成条目，全部因顺序错误被拒收。[跨任务实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [现场接入边界](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Product)
+
 按标定、建图与多站导航的次序，回看早期教学仿真正反例。
 
 [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [端到端闭环验收报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/end-to-end-autocal-explore-nav.md) · [全流程实录视频](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/artifacts/verification/sdd067-autocal-explore-nav-20261128/autonomy-closed-loop-promo.mp4)

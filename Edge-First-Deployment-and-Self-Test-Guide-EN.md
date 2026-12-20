@@ -2,6 +2,8 @@
 
 # Edge First Deployment & Heterogeneous Robot Self-Test Guide (English)
 
+> **Wiki 09**　The [public archive](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip) includes 118 offline checks and a loopback simulation. The research copy is separate from the deployed runtime. No physical deployment is reported in [the paper](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English). See the [study source](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md) and verify the release and site permissions before using any deployment instructions below.
+
 This guide describes an earlier deployment. Check the image and component list for your release.
 
 [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [简体中文版（默认）](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide)

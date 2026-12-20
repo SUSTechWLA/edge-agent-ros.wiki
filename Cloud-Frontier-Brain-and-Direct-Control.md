@@ -2,6 +2,8 @@
 
 # 云端前沿大模型协同：多厂商路由、边缘受阻自修复与有界直接控制护盾
 
+> **Wiki 09**　对照实验只允许本地小模型调用模拟站点工具。固定提示和请求上限后，逐步选择原子工具的循环未签收，调用预绑定流程的组签收 12/12 单。模型、工具粒度和任务权限需要一起报告。[原生循环与组件实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA)
+
 先核对允许的工具与观测时效。模型能提出候选，现场控制权由执行端持有。
 
 [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [`model_provider` 手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/model_provider/README.md) · [`SDD-070` 规格书](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-070-cloud-frontier-escalation-and-direct-control.md)

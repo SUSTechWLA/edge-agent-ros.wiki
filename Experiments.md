@@ -1,16 +1,26 @@
-[[/images/section-proof.png|alt=实验与适用边界]]
+# Trek 实验索引
 
-[项目首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)　 / 　[论文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper)　 / 　[签收对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)
+[中文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [英文 PDF，18 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.pdf) · [下载公开复核包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip) · [实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [版本与校验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
-## 当前论文实验
+## 当前论文的实验
 
-[跨任务实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)涵盖 64 条中文请求的技能组合对照、24 次软件回环，以及 12 个搜索场景与它们的镜像。[长程任务综合案例](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Inspection)保留 12 单离散仿真，[交付核验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Verification)单独分析 3 条正确记录与 15 条构造错误。每组单独计分。
+| 要核对的问题 | 在仿真中观察到了什么 | 证据与限制 |
+|---|---|---|
+| 机器人离开后，谁发现现场变化？ | 32 张图上，按位置回查和全部重查都交付 32 单，分别移动 4,216 和 8,478 次。变化静默时按位置回查只交付 6 单。 | [通知与回查](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Changes)。需要能观察到变化，不能用队列清空证明现场已查全。 |
+| 改令如何作用于未来发现？ | 在 144 个开发条件和 2,304 个生成条件下，增量维护与全历史重建逐步核对。只修改当前队列会遗漏对后来出现对象的限制。 | [配对比较](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation)。144 单为跨任务开发矩阵，与组件实验分别计数。 |
+| 做全动作是否就算完成委托？ | 四幅公开楼层布局的组合任务中，完整依赖下恢复后签收 8/8，丢失阶段约束时 8 单均完成条目却因顺序错误全部拒收。 | [原始布局与步骤](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/docs/testing/tro-buildings.md)。真实平面布局，模拟站点与效果。 |
+| 真人指令能否迁移到未示范路线？ | 在 2,234 条留出查询中，跨起点 BM25 加最少跳有 181 条到达同一终点，只有 69 条路线逐步相同。 | [路线留出](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Language)。来自公开人工语料，未运行真实视觉导航。 |
+| 如何核清中断前的动作？ | 三种组件各 48 单，外部签收分别为 24、42、42。给定相同可用索引后，原号查询差异消失。 | [RUA 对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA)。组件替换与原生循环的分母不同。 |
+| 新视角一定能解除遮挡吗？ | 在固定单向位移对照中，138 mm 获得 61/64 次签收，276 mm 降至 28/64。 | [图像与反例](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Inspection)。移动距离还会影响视野截断。 |
+| ROS 2 链路验证到哪一步？ | 同一校园三次局部任务走过 5、5、4 段。两组暂停感知后各恢复一次。 | [工单、失败和分组复测](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/docs/thesis/trek-09/research/regression/README.md)。局部仿真，实机仍待执行。 |
 
-[下载与复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [下一轮配对计划](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
+[复跑方法与证据目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [抓持与视觉实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Inspection) · [未覆盖范围](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO) · [现场研究方案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Field-Study)
 
----
+## 历史研究
 
-以下为按项目保留的独立实验档案，未并入当前论文结果。
+Wiki 07 的 64 条请求、24 次回环、镜像搜索和 12 单巡检按[旧版归档](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)阅读。以下回放和历史表格按当时的条件保存。
+
+
 
 ## 自主建图与跨楼导航
 
@@ -91,7 +101,7 @@ CSV 以小时标记窗口起止，带 ms 的列以毫秒计，pct 为百分数�
 | 复用流程能否减少调用 | [旧版分层实验](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip) · [实现契约](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S2) |
 | 地图到达与世界坐标是否一致 | [旧版导航与交接](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Edge-Agent-ROS-Paper.zip) · [接收时序](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S5) |
 | 任务中断与恢复如何评分 | [任务续办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S4) |
-| 旧能力是否在更新后丢失 | [视觉策略审计](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) · [新实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) |
-| 哪些结论仍需实机检验 | [实机实验计划](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S7) |
+| 旧能力是否在更新后丢失 | [视觉策略审计](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S6) · [历史对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) |
+| 哪些结论仍需实机检验 | [历史实机计划](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-S7) |
 
 以上为论文配套摘要与选定的分时数据。原始 LAS、传感器帧、模型权重、设备配置、内部运行日志均不随本页发布。分布变化、真实能源曲线、持续热负载与人工接管仍需单独验证。

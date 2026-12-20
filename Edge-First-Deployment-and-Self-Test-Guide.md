@@ -2,6 +2,8 @@
 
 # 边缘端首次部署与异构机器人基础自检指南（含 QA）
 
+> **Wiki 09**　仅复跑论文时，可直接从[公开包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip)运行 118 项离线检查和一次本地回环演示。研究目录不注册到现场 Agent。实际部署仍需核对所用版本与现场权限。[独立复测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [实机方案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Field-Study)
+
 本页记录早期版本的部署方式。实际使用时须核对目标版本的镜像、组件清单和站点配置。
 
 [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [English Version](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide-EN) · [实车上车与工程治理](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Real-Robot-Field-Bringup-and-Governance) · [系统核心架构与 DSH 插件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness)

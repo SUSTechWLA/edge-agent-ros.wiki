@@ -2,6 +2,8 @@
 
 # 六层交互式语义图谱与 ROAM 论文深度对比
 
+> **Wiki 09**　任务清单需要记录观察时间、对象身份与代次。消息有缺口时，只能把更多旧清单标为待核。变化完全静默时，地图本身不能证明现场未变。[变化回查](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Changes) · [图像复盘](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Replay-Guide)
+
 从可通行空间到语义地标，分层查看导航所需的空间证据。
 
 [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [架构总览](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Architecture-and-DSH-Harness) · [六层交互地图规格 (`SDD-068`)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-068-six-layer-interactive-map-workbench.md)

@@ -2,6 +2,8 @@
 
 # 异构机器人 ROS 控制适配层与 SLAM 无关架构
 
+> **Wiki 09**　独立 ROS 2 校验在同一模拟校园执行局部探索、复查与返程。里程计返回误差为 54.5、53.5 和 52.7 mm。按实际工单核对里程计、真值和感知故障恢复，不能以此推断整座园区建图或实机性能。[三次原始记录](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/docs/thesis/trek-09/research/regression/README.md)
+
 更换底盘或定位后端前，先确认消息、坐标系、生命期和控制接口。
 
 [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [`ros_adapter` 模块手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/ros_adapter/README.md) · [实车就绪与 SLAM 解耦规格 (`SDD-069`)](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/specs/SDD-069-hardware-autonomy-readiness-and-slam-agnostic-adapter.md)

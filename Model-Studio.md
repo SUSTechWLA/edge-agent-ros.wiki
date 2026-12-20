@@ -1,3 +1,7 @@
+## 从改令到签收
+
+[打开复盘说明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Replay-Guide)。解压[公开包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip)后，在 docs/thesis/trek-09/product 目录打开 index.html 查看中断与改令，打开 views.html 对比变化站点的原始模拟视角。这两组实验与下文的园区回放各自计分。
+
 ## 从空图探索到补能续扫
 
 [从起点回放](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=start) · [第一次进楼](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=indoor) · [回桩](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=dock) · [充电](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=charge) · [续扫](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=resume) · [最终地图](https://sustechwla.github.io/edge-agent-ros/survey/index.html?at=finish)

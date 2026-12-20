@@ -1,16 +1,29 @@
-## 当前手稿与引用
+# 版本与下载
 
-Language-Driven Embodied Autonomy for Long-Horizon Complex Tasks in Open-World Environments
+## Wiki 09　公开研究手稿
 
-*面向开放世界环境中长程复杂任务的语言驱动具身自主性*
+**Language-Driven Embodied Autonomy for Long-Horizon Complex Tasks in Open-World Environments**
 
-[Wiki 07 正文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [英文 PDF · 13 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.pdf) · [全文、LaTeX 与数据](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.zip) · [实验待办](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-TODO)
+[中文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [英文 PDF，18 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.pdf) · [下载公开复核包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip) · [实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [版本与校验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
-[英文全文](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [RUA 系统对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-RUA) · [数据复算](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement) · [版本记录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
+远行 Trek，2026-12-20。引用结果时请标记版本、试验组与原始分母。英语双栏稿 18 页，含 7 张表、4 幅图。中英文各有 76 项参考文献。中文网页按原章节拆分并使用无需数学插件的符号。英文页逐页显示 PDF。
 
-远行 Trek，2026-12-20，公开研究手稿。引用时请注明版本、所用实验组与访问日期。公开稿尚未完成双匿名处理，未声称已向期刊投稿或获录用。
+[公开提交 b00a24e](https://github.com/SUSTechWLA/edge-agent-ros/commit/b00a24ede2a202b078b783ba79d62c3e5eb35b21) · [中文连续阅读](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/docs/thesis/trek-09/Paper.md) · [LaTeX 源稿](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/docs/thesis/trek-09/manuscript/Manuscript.tex) · [实验与运行](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Supplement)
 
-## Wiki 07 修改与限制
+| 文件 | SHA-256 |
+|---|---|
+| Trek-Paper-Wiki09.zip | `35c2a51ca594f6af607e502a465f88256319168d7c89c142d0bd669446712928` |
+| Trek-Paper-Wiki09.pdf | `50721e9ec53b2130b1d1144002178bd4f69abf79254297bfeca066ab460493a5` |
+
+Windows 可用 Get-FileHash，Linux 可用 sha256sum 校验。公开复核包只含研究相关文件，与完整内部交付包的大小及摘要不同。文稿记录仿真与离线结果，未报告实机验收或期刊录用。
+
+## 历史版本
+
+### Wiki 07　归档
+
+[当时的 Wiki](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper/a9632da4cd0093b11d334534dd02591d8e92c8ec) · [英文 PDF，13 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.pdf) · [原始包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki07.zip)
+
+以下计划与限制按当时版本保留，后续执行结果见[当前实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)。
 
 中英文引言以 Trek（Task Reasoning and Execution Kernel）介绍系统及“远行”的寓意。研究对象扩展为开放世界中的长程复杂任务。正文先定义任务要求、实际操作和效果证据，随后分别检验技能组合、调度与局部搜索。第 VI 节保留长程巡检案例，第 VII 节核验交付结果。英文双栏稿 13 页，含 3 幅图、6 张表、4 个编号公式和 27 条参考资料。
 
@@ -25,8 +38,6 @@ Language-Driven Embodied Autonomy for Long-Horizon Complex Tasks in Open-World E
 | Trek.pdf | `852ac2a528a86a0d717c7148da69a140b02e1a23fa39b4757b1040aab39d4adc` |
 | planned-multitask.csv | `7916fb75b6ba6ad2c95bb1c1c02bf897fbc66739a046db1c5df8bf1c2f0daf36` |
 | trial-template.csv | `fe36b4a298b4a70217c0fdeffbb8f575698d7c5fb8007412164e1caae3863dd8` |
-
-## 历史版本
 
 ### Wiki 06　长程巡检研究稿
 

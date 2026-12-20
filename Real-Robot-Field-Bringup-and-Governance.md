@@ -2,6 +2,8 @@
 
 # 实车上车指南、分支版本 Tag 治理与多 AI 开发规范
 
+> **Wiki 09**　开放世界委托的实机研究尚未执行。开始前应独立记录变化时间、站点真值与接管条件，核对充电接触、电量和真实操作回执。研究复盘没有控制权限。[配对试验与停机条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Field-Study) · [产品接入顺序](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Product)
+
 以下为历史工程指南。当前研究任务尚未完成实车验收，请结合对应版本的现场规程阅读。
 
 [Edge Agent ROS](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [板端操作手册](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/deploy/robot/README.md) · [代码仓工程规范总纲](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/engineering-governance.md)

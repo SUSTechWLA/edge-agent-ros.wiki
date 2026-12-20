@@ -2,6 +2,8 @@
 
 # 论文数据归档 · 72 小时历史调度记录
 
+> **Wiki 09**　本页是历史调度记录。最新的长程实验证据请看[520 条事件复盘](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Replay-Guide)和[分组验收](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments)。
+
 [当前自主导航回放](https://sustechwla.github.io/edge-agent-ros/missions/index.html) · [实验数据](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [回放指南](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Model-Studio) · [历史持续学习实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Continual-Learning) · [历史换版实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evolution)
 
 **工件放对了，为什么还判失败？** [第 4 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/mission-windows.csv?plain=1#L5)的固定指未在闭爪时接触工件，抓持核验失败，随后触发练习。[第 5 窗](https://github.com/SUSTechWLA/edge-agent-ros/blob/37d795410225a4337fba6940292fd8ffe1797452/docs/evidence/sdd119/mission-windows.csv?plain=1#L6)首次采用晋级策略，完整核验通过。
