@@ -1,5 +1,7 @@
 # Trek 单次委托复盘
 
+**要复核模型参与的任务**，请打开[自主委托独立代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/research/trek-194/README.md)，按 E、G、H 选择离线回放。下文保留 Wiki 09 的独立演示和下载。
+
 [中文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [英文 PDF，18 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.pdf) · [下载公开复核包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip) · [实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [版本与校验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 下载公开复核包后，解压并打开 docs/thesis/trek-09/product 目录下的 HTML。GitHub 文件预览不执行交互脚本。

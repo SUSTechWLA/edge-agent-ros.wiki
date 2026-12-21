@@ -4,6 +4,8 @@
 
 **Trek · Wiki 09 · Research manuscript · 20 December 2026**
 
+[Subsequent mission study](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/README.en.md#how-trek-chooses-what-to-deliver) · [Offline replay](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/research/trek-194/README.md). These synthetic trials are separate from the Wiki 09 manuscript.
+
 ## Abstract
 
 A robot sent to inspect every asset may learn about a new category en route, discover an excluded asset much later, and miss a change behind it. We study how a language-driven system can deliver a complex order when the set of required effects evolves during execution. Our controller combines predicates over future discoveries, dependencies among actions, and location-specific invalidation of evidence. Under explicit observation assumptions, we characterize when the current inventory supports a report at a specified time. On 32 generated graphs with three changes to visited locations, targeted and exhaustive reinspection each delivered all 32 orders, using 4,216 and 8,478 moves, respectively. Ignoring notifications delivered six. When notifications silently failed, targeted reinspection also delivered six. A separate experiment fixed the change schedule before departure on 64 new graphs and reproduced the direction of both effects. We also evaluate composition on four public floor plans, retrieval from independently worded human route instructions, two native robot-use agent loops, and contact simulation. Completing every action in the wrong order, or reaching the right endpoint by the wrong route, can conceal failure. The experiments establish conditional capabilities in simulation and expose the need for independent evidence of environmental change.

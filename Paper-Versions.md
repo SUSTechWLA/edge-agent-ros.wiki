@@ -1,5 +1,7 @@
 # 版本与下载
 
+[Wiki 09 之后的独立模拟站点实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)于 2026-12-21 记录。论文的版号、下载和校验摘要未变。
+
 ## Wiki 09　公开研究手稿
 
 **Language-Driven Embodied Autonomy for Long-Horizon Complex Tasks in Open-World Environments**

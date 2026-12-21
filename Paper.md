@@ -4,6 +4,8 @@
 
 远行 Trek　·　中文研究手稿　·　Wiki 09　·　2026-12-20
 
+[后续自主委托与端云对照](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)在独立模拟站点上进行，未计入 Wiki 09 的统计。
+
 [中文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [英文 PDF，18 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.pdf) · [下载公开复核包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip) · [实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [版本与校验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 [中文全文，连续阅读](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/docs/thesis/trek-09/Paper.md) · [英文排版源稿](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/docs/thesis/trek-09/manuscript/Manuscript.tex) · [复跑研究实现](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md) · [现场验证方案](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Field-Study)

@@ -2,13 +2,19 @@
 
 **面向开放世界环境中长程复杂任务的语言驱动具身自主性**
 
-[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [三栋楼回放](https://sustechwla.github.io/edge-agent-ros/?lang=zh#showcase) · [公开研究代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md) · [部署自检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide) · [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English)
+[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [三栋楼回放](https://sustechwla.github.io/edge-agent-ros/?lang=zh#showcase) · [Wiki 09 研究代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md) · [部署自检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide) · [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English)
+
+## 模型如何根据现场反馈作决定
+
+[自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions) · [自主委托独立代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/research/trek-194/README.md) · [分组报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd194-missions.md)
+
+同一条补给委托，检查后分别送出了标签纸和记号笔。在局部可见的静态图中，最长一单经历 380 次模拟动作、28 次补能，模型参与两次决策。原题和补充题成绩分列。下方的 Wiki 09 论文与回放沿用各自的实验版本。
+
+## 一份委托如何持续执行
 
 > 检查所有排水泵和配电柜，异常时复核，低电回桩续办，最后返回汇报。
 
 出发时没有完整清单。用户在途中追加应急药箱，又排除东区。机器人离开后，三个站点发生变化。它要知道哪些旧记录还有效，什么时候需要再走一趟，怎样在重启后核实已经发生的动作。
-
-## 一份委托如何持续执行
 
 | 在哪一步 | 如何查证 |
 |---|---|

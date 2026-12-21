@@ -1,5 +1,11 @@
 # Trek 实验索引
 
+## Wiki 09 之后的独立实验
+
+[自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions) · [分组报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd194-missions.md) · [自主委托独立代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/research/trek-194/README.md)
+
+全云和混合分别完成原题 49/50、增量正例 5/10。原题 54 单的云端调用从 73 次降至 23 次，中位耗时从 1.53 秒增加至 9.56 秒。静态长图另有 9 次交付、3 次调查后停办。642 行包括配对与同题复跑。不要与下列论文样本合并。
+
 [中文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [英文 PDF，18 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.pdf) · [下载公开复核包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip) · [实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [版本与校验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 ## 当前论文的实验

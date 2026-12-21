@@ -1,5 +1,7 @@
 # Trek 产品接入方案｜让一份长程委托可以追问、改令和核验
 
+**已有模拟站点实现**　[自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)。受信部署方可装配目标分解与现场选品，模型提议受独立核验。补充组仍有 4 个可行任务在咨询前被拦下，另有 3 个应先调查的负例均过早停办。现阶段适合离线评估和有人复核的合成测试。下文为 Wiki 09 产品方案。
+
 [中文目录](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper) · [English](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English) · [英文 PDF，18 页](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.pdf) · [下载公开复核包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip) · [实验索引](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Experiments) · [版本与校验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Versions)
 
 下载公开复核包后，解压并打开 docs/thesis/trek-09/product 目录下的 HTML。GitHub 文件预览不执行交互脚本。

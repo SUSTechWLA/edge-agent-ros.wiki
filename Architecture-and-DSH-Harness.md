@@ -2,6 +2,8 @@
 
 # 系统核心架构与 DSH 双轨具身运行时
 
+**新增的独立模拟站点**　[自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)使用受信的能力目录、任务原文与回执。模型分解目标和判断需求，执行器负责局部探索、补能和原号核查，权限与终态不交给模型。
+
 > **Wiki 09**　现场变动、用户改令和动作确认按独立证据更新。任务历史属于决策服务，站点保留真实受理与效果。重启先按原操作号核对，再决定能否继续。[状态转移与四个命题](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Architecture) · [可复跑的研究副本](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md)
 
 谁可以提出计划，谁能让机器人动起来？从任务所有权、运行时服务与操作回执看执行边界。

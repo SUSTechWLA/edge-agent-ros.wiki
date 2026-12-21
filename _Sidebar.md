@@ -1,6 +1,12 @@
 ### [远行 Trek](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)
 
-[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [仿真复盘](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Replay-Guide) · [公开代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md)
+**自主委托 · SDD-194**
+
+- [自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)
+- [自主委托独立代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/research/trek-194/README.md)
+- [分组报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd194-missions.md)
+
+[交互官网](https://sustechwla.github.io/edge-agent-ros/) · [仿真复盘](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Replay-Guide) · [Wiki 09 代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md)
 
 **01　Wiki 09 研究手稿**
 

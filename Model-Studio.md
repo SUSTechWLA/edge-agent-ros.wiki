@@ -1,5 +1,7 @@
 ## 从改令到签收
 
+[复查自主委托中的模型决策](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)。在 [自主委托独立代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/research/trek-194/README.md) 中按 `D3` 组的 `unseen-u74` 和 `unseen-u96` 对照同一原话的两种交付。常规部署的本地文本模型为 Qwen3-1.7B，Orin NX 限额仿真使用 llama.cpp。下列录像按录制时的模型和条件解释。
+
 [打开复盘说明](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Replay-Guide)。解压[公开包](https://raw.githubusercontent.com/wiki/SUSTechWLA/edge-agent-ros/downloads/Trek-Paper-Wiki09.zip)后，在 docs/thesis/trek-09/product 目录打开 index.html 查看中断与改令，打开 views.html 对比变化站点的原始模拟视角。这两组实验与下文的园区回放各自计分。
 
 ## 从空图探索到补能续扫
