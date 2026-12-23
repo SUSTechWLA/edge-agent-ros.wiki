@@ -2,6 +2,8 @@
 
 # 实车交接、部署核验与版本治理
 
+[定位异常、搬移重启与恢复条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Localization-and-Recovery) · 开发版短程验证与实机待验项
+
 > **Wiki 09**　开放世界委托的实机研究尚未执行。开始前应独立记录变化时间、站点真值与接管条件，核对充电接触、电量和真实操作回执。研究复盘没有控制权限。[配对试验与停机条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Field-Study) · [产品接入顺序](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Product)
 
 [返回 Wiki 首页](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home) · [部署与自检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide) · [工程规范](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/engineering-governance.md) · [自主委托实验](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)

@@ -1,5 +1,7 @@
 ### [远行 Trek](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Home)
 
+- [重定位与原任务续行](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Localization-and-Recovery)
+
 **自主委托 · SDD-194**
 
 - [自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)

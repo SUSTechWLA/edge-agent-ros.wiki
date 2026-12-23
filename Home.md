@@ -4,6 +4,10 @@
 
 [交互官网](https://sustechwla.github.io/edge-agent-ros/) · [三栋楼回放](https://sustechwla.github.io/edge-agent-ros/?lang=zh#showcase) · [Wiki 09 研究代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/b00a24ede2a202b078b783ba79d62c3e5eb35b21/research/trek-09/README.md) · [部署自检](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Edge-First-Deployment-and-Self-Test-Guide) · [English manuscript](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-English)
 
+## 行驶中丢失定位怎么办
+
+[重定位与原任务续行](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Localization-and-Recovery)说明未知图、室内搬移和返充时分别能用哪些观测。附开发版的双故障注入、近桩制停与无参考停车记录。连续全园覆盖和实机验收仍待完成。
+
 ## 模型如何根据现场反馈作决定
 
 [自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions) · [自主委托独立代码](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/research/trek-194/README.md) · [分组报告](https://github.com/SUSTechWLA/edge-agent-ros/blob/main/docs/testing/sdd194-missions.md)

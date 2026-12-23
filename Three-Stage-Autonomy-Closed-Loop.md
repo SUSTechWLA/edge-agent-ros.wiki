@@ -2,6 +2,8 @@
 
 # 三阶段全自然语言自主闭环：自标定 → 空白探索建图 → 口语化长程导航
 
+[定位异常、搬移重启与恢复条件](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Localization-and-Recovery) · 开发版短程验证与实机待验项
+
 常规标定、探索、导航优先执行已登记的确定性技能。[自主规划与端云实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Adaptive-Missions)另行检验按中文指令分解目标、检查后选品与授权。历史演示采用各自版本的模型与工位。
 
 > **Wiki 09**　最新组合实验将登记、搜索、建图采样和检查放在同一委托里。四处公开布局的 8 个条件中，丢失阶段依赖后全部完成条目，全部因顺序错误被拒收。[跨任务实测](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Paper-Evaluation) · [现场接入边界](https://github.com/SUSTechWLA/edge-agent-ros/wiki/Product)
